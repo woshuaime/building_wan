@@ -977,3 +977,12 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-11-24　V2 原尺寸视差组步时复核
 
 东京约 01:52–01:53，被动读取训练进度的第 583–596 步。普通 FM 步 12 次，平均 3.57 秒，其中读取及两路整帧编码约 1.55 秒，更新约 2.02 秒。同期两次 RGB 步平均 5.84 秒，更新约 4.28 秒。最近 50 步日志在 3.89–4.22 秒之间，随 RGB 比例变动。普通步已沿用快速前向与四窗预读。与前次 RGB 的 512×512 和全程 2.42 秒/步相比，本轮 832×480 每窗 token 从 5,120 增至 7,800，RGB 步还增加 DiT、VACE 分块梯度重算和原尺寸点纹监督。历史 832×480 V2 约 2.03 秒/步的对照已提前编码并缓存。 [实时日志](outputs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/loss.jsonl)
+
+
+## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
+
+上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 全量方案使用新 VACE LoRA rank/alpha 16，学习率 5e-5，单卡 batch 1 累积 4，每轮 2,687 次更新。两轮总计 5,374 次。第 32 次更新属于正式预算。
+
+在项目根目录用 `bash experiments/pointcloud_vace/mesh_depth_full/run.sh status --run outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852` 只读查看。原始数据、模型和旧实验只读。验收失败或 worker 异常会终止队列。
+
+这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 [运行协议](experiments/pointcloud_vace/mesh_depth_full/README.md)

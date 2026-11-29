@@ -745,3 +745,8 @@ CPU 就绪证据是新 run 的 `prepared.json`，东京 05:01:56 发布，数据
 ## 2026-11-24　V2 原尺寸视差组运行中
 
 GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:53:24 快照为第 596 步、127 次 RGB 辅助、0/8 验证，已读回第 520 步完整 AdamW 与 RNG。控制台 3.7–4.0 秒近期均速包含原尺寸整帧编码和 RGB 步重算。此次只按现有进度做被动计时，训练按原配置继续。 [运行说明](experiments/pointcloud_vace/adapter_gt_v2_parallax/README.md)
+
+
+## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
+
+独立 run 为 `outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852`。三栋 358/3538/1796 的直接与 VAE 成网共六项全部通过且验收进程退出 0，队列才从原版 Wan2.1-VACE-1.3B 启动新 LoRA。正式两轮均全覆盖 10,747 栋，最多按冻结的 96 栋对照决定第三轮。 上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 后续先查看 `status.json` 和 `gate/result.json`。正式阶段由 `first_formal_update.json`、`train_progress.json` 以及各 worker 的退出码确认。用户本次要求启动即交接。完整逐栋效果报告在完成接手时写入 upload。 [启动证据](outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/gate/first_vae.json) · [实验入口](experiments/pointcloud_vace/mesh_depth_full/README.md)

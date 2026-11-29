@@ -791,3 +791,8 @@ A6000 的默认长序列注意力已使用 Flash。新的 Triton 归一化保留
 ## 2026-11-24　V2 原尺寸视差组已接管 GPU
 
 东京时间 01:12:11，前序作业结束、队列取得 GPU，开始原 run 的正式训练。01:53:24 核实已更新 596/32,241 次，RGB 辅助 127 次，验证 0/8，最新落盘为第 520 步。CPU 读回该恢复点的增量、AdamW、调度器及随机状态。首个 RGB 正式步已更新原 Adapter、LoRA 与新视差投影。 [进度](outputs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/train_progress.json)
+
+
+## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
+
+上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 独立 run 为 `outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852`。三栋 358/3538/1796 的直接与 VAE 成网共六项全部通过且验收进程退出 0，队列才从原版 Wan2.1-VACE-1.3B 启动新 LoRA。正式两轮均全覆盖 10,747 栋，最多按冻结的 96 栋对照决定第三轮。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 [运行状态](outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/status.json) · [实验协议](experiments/pointcloud_vace/mesh_depth_full/README.md)

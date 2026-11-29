@@ -27,3 +27,8 @@
 项目根目录执行 `experiments/pointcloud_vace/mesh_depth_full/run.sh check` 做 CPU 清单核对。查看已有作业使用 `run.sh status --run <绝对run路径>`。每次独立启动需要对应源码的审查记录以及新 run 目录。恢复入口 `run.sh execute --run <原run路径>` 会先核对冻结配置、项目 GPU 锁和已有检查点。真值几何或 VAE 未过门的 run 复查后仍会停止。已落盘的采样潜变量可用于恢复后处理，已完成的成功任务复用。
 
 本机使用 scj Python，隔离加载 Open3D CPU 0.19.0。训练仅缓存两组 BF16 潜变量，全量约 13.1 GiB。进度见 run 中的 `status.json`、`gate/result.json`、`train_progress.json`；错配几何与结果见 `evaluation/update_*/paired_conditions.json`。验收导出的 OBJ 和验证导出的 PLY 可直接打开。启动阶段不包含训练后视觉结论。
+
+
+## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
+
+上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 [运行状态](../../../outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/status.json) · [三栋结果](../../../outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/gate/result.json)
