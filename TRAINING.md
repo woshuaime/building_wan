@@ -991,3 +991,8 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-11-30　三栋成网验收结束
 
 同一 run 已于上海 02:09:23 按阈值停止。三栋 GT 深度直接成网全部通过，三栋 Wan VAE 往返未达标。358、3538、1796 的最差主要墙覆盖分别为 85.49%、77.99%、44.14%，门限 90%。1796 的超距预测竖墙占 14.67%，门限 5%；正式训练 0 次更新。 [阶段报告](upload/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md)
+
+
+## 2026-11-30　冻结两周期米制深度表征和全量训练
+
+358、3538、1796 经两周期相位深度编码、原生 Wan VAE 和局部平面成网，在同一原门槛下的最差墙覆盖分别为 99.41%、98.70%、91.23%。1796 的假墙面积比例为 1.06%。正式 run 为 `outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 上海时间 02:41:11，10,747 栋正式训练已完成第 1 次 AdamW 更新。建筑为 13295, 1443, 9499, 2744，FlowMatch loss 0.083558，裁剪前梯度范数 0.058875，本步 12.60 秒，PyTorch 峰值已分配显存 17.03 GiB。 既有调度器沿用单窗口与每轮 2,687 更新。状态查询 `bash experiments/pointcloud_vace/mesh_depth_full/run.sh status --run outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 [冻结计划](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/plan.json)

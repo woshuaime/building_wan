@@ -243,7 +243,7 @@ def _occlusion(surface, obs):
     return float(bad/max(1,total)), float(missing/max(1,total))
 
 
-def calibrated_mesh(obs, depth, raw_mesh):
+def calibrated_mesh(obs, depth, raw_mesh, *, reconstruct=None):
     """Correct unique, locally supported planes, re-fuse and accept only with observed evidence."""
     vertices, faces = raw_mesh
     rig = obs.cameras
@@ -272,7 +272,7 @@ def calibrated_mesh(obs, depth, raw_mesh):
     if seams:
         return fallback("new internal depth seam")
     try:
-        new_v, new_f = geo.fuse_tsdf(corrected, rig)
+        new_v, new_f = (reconstruct or geo.fuse_tsdf)(corrected, rig)
     except ValueError as exc:
         if str(exc) != "No TSDF zero crossing with sufficient observation":
             raise

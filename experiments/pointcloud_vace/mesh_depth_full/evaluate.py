@@ -7,7 +7,8 @@ import torch
 from safetensors.torch import load_file
 
 from . import geometry, metrics, network, protocol
-from .run_data import (SEED, UPDATES, file_sha, load_json, mesh_path, now, observed_latent,
+from .run_data import (SEED, UPDATES, codec_prompts, decode_metric, encode_metric, file_sha, load_json,
+                       mesh_path, now, observed_latent, plan_codec, reconstruct_metric,
                        point_path, save_latents, write_json, write_world_ply)
 
 
@@ -23,7 +24,7 @@ def condition_checks(target, supplied):
     return float((target.float() - supplied.float()).abs().mean())
 
 
-def prediction(run, directory, net, identity, donor, weight_sha, plan_sha):
+def prediction(run, directory, net, identity, donor, weight_sha, plan_sha, codec="native"):
     from safetensors import safe_open
     # Both arms render with the target rig and reconstruct in the target world frame.
     seed = SEED + int(identity)
@@ -39,16 +40,17 @@ def prediction(run, directory, net, identity, donor, weight_sha, plan_sha):
             raise ValueError(f"Missing successful mesh at {record}")
         return row
     obs = geometry.prepare_observation(point_path(identity))
-    target_active = observed_latent(run, identity, net.vae, obs)
+    target_active = observed_latent(run, identity, net.vae, obs, codec)
     active, condition_delta = target_active, 0.
     if identity != donor:
-        donor_cache = run / "latents" / "crossed" / f"{identity}_from_{donor}.safetensors"
+        cache_root = run / "latents" if codec == "native" else run / "latents" / codec
+        donor_cache = cache_root / "crossed" / f"{identity}_from_{donor}.safetensors"
         if donor_cache.exists():
             from .run_data import read_latents
             active = read_latents(donor_cache, ["active"])["active"]
         else:
             source = geometry.prepare_donor(point_path(donor), obs.cameras)
-            active = network.encode_clip(net.vae, source.video)
+            active = encode_metric(codec, net.vae, source.depth, obs.cameras)
             save_latents(donor_cache, {"active": active})
         condition_delta = condition_checks(target_active, active)
     folder.mkdir(exist_ok=True, parents=True)
@@ -59,8 +61,12 @@ def prediction(run, directory, net, identity, donor, weight_sha, plan_sha):
             if handle.metadata() != metadata:
                 raise ValueError(f"Raw prediction provenance mismatch at {raw}")
             pred_latent = handle.get_tensor("prediction")
+            if tuple(pred_latent.shape) != network.LATENT_SHAPE or pred_latent.dtype != torch.bfloat16:
+                raise ValueError(f"Invalid saved prediction format at {raw}")
     else:
         pred_latent = network.sample(net, active, seed=seed)
+        if tuple(pred_latent.shape) != network.LATENT_SHAPE or pred_latent.dtype != torch.bfloat16:
+            raise ValueError("Invalid raw prediction format for the frozen geometry codec")
         save_latents(raw, {"prediction": pred_latent}, metadata)
     write_json(folder / "camera.json", camera_record(obs.cameras))
     vertices, faces = np.empty((0, 3)), np.empty((0, 3), dtype=np.int32)
@@ -69,8 +75,8 @@ def prediction(run, directory, net, identity, donor, weight_sha, plan_sha):
         failure = "Nonfinite sampled latent"
     else:
         try:
-            depth = geometry.decode_depth(network.decode_clip(net.vae, pred_latent), obs.cameras)
-            vertices, faces = geometry.fuse_tsdf(depth, obs.cameras)
+            depth = decode_metric(codec, net.vae, pred_latent, obs.cameras)
+            vertices, faces = reconstruct_metric(codec, depth, obs.cameras)
         except ValueError as exc:
             if str(exc) not in ("No TSDF zero crossing with sufficient observation", "Invalid Wan VAE output"):
                 raise
@@ -102,7 +108,9 @@ def execute(run, update, cohort):
     with safe_open(str(delta), framework="pt", device="cpu") as f:
         if f.metadata()["optimizer_update"] != str(update):
             raise ValueError("Wrong checkpoint step")
-    net = network.build_training(seed=SEED)
+    codec = plan_codec(load_json(run / "plan.json"))
+    positive, negative = codec_prompts(codec)
+    net = network.build_training(seed=SEED, prompt=positive, negative_prompt=negative)
     network.restore_lora(net, load_file(str(delta), device="cpu"))
     probes = spec["probe_ids"]
     ids = spec["validation_ids"] if cohort == "validation" else probes
@@ -110,7 +118,7 @@ def execute(run, update, cohort):
 
     def infer(target, donor, method):
         print(f"update={update} {method} target={target} condition={donor}", flush=True)
-        return prediction(run, base / method, net, target, donor, signature, plan_sha)
+        return prediction(run, base / method, net, target, donor, signature, plan_sha, codec)
 
     correct = [infer(i, i, "correct") for i in ids]
     mapped = {r["building_id"]: r for r in correct}

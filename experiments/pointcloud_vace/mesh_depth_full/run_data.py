@@ -47,7 +47,55 @@ def file_sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def sources():
+def checked_codec(name):
+    if name != "native":
+        from experiments.pointcloud_vace.mesh_depth_repair.codec import SUPPORTED
+        if not isinstance(name, str) or name not in SUPPORTED:
+            raise ValueError(f"Unsupported geometry codec: {name}")
+    return name
+
+
+def plan_codec(plan):
+    return checked_codec(plan.get("geometry_codec", "native"))
+
+
+def encode_metric(name, vae, depth, rig):
+    if name == "native":
+        from . import geometry, network
+        return network.encode_clip(vae, geometry.encode_depth(depth, rig))
+    from experiments.pointcloud_vace.mesh_depth_repair import codec
+    return codec.encode(name, vae, depth, rig)
+
+
+def decode_metric(name, vae, latent, rig):
+    if name == "native":
+        from . import geometry, network
+        return geometry.decode_depth(network.decode_clip(vae, latent), rig)
+    from experiments.pointcloud_vace.mesh_depth_repair import codec
+    return codec.decode(name, vae, latent, rig)
+
+
+def reconstruct_metric(name, depth, rig):
+    if name == "native":
+        from . import geometry
+        return geometry.fuse_tsdf(depth, rig)
+    from experiments.pointcloud_vace.mesh_depth_repair import codec
+    return codec.reconstruct(name, depth, rig)
+
+
+def codec_prompts(name):
+    if name == "native":
+        from . import network
+        return network.DEFAULT_PROMPT, network.DEFAULT_NEGATIVE_PROMPT
+    from experiments.pointcloud_vace.mesh_depth_repair import codec
+    positive, negative = codec.prompt(name)
+    if not isinstance(positive, str) or not isinstance(negative, str):
+        raise ValueError(f"Invalid frozen prompts for {name}")
+    return positive, negative
+
+
+def sources(codec="native"):
+    checked_codec(codec)
     paths = [*HERE.glob("*.py"), HERE / "run.sh", HERE / "frozen_protocol.json"]
     fingerprints = {p.name: file_sha(p) for p in sorted(paths) if not p.name.startswith("test_")}
     reused = (
@@ -58,6 +106,11 @@ def sources():
         "code/DiffSynth-Studio/diffsynth/diffusion/flow_match.py",
     )
     fingerprints.update({path: file_sha(ROOT / path) for path in reused})
+    if codec != "native":
+        repair = HERE.parent / "mesh_depth_repair"
+        for name in ("codec.py", "phase_codec.py", "postprocess.py"):
+            path = repair / name
+            fingerprints[str(path.relative_to(ROOT))] = file_sha(path)
     return fingerprints
 
 
@@ -92,10 +145,13 @@ def update_batch(order, index):
     return order[index * ACCUM:(index + 1) * ACCUM]
 
 
-def cache_path(run, mode, building):
+def cache_path(run, mode, building, codec="native"):
     if mode not in {"training_pair", "validation_observed"}:
         raise ValueError(mode)
-    return Path(run) / "latents" / mode / f"{int(building):05}.safetensors"
+    base = Path(run) / "latents"
+    if codec != "native":
+        base = base / checked_codec(codec)
+    return base / mode / f"{int(building):05}.safetensors"
 
 
 def read_latents(path, keys):
@@ -118,31 +174,31 @@ def save_latents(path, tensors, metadata=None):
     tmp.replace(path)
 
 
-def training_pair(run, building, vae):
+def training_pair(run, building, vae, codec="native"):
     """The sole learning entry point that reads target geometry."""
-    from . import geometry, network
-    path = cache_path(run, "training_pair", building)
+    from . import geometry
+    path = cache_path(run, "training_pair", building, codec)
     if path.exists():
         return read_latents(path, ["target", "active"])
     obs = geometry.prepare_observation(point_path(building))
-    active = network.encode_clip(vae, obs.video)
+    active = encode_metric(codec, vae, obs.depth, obs.cameras)
     vertices, faces = geometry.read_mesh(mesh_path(building))
     depth = geometry.render_mesh(vertices, faces, obs.cameras)
-    target = network.encode_clip(vae, geometry.encode_depth(depth, obs.cameras))
+    target = encode_metric(codec, vae, depth, obs.cameras)
     tensors = {"target": target, "active": active}
     save_latents(path, tensors)
     return tensors
 
 
-def observed_latent(run, building, vae, observation=None):
+def observed_latent(run, building, vae, observation=None, codec="native"):
     """Validation and crossed conditions receive only the measured point file."""
-    from . import geometry, network
-    path = cache_path(run, "validation_observed", building)
+    from . import geometry
+    path = cache_path(run, "validation_observed", building, codec)
     if path.exists():
         return read_latents(path, ["active"])["active"]
     if observation is None:
         observation = geometry.prepare_observation(point_path(building))
-    latent = network.encode_clip(vae, observation.video)
+    latent = encode_metric(codec, vae, observation.depth, observation.cameras)
     save_latents(path, {"active": latent})
     return latent
 

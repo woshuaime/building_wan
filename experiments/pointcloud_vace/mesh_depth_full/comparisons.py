@@ -7,12 +7,13 @@ from safetensors.torch import load_file
 
 from . import baselines, geometry, metrics, network, protocol
 from .evaluate import camera_record
-from .run_data import file_sha, load_json, mesh_path, now, point_path, write_json, write_world_ply
+from .run_data import (decode_metric, file_sha, load_json, mesh_path, now, plan_codec, point_path,
+                       reconstruct_metric, write_json, write_world_ply)
 
 EMPTY = (np.empty((0, 3)), np.empty((0, 3), dtype=np.int32))
 
 
-def one(run, step, i, vae, signature):
+def one(run, step, i, vae, signature, codec="native"):
     origin = run / "evaluation" / f"update_{step:05}" / "correct" / str(i)
     folder = run / "comparisons" / str(i)
     record = folder / "metrics.json"
@@ -26,25 +27,27 @@ def one(run, step, i, vae, signature):
     if load_json(origin / "camera.json") != camera_record(obs.cameras):
         raise RuntimeError("Validation camera changed while regenerating the selected depth")
     meshes, reports = {}, {}
+    def reconstruct(depth, rig):
+        return reconstruct_metric(codec, depth, rig)
     if base["status"] == "ok":
         raw = load_file(str(origin / "prediction.safetensors"), device="cpu")["prediction"]
-        depth = geometry.decode_depth(network.decode_clip(vae, raw), obs.cameras)
-        pred_mesh = geometry.fuse_tsdf(depth, obs.cameras)
-        v, f, reports["V1"] = baselines.calibrated_mesh(obs, depth, pred_mesh)
+        depth = decode_metric(codec, vae, raw, obs.cameras)
+        pred_mesh = reconstruct(depth, obs.cameras)
+        v, f, reports["V1"] = baselines.calibrated_mesh(obs, depth, pred_mesh, reconstruct=reconstruct)
         meshes["V1"] = (v, f)
     else:
         meshes["V1"] = EMPTY
         reports["V1"] = {"accepted": False, "reason": "V0 mesh unavailable"}
     geo_depth = baselines.poisson_depth(obs)
     try:
-        geo_mesh = geometry.fuse_tsdf(geo_depth, obs.cameras)
+        geo_mesh = reconstruct(geo_depth, obs.cameras)
     except ValueError as e:
         if "No TSDF zero crossing" not in str(e):
             raise
         geo_mesh = EMPTY
     meshes["G0"] = geo_mesh
     if len(geo_mesh[1]):
-        v, f, reports["G1"] = baselines.calibrated_mesh(obs, geo_depth, geo_mesh)
+        v, f, reports["G1"] = baselines.calibrated_mesh(obs, geo_depth, geo_mesh, reconstruct=reconstruct)
         meshes["G1"] = (v, f)
     else:
         meshes["G1"] = EMPTY
@@ -67,11 +70,12 @@ def run_all(run, step):
         raise ValueError("Geometry comparisons require the validation-selected checkpoint")
     ids = protocol.load_protocol()["validation_ids"]
     sig = file_sha(run / "plan.json")
+    codec = plan_codec(load_json(run / "plan.json"))
     vae = network.load_vae()
     records = []
     for i in ids:
         print(f"Frozen validation mesh controls, building {i}", flush=True)
-        records.append(one(run, step, i, vae, sig))
+        records.append(one(run, step, i, vae, sig, codec))
     report = {k: metrics.aggregate([r[k] for r in records], ids) for k in ("V0", "V1", "G0", "G1")}
     write_json(run / "comparisons/summary.json", {"validation_ids": ids, "update": step, "methods": report})
     write_json(run / "stages/comparisons.json", {"time": now(), "update": step, "plan_sha256": sig, "count": len(ids)})

@@ -11,9 +11,10 @@ from pathlib import Path
 
 from . import protocol
 from .run_data import (DATA, HERE, MANIFEST, PACKAGE, QA_IDS, ROOT, SEED, TRAIN_SIZE,
-                       UPDATES, file_sha, load_json, now, sources, train_ids, write_json)
+                       UPDATES, checked_codec, codec_prompts, file_sha, load_json, now, plan_codec, sources, train_ids, write_json)
 
 OUT = ROOT / "outputs/pointcloud_vace/mesh_depth_full"
+REPAIR_OUT = ROOT / "outputs/pointcloud_vace/mesh_depth_repair"
 
 
 def status(run, phase, **record):
@@ -30,8 +31,14 @@ def verify_gate(run):
     if load_json(run / "exits/gate.json")["exit"] != 0:
         raise ValueError("The geometry gate did not exit cleanly")
     first = load_json(gate / "first_vae.json")
+    codec = plan_codec(load_json(run / "plan.json"))
     if first["device"] != "cuda" or first["latent_shape"] != [1, 16, 5, 64, 64]:
-        raise ValueError("No actual CUDA Wan VAE encode recorded for this gate")
+        raise ValueError("No correctly shaped actual CUDA Wan VAE encode recorded for the frozen geometry codec")
+    if data.get("geometry_codec", "native") != codec or first.get("geometry_codec", "native") != codec:
+        raise ValueError("Geometry gate belongs to a different representation")
+    if codec != "native" and (data.get("plan_sha256") != file_sha(run / "plan.json")
+                              or first.get("plan_sha256") != data.get("plan_sha256")):
+        raise ValueError("Repaired geometry gate does not match the frozen run plan")
     for i in QA_IDS:
         item = data["buildings"][str(i)]
         for arm in ("direct", "vae"):
@@ -40,7 +47,9 @@ def verify_gate(run):
                 raise ValueError(f"Missing passing mesh for gate building {i}, arm {arm}")
 
 
-def preflight():
+def preflight(codec="native"):
+    checked_codec(codec)
+    codec_prompts(codec)
     from . import gate
     import open3d
     from safetensors import safe_open
@@ -70,26 +79,29 @@ def preflight():
     free_gib = shutil.disk_usage(ROOT).free / 2**30
     if free_gib < 25:
         raise RuntimeError(f"Insufficient space for the full latent cache and meshes: {free_gib:.2f} GiB")
-    return {"time": now(), "validated_source_pairs": len(required), "train": len(train), "validation": 96,
+    return {"time": now(), "geometry_codec": codec, "validated_source_pairs": len(required), "train": len(train), "validation": 96,
             "independent_test": cfg["split_counts"]["test"], "gate_ids": QA_IDS,
             "accumulation": 4, "last_batch_size": TRAIN_SIZE % 4, "updates_per_epoch": UPDATES,
             "manifest_sha256": file_sha(MANIFEST), "protocol_sha256": file_sha(protocol.FROZEN),
             "open3d": open3d.__version__, "vae_tensor_count": nkeys, "free_gib": round(free_gib, 2)}
 
 
-def prepare(run, audit):
+def prepare(run, audit, codec="native"):
     from .gate import RULES
     run = run.resolve()
-    if run.parent != OUT or not run.name.startswith("run_"):
+    expected_root = OUT if codec == "native" else REPAIR_OUT
+    if run.parent != expected_root or not run.name.startswith("run_"):
         raise ValueError("Use a new run directory under the experiment output root")
-    check = preflight()
+    check = preflight(codec)
     review = load_json(audit)
-    verify_review(review)
+    verify_review(review, codec)
     run.mkdir(parents=True, exist_ok=False)
     write_json(run / "review.json", review)
     shutil.copyfile(protocol.FROZEN, run / "frozen_protocol.json")
+    positive, negative = codec_prompts(codec)
     plan = {"experiment": "natural_metric_mesh_vace", "created": now(), "seed": SEED,
-            "source_sha256": sources(), "preflight": check, "review_score": review["score"],
+            "geometry_codec": codec, "geometry_prompt": positive, "geometry_negative_prompt": negative,
+            "source_sha256": sources(codec), "preflight": check, "review_score": review["score"],
             "review_sha256": file_sha(run / "review.json"),
             "gate_rules": RULES, "gate_ids": QA_IDS, "training_count": TRAIN_SIZE,
             "target_epochs": 2, "max_epochs": 3, "batch": 1, "accumulate": 4,
@@ -98,22 +110,31 @@ def prepare(run, audit):
             "model": "Wan2.1-VACE-1.3B new VACE LoRA rank=alpha=16",
             "validation": "V0 metric mesh, exact frozen 96 and 8 crossed-condition buildings",
             "selection": "Among epochs that keep P95/precision/false-wall/success within the epoch-1 guards, choose highest low-support recall, then precision, then earliest update. Test split is sealed."}
+    if codec != "native":
+        plan["per_building_budget"] = {"condition_target_and_prediction_shape": [1, 16, 5, 64, 64],
+                                       "unique_camera_views": 16, "vace_sequences_per_building": 1}
     write_json(run / "plan.json", plan)
     status(run, "prepared", train_updates=0)
 
 
-def verify_review(review):
+def verify_review(review, codec="native"):
     score = review.get("score")
     if type(score) not in (int, float) or not math.isfinite(score) or not 98 <= score <= 100:
         raise ValueError("Implementation review score must be finite and between 98 and 100")
-    if review.get("source_sha256") != sources():
+    if review.get("geometry_codec", "native") != codec:
+        raise ValueError("Reviewed geometry codec differs from the requested codec")
+    if review.get("source_sha256") != sources(codec):
         raise ValueError("A passing implementation review of this exact source is required")
 
 
 def ensure_plan(run):
     plan = load_json(run / "plan.json")
     review = load_json(run / "review.json")
-    verify_review(review)
+    codec = plan_codec(plan)
+    verify_review(review, codec)
+    if codec != "native" and tuple(codec_prompts(codec)) != (
+            plan.get("geometry_prompt"), plan.get("geometry_negative_prompt")):
+        raise ValueError("Geometry prompts differ from the reviewed plan")
     if (plan["source_sha256"] != review["source_sha256"] or plan["review_score"] != review["score"]
             or plan["review_sha256"] != file_sha(run / "review.json")):
         raise ValueError("The reviewed source or launch authorization differs from the prepared plan")
@@ -191,7 +212,7 @@ def execute(run):
         try:
             if not (run / "gate/result.json").exists():
                 status(run, "three_building_gate", ids=QA_IDS, formal_updates=0)
-                rc = worker(run, "gate", "gate", ["--output", run / "gate"], lock)
+                rc = worker(run, "gate", "gate", ["--output", run / "gate", "--run", run], lock)
                 if rc and not (run / "gate/result.json").is_file():
                     raise RuntimeError(f"Gate worker exited {rc} before creating its report")
             gate = load_json(run / "gate/result.json")
@@ -250,17 +271,20 @@ def main():
     parser.add_argument("mode", choices=("check", "prepare", "execute", "status"))
     parser.add_argument("--run", type=Path)
     parser.add_argument("--review", type=Path)
+    parser.add_argument("--codec", "--geometry-codec", dest="codec", help="Representation for check or prepare.")
     args = parser.parse_args()
     if args.mode == "check":
-        print(preflight())
+        print(preflight(args.codec or "native"))
         return 0
     if args.run is None:
         parser.error("--run required")
     if args.mode == "prepare":
         if not args.review:
             parser.error("--review is required for a new run")
-        prepare(args.run, args.review)
+        prepare(args.run, args.review, args.codec or "native")
     elif args.mode == "execute":
+        if args.codec is not None:
+            parser.error("execute obtains its geometry codec exclusively from plan.json")
         return execute(args.run.resolve())
     else:
         print((args.run / "status.json").read_text())

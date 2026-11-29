@@ -43,8 +43,10 @@ def load_state(path, net, signature):
 def train_segment(run, end):
     from .supervisor import ensure_plan, verify_gate, verify_evaluation
     from . import protocol
-    ensure_plan(run)
+    from .run_data import codec_prompts, plan_codec
+    plan = ensure_plan(run)
     verify_gate(run)
+    codec = plan_codec(plan)
     if end not in (32, UPDATES, 2 * UPDATES, 3 * UPDATES):
         raise ValueError("Unexpected stopping update")
     previous_eval = {UPDATES: 32, 2 * UPDATES: UPDATES, 3 * UPDATES: 2 * UPDATES}.get(end)
@@ -61,7 +63,8 @@ def train_segment(run, end):
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     random.seed(SEED)
-    net = network.build_training(seed=SEED)
+    positive, negative = codec_prompts(codec)
+    net = network.build_training(seed=SEED, prompt=positive, negative_prompt=negative)
     checkpoint = weights / "training_state.pt"
     step = load_state(checkpoint, net, signature) if checkpoint.exists() else 0
     if step > end or step < (previous_eval or 0):
@@ -78,7 +81,7 @@ def train_segment(run, end):
         net.optimizer.zero_grad(set_to_none=True)
         batch_loss = 0.
         for offset, building in enumerate(buildings):
-            pair = training_pair(run, building, net.vae)
+            pair = training_pair(run, building, net.vae, codec)
             seed = SEED + (epoch - 1) * TRAIN_SIZE + batch_index * 4 + offset
             loss = network.flow_loss(net, pair["target"], pair["active"], seed=seed)
             if loss.numel() != 1 or not torch.isfinite(loss).item():

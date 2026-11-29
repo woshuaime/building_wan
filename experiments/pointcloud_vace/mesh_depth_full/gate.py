@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[3]
 if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
 from experiments.pointcloud_vace.mesh_depth_full import geometry as geo
+from experiments.pointcloud_vace.mesh_depth_full.run_data import (
+    checked_codec, decode_metric, encode_metric, file_sha, load_json, plan_codec, reconstruct_metric)
 
 IDS = (358, 3538, 1796)
 SAMPLES = 32768
@@ -168,9 +170,9 @@ def assess_surface(gt, prediction, rig, gt_depth):
                 mesh_vertices=len(pv), mesh_triangles=len(pf))
 
 
-def reconstruction(depth, rig, gt, gt_depth, path):
+def reconstruction(depth, rig, gt, gt_depth, path, codec="native"):
     try:
-        vertices, faces = geo.fuse_tsdf(depth, rig)
+        vertices, faces = reconstruct_metric(codec, depth, rig)
     except geo.EmptyReconstruction as exc:
         return dict(passed=False, obj=None, mesh_vertices=0, mesh_triangles=0, error=str(exc))
     geo.write_obj(path, vertices, faces)
@@ -182,13 +184,14 @@ def now():
     return datetime.now(timezone.utc).astimezone().isoformat()
 
 
-def run(data_root, output, device):
-    from experiments.pointcloud_vace.mesh_depth_full.network import load_vae, encode_clip, decode_clip
+def run(data_root, output, device, codec="native", plan_sha=None):
+    from experiments.pointcloud_vace.mesh_depth_full.network import load_vae
+    checked_codec(codec)
     output.mkdir(parents=True, exist_ok=True)
     if (output / "result.json").exists() or (output / "first_vae.json").exists():
         raise FileExistsError(f"Gate output already has a run record: {output}")
     result = dict(passed=False, status="running", started=now(), pid=os.getpid(), ids=list(IDS),
-                  rules=RULES, buildings={})
+                  rules=RULES, buildings={}, geometry_codec=codec, plan_sha256=plan_sha)
     result_path = output / "result.json"
     atomic_json(result_path, result)
     vae = None
@@ -212,15 +215,15 @@ def run(data_root, output, device):
             atomic_json(result_path, result)
             if vae is None:
                 vae = load_vae(device=device)
-            clip = geo.encode_depth(gt_depth, rig)
-            latent = encode_clip(vae, clip)
+            latent = encode_metric(codec, vae, gt_depth, rig)
             if building == IDS[0]:
                 atomic_json(output / "first_vae.json", dict(pid=os.getpid(), building_id=building, device=device,
-                            time=now(), stage="actual_gt_encode_completed", input_shape=list(clip.shape),
+                            time=now(), stage="actual_gt_encode_completed", geometry_codec=codec, plan_sha256=plan_sha,
+                            input_shape=[*gt_depth.shape, 3] if codec == "native" else list(gt_depth.shape),
+                            input_domain="native_THWC" if codec == "native" else "metric_camera_z_THW",
                             latent_shape=list(latent.shape), latent_dtype=str(latent.dtype)))
-            recovered = np.asarray(decode_clip(vae, latent))
-            metric = geo.decode_depth(recovered, rig)
-            row["vae"] = reconstruction(metric, rig, gt, gt_depth, folder / "gt_vae.obj")
+            metric = decode_metric(codec, vae, latent, rig)
+            row["vae"] = reconstruction(metric, rig, gt, gt_depth, folder / "gt_vae.obj", codec)
             row["passed"] = bool(row["direct"]["passed"] and row["vae"]["passed"])
             atomic_json(result_path, result)
         result["passed"] = all(result["buildings"][str(i)]["passed"] for i in IDS)
@@ -239,5 +242,12 @@ if __name__ == "__main__":
     parser.add_argument("--data-root", type=Path, default=ROOT / "data/pointcloud_vace/sample-data-organized")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
+    parser.add_argument("--run", type=Path, help="Use the geometry codec frozen in this run's plan.")
     args = parser.parse_args()
-    sys.exit(0 if run(args.data_root, args.output, args.device) else 1)
+    codec_name, signature = "native", None
+    if args.run is not None:
+        if args.output.resolve() != (args.run / "gate").resolve():
+            parser.error("Gate output must belong to the specified run")
+        plan_path = args.run / "plan.json"
+        codec_name, signature = plan_codec(load_json(plan_path)), file_sha(plan_path)
+    sys.exit(0 if run(args.data_root, args.output, args.device, codec_name, signature) else 1)
