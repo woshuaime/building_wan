@@ -750,3 +750,8 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
 
 独立 run 为 `outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852`。三栋 358/3538/1796 的直接与 VAE 成网共六项全部通过且验收进程退出 0，队列才从原版 Wan2.1-VACE-1.3B 启动新 LoRA。正式两轮均全覆盖 10,747 栋，最多按冻结的 96 栋对照决定第三轮。 上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 后续先查看 `status.json` 和 `gate/result.json`。正式阶段由 `first_formal_update.json`、`train_progress.json` 以及各 worker 的退出码确认。用户本次要求启动即交接。完整逐栋效果报告在完成接手时写入 upload。 [启动证据](outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/gate/first_vae.json) · [实验入口](experiments/pointcloud_vace/mesh_depth_full/README.md)
+
+
+## 2026-11-30　三栋成网验收结束
+
+同一 run 已于上海 02:09:23 按阈值停止。三栋 GT 深度直接成网全部通过，三栋 Wan VAE 往返未达标。358、3538、1796 的最差主要墙覆盖分别为 85.49%、77.99%、44.14%，门限 90%。1796 的超距预测竖墙占 14.67%，门限 5%；正式训练 0 次更新。 [阶段报告](upload/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md)

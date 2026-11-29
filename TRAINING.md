@@ -986,3 +986,8 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 在项目根目录用 `bash experiments/pointcloud_vace/mesh_depth_full/run.sh status --run outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852` 只读查看。原始数据、模型和旧实验只读。验收失败或 worker 异常会终止队列。
 
 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 [运行协议](experiments/pointcloud_vace/mesh_depth_full/README.md)
+
+
+## 2026-11-30　三栋成网验收结束
+
+同一 run 已于上海 02:09:23 按阈值停止。三栋 GT 深度直接成网全部通过，三栋 Wan VAE 往返未达标。358、3538、1796 的最差主要墙覆盖分别为 85.49%、77.99%、44.14%，门限 90%。1796 的超距预测竖墙占 14.67%，门限 5%；正式训练 0 次更新。 [阶段报告](upload/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md)
