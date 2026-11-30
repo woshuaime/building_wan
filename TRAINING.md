@@ -1006,3 +1006,8 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-11-30　第一轮验证从 219 号恢复
 
 上海 16:37:24，原 run 重新进入第 2,687 步的 96 栋验证。219 号复用原采样并完成评分（204,848 个三角面）；恢复后首个新建筑 257 号也已生成有效结果。16:38:25 按指标文件核查已完成 8/96 栋正确条件。前一轮 10,747 栋训练和原有验证结果均已复用。 官方验证在新的后台进程继续，运行参数采用冻结计划，开启 Python 原生故障栈记录。VS Code 的服务器终端用 `tmux attach -t mesh_resume_1130_1637` 查看实时日志，另一个窗口使用 `experiments/pointcloud_vace/mesh_depth_full/run.sh status --run outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021` 可读取队列状态。上次中断的原因精度到保存预测后、导出最终网格前。逐阶段复查成功通过，尚未定位具体故障函数。 [原错误及分阶段诊断](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/recovery/resume_20261130_163635/219_trace.log)
+
+
+## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
+
+上海 17:34:18 第一轮轮末验证正常退出。第一轮每次更新平均 12.37 秒。第二轮复用 10,747 栋的训练缓存，前 6 次更新平均 7.09 秒，训练峰值已分配显存 17.03 GiB。 显存占用率表示容量占比，和采样时 GPU 忙碌率分别记录。轮末另计 96 栋和 8 次错配验证时间。 [第二轮训练日志](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/logs/train_5374.log)
