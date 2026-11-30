@@ -996,3 +996,8 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-11-30　冻结两周期米制深度表征和全量训练
 
 358、3538、1796 经两周期相位深度编码、原生 Wan VAE 和局部平面成网，在同一原门槛下的最差墙覆盖分别为 99.41%、98.70%、91.23%。1796 的假墙面积比例为 1.06%。正式 run 为 `outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 上海时间 02:41:11，10,747 栋正式训练已完成第 1 次 AdamW 更新。建筑为 13295, 1443, 9499, 2744，FlowMatch loss 0.083558，裁剪前梯度范数 0.058875，本步 12.60 秒，PyTorch 峰值已分配显存 17.03 GiB。 既有调度器沿用单窗口与每轮 2,687 更新。状态查询 `bash experiments/pointcloud_vace/mesh_depth_full/run.sh status --run outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 [冻结计划](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/plan.json)
+
+
+## 2026-11-30　第一轮完整训练已结束，轮末验证在第七栋中断
+
+上海 12:06:48 已完成第一轮第 2,687 次正式更新，10,747 个训练 ID 各访问一次。轮末固定 96 栋验证已有 6 栋保存网格并完成评分。第 7 栋（219 号）已保存采样潜变量和相机参数，尚无最终网格或评分。12:11:07 验证进程以 −11（SIGSEGV）退出，队列停止，第二轮尚未开始。 第一步至第 2,687 步的日志已与原划分匹配。第 2,687 步 LoRA 与阶段摘要的 SHA256 一致；CPU 读回 `weights/training_state.pt`，对应 300 个 LoRA 参数张量、300 组 optimizer 状态和随机状态。评测日志最后到 219 号，具体故障函数尚待定位。16:19 查询时本组无运行进程，A6000 无计算进程。 [退出记录](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/exits/eval_2687.json) · [阶段报告](upload/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
