@@ -780,3 +780,5 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-12-07　20 栋 Mesh 配对推理交接
 
 唯一 run `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010`，tmux `mesh_lora_pair_20261207_044010`。用户要求队列自行运行。日常先读 `实验报告.md` 和已有三栏成片，`start` 会新建 run。配套输入掩码独立放在数据目录，SHA-256 `25edc4ee46f41d81d9942013bd329925219169d6e0729d2e4127156c8f0143d4`。本组使用既有权重推理。队列退出时生成正式报告和 upload 副本，逐样本视觉结论以之后的实际复核为准。 [报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md) · [运行说明](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md)
+
+东京 04:43:31 已确认首栋 10830 的 C_lin17 完成第 1/30 步，CUDA 同步后已分配 15.18 GiB。此刻两版权重对照成片为 0/20，后台队列继续执行。

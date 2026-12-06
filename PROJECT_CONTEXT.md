@@ -827,3 +827,5 @@ A6000 的默认长序列注意力已使用 Flash。新的 Triton 归一化保留
 用户授权 20 栋各跑两份 Orbit17 step600 LoRA 并后台交付。原 ZIP 仅有视频，已另制 `data/pointcloud_vace/20栋_密集墙面铺面_最终交付_掩码.zip`。20 条掩码共 1,620 帧，黑白像素无损往返，原生 832×480、16 fps。掩码依据当前视频的可见面片和轮廓估计，未取得人工真值。抽看了 10830、6613、881、15833 的掩码叠加帧。
 
 东京 04:40:10 派发 tmux `mesh_lora_pair_20261207_044010`，队列 PID 1543539。04:40:52 正在核验官方基座 SHA-256，两版预测 0/40、成片 0/20。最终状态看交付目录内的报告。 [实验入口](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md) · [运行报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md)
+
+东京 04:43:31 已确认首栋 10830 的 C_lin17 完成第 1/30 步，CUDA 同步后已分配 15.18 GiB。此刻两版权重对照成片为 0/20，后台队列继续执行。
