@@ -1011,3 +1011,10 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
 
 上海 17:34:18 第一轮轮末验证正常退出。第一轮每次更新平均 12.37 秒。第二轮复用 10,747 栋的训练缓存，前 6 次更新平均 7.09 秒，训练峰值已分配显存 17.03 GiB。 显存占用率表示容量占比，和采样时 GPU 忙碌率分别记录。轮末另计 96 栋和 8 次错配验证时间。 [第二轮训练日志](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/logs/train_5374.log)
+
+
+## 2026-12-07　20 栋 Mesh 配对推理的脚本入口
+
+`experiments/pointcloud_vace/dense_mesh_lora_pair/run.py` 用 scj Python 执行。`make-masks` 和 `check` 是 CPU 检查，`start` 会创建新 run 并启动 tmux。已派发的会话可用 `tmux attach -t mesh_lora_pair_20261207_044010` 查看，日常也可直接读取交付目录的 `实验报告.md`。临时帧数据在内存文件中随进程释放，成片发布前用 FFmpeg 完整解码。 [启动说明](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md)
+
+本次 CPU 核验通过 20 条逐帧掩码、VACE 实际预处理、三栏编码与 81 帧解码、298 项项目回归，以及规定的语法、编译和差异检查。scj Python 缺少 `os.memfd_create` 的问题在 CPU 阶段改用 `/dev/shm` 自动删除的临时文件后解决，修正发生在本轮 GPU 启动之前。

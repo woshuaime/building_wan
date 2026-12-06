@@ -937,3 +937,7 @@ GT 视频 V2 三轮权重的八栋验证已启动。将 905 栋按实测显示�
 ## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
 
 第 2,687 步在固定 96 栋正确条件及 8 次错配条件上完成验证。正确条件成功成网 96/96。逐栋平均低支撑墙面召回为 58.57%，平行假墙比例为 21.45%。第二轮于上海 17:34:42 完成首次更新。 [第 2,687 步完整验证](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/evaluation/update_02687/validation96.json)
+
+## 2026-12-07　20 栋密集墙面 Mesh 配对补全启动
+
+固定 run `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010`。20 栋各跑 `C_lin17/step600` 与 `C_ring17/step600`，计划 40 次。沿用旧 Orbit17 提示词和官方 Wan2.1-VACE-1.3B，新视频保持 832×480、81 帧、16 fps。两版共用二值掩码，白区填 RGB127。LoRA 仅加载到 VACE 分支，倍率 1，seed 20261018，30 步、CFG 5、sigma shift 5。三栏使用原生预测，逐栋完成后验收并发布。自动掩码编辑区的逐栋平均面积为全画面的 3.52% 至 8.66%。掩码评估是对已知像素和帧时间的核对，完整效果待视觉复核。 [运行报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md)

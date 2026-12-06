@@ -383,3 +383,7 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
 
 同一实验已完成第一轮全部 104 次验证，第二轮于上海 17:34:42 完成首次更新。 [本组阶段报告](upload/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
+
+## 2026-12-07　20 栋密集墙面 Mesh 的线性与循环 LoRA 对照
+
+20 条残缺 Mesh 视频已配齐逐帧二值掩码，选用两份 Orbit17 的 step600 LoRA，在 tmux 中后台运行。交付按栋生成三栏视频，并附一份实验报告。 [实验入口](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md) · [交付目录](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/)

@@ -775,3 +775,8 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
 
 上海时间 17:34:17，正确条件 96 栋和错配条件 8 次均已保存评分，验证进程 17:34:18 以退出码 0 结束。17:34:42 完成第二轮首个正式更新（累计第 2,688 步）。 截至上海 17:35:18，累计更新 2,693/5,374，第二轮已访问 24 栋。 远程终端可用 `tmux attach -t mesh_resume_1130_1637` 观察后续更新。 [第二轮训练日志](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/logs/train_5374.log)
+
+
+## 2026-12-07　20 栋 Mesh 配对推理交接
+
+唯一 run `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010`，tmux `mesh_lora_pair_20261207_044010`。用户要求队列自行运行。日常先读 `实验报告.md` 和已有三栏成片，`start` 会新建 run。配套输入掩码独立放在数据目录，SHA-256 `25edc4ee46f41d81d9942013bd329925219169d6e0729d2e4127156c8f0143d4`。本组使用既有权重推理。队列退出时生成正式报告和 upload 副本，逐样本视觉结论以之后的实际复核为准。 [报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md) · [运行说明](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md)
