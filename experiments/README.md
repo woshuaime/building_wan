@@ -238,3 +238,8 @@ GT 视频 V2 三轮权重的八栋留出验证已结束，8 条 81 帧三栏视�
 ## 2026-12-07　20 栋密集墙面 Mesh 视频配对补全
 
 同一批 20 栋以 `C_lin17/step600`、`C_ring17/step600` 各进行一次 81 帧 VACE 补全。两组共用同一套图像估计掩码和采样条件。 [实验入口](pointcloud_vace/dense_mesh_lora_pair/README.md) · [交付目录](../outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/)
+
+
+## 2026-12-07　20 栋 Mesh 配对推理与成片完成
+
+两份 LoRA 各完成 20 次推理，已交付 20 条 81 帧三栏视频。 [交付目录](../outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) · [正式报告](../upload/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md)
