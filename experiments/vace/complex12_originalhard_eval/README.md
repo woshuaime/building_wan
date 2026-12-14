@@ -1,4 +1,15 @@
-# Complex12 OriginalHard：已有 B/L/C/U/S 的完整轨迹评测
+# OriginalHard
+
+**60 条轨迹，复用 40 条、新增 20 条。**
+
+[成品](../../../outputs/VACE对照/OriginalHard/) · [报告](../../../docs/reports/20261026_Complex12_OriginalHard_已有权重评测报告.md) · [材料](../../../runs/vace/complex12_originalhard_eval/run_20261026_012033/) · [返回实验索引](../../README.md)
+
+全组成片、关键指标和跨实验依赖均保留。部分帧与过程恢复点已清理，无法按原步恢复训练。请按[分组明细](../../../docs/PROJECT_STRUCTURE.md)判断哪些操作仍然可用。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 建立：2026-10-26（UTC+09:00）。本实验仅做推理，使用已经完成训练的 LoRA；新增优化器更新为 **0**。实际状态以本页后续记录和 run 的 progress.json 为准。
 
@@ -29,11 +40,11 @@
 
 - 上传原包：`/mnt/windowsE/chuanjun/building_wan/data/buildingfiller_import/Complex12/Complex12_OriginalHard_20261025/BuildingFiller_Complex12_OriginalHard_512_20261025.zip`。
 - 源码：[scripts](scripts/)。公共模型加载与预处理沿用项目现有实现。
-- 本次 run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_originalhard_eval/run_20261026_012033`；导航见 [runs/run_20261026_012033](runs/run_20261026_012033/)。
+- 本次 run：`/mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_originalhard_eval/run_20261026_012033`；导航见 [runs/run_20261026_012033](runs/run_20261026_012033/)。
 - 冻结配置：[configs/run_20261026_012033.json](configs/run_20261026_012033.json)。只保存链接，真实配置在 run 内。
 - 解压工作副本在该 run 的 input_data/；原始上传目录、旧数据及旧 run 保持不变。
-- 旧权重来自 `/mnt/windowsE/chuanjun/building_wan/outputs/ComplexSingleOrbit_Rev1_Pilot_20261022/checkpoints/{C,U,S}/step300.safetensors`。
-- L 来自 `/mnt/windowsE/chuanjun/building_wan/outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors`，仅为参考，不与 C/U/S 叠加。
+- 旧权重来自 `/mnt/windowsE/chuanjun/building_wan/runs/ComplexSingleOrbit_Rev1_Pilot_20261022/checkpoints/{C,U,S}/step300.safetensors`。
+- L 来自 `/mnt/windowsE/chuanjun/building_wan/runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors`，仅为参考，不与 C/U/S 叠加。
 
 本轮没有新训练，不生成虚假的 checkpoints、训练 loss 或优化器恢复状态。已有权重的绝对路径与身份记录在 resolved_config.json，实际加载路径会打印到终端。预测复用通过目录链接完成，不复制大文件；导出到其他机器时应沿链接复制所需成果。
 
@@ -54,7 +65,7 @@ run 内按原约定提供 `00_看结果/`、`predictions/`、`metrics/`、`logs/
 1. `01_五方法同步对比.mp4`：2×4 布局，Before、GT、B、L / C、U、S、空位；各格内容原始 512×512，81 帧、16 FPS。
 2. `02_关键帧总览.png`：七行五列，B000/B020/B040/B060/B080，所有方法同帧同视角。
 
-入口提供 README、中文最终结论、训练/验证及困难样本指标表。收尾时另在项目 upload/ 写一份可独立阅读的完整实验报告，追加根目录长期 MD，保留历史正文。
+入口提供 README、中文最终结论、训练/验证及困难样本指标表。收尾时另在项目 docs/reports/ 写一份可独立阅读的完整实验报告，追加根目录长期 MD，保留历史正文。
 
 ## 5. 运行与状态
 
@@ -63,7 +74,7 @@ run 内按原约定提供 `00_看结果/`、`predictions/`、`metrics/`、`logs/
 只读状态命令：
 
 ```bash
-bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_originalhard_eval/run_20261026_012033/resume.sh
+bash /mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_originalhard_eval/run_20261026_012033/resume.sh
 ```
 
 该入口无参数只读；`--run` 或 `--resume` 才执行未完成队列。进程仍运行时不要重复启动。成功任务检查配置及完整输出后复用；异常任务保留真实退出码和输出，不自动重试。全部计算结束后状态先为 awaiting_visual_review，报告和最终验证完成才改为 complete。
@@ -81,14 +92,14 @@ bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_originalhard_eva
 
 用户进一步明确“跑起来就行，就可以结束这轮对话了，不需要实时监控，我在vscode的tmux能看到过程即可”。01:31:02（UTC+09:00）核查时，runner与C/CS09 worker实际存活，C去噪17/30，40条复用、2条新增已完成；VS Code所连tmux客户端位于complex12_rev1的originalhard81窗口。
 
-按此要求结束本轮主动跟踪，保留既有队列继续运行。队列包含剩余推理、统一指标、12栋视频/总览和复核图；计算结束状态为awaiting_visual_review。详细视觉分析、最终中文结论、upload实验报告和完成文档需下次接手核对真实产物后补齐，不能将本轮“已启动”写成“实验已全部完成”。长期文档的历史正文和旧实验产物继续保留。
+按此要求结束本轮主动跟踪，保留既有队列继续运行。队列包含剩余推理、统一指标、12栋视频/总览和复核图；计算结束状态为awaiting_visual_review。详细视觉分析、最终中文结论、正式实验报告和完成文档需下次接手核对真实产物后补齐，不能将本轮“已启动”写成“实验已全部完成”。长期文档的历史正文和旧实验产物继续保留。
 
 
 ## 2026-10-26：完整结果和视觉复核
 
 本次接手20条新worker均退出0；40复用+20新增，60/60轨迹、4860 PNG、12视频/12总览、逐帧/逐栋和身份汇总齐全，新增训练0。计算于02:30:25（UTC+09:00）结束后待复核，本次逐段查看CS09–CS12全部81帧联系图及六个原尺寸问题帧，补齐中文报告；程序解码视频与静态连续帧复核不冒充实时播放。
 
-[观看入口](runs/run_20261026_012033/00_看结果/README_从这里开始.md)、[最终结论](runs/run_20261026_012033/00_看结果/最终实验结论.md)、[可携带完整报告](../../../upload/20261026_Complex12_OriginalHard_已有权重评测报告.md)。run中的progress在真实交付核对后改为complete，原启动快照与失败记录保留。
+[观看入口](runs/run_20261026_012033/00_看结果/README_从这里开始.md)、[最终结论](runs/run_20261026_012033/00_看结果/最终实验结论.md)、[可携带完整报告](../../../docs/reports/20261026_Complex12_OriginalHard_已有权重评测报告.md)。run中的progress在真实交付核对后改为complete，原启动快照与失败记录保留。
 
 | 样本/旧身份 | B | L | C | U | S | 最低MAE |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -102,3 +113,5 @@ CS09/11改善明显，但CS09早期屋脊仍有细缝。CS10 B024连接斜面/�
 worker累计3731.366秒，峰值allocated/reserved17.143/25.832GiB。20新推理没有GPU重试；既有B/CS04的历史退出−6保留。最值得下一步研究的是固定骨干、普通C与预算的数据覆盖对照，再判断是否需要几何/Depth；没有自动启动。
 
 收尾实测：2026-10-26T02:42:50+09:00，progress=complete；60轨迹/4860 PNG与12总览可读，12视频完整解码证据齐全。298项CPU回归（57.214秒）及9项专用检查通过；详细检查见文档索引和run/logs/final_review.done.json。
+
+</details>

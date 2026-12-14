@@ -679,9 +679,9 @@ def main(argv=None):
         if args.output_dir is not None:
             args.output_dir = args.output_dir.resolve()
             require(not args.output_dir.exists(), "Output directory already exists; refuse overwrite")
-            allowed_root = (ROOT / "outputs/vace").resolve()
+            allowed_root = (ROOT / "runs/vace").resolve()
             require(args.output_dir.is_relative_to(allowed_root) and args.output_dir != allowed_root,
-                    "Output directory must be a new child of project outputs/vace")
+                    "Output directory must be a new child of project runs/vace")
         if args.run:
             return launch_run(args)
         config = load_frozen_config(args.config)

@@ -180,17 +180,23 @@ def schedule_for(ids, seed=SEED):
 
 
 def _uploaded_archives(run, data):
-    """Extract missing members into final locations, validate CRC, then remove ZIP.
+    """Import only the GT V2 package. The original stays in the shared inbox.
 
     Existing directories are reused; files with correct sizes are never replaced.
-    The allowed roots narrowly identify this upload rather than historical ZIPs.
+    Limit extraction to the two data roots declared by this experiment.
     """
-    upload = ROOT / "data/pointcloud_vace/gt_video_v2_upload"
-    archives = sorted(upload.glob("GT视频V2_A6000_3epoch_完整训练上传包_*.zip"))
+    upload = ROOT / "upload"
+    if upload.is_symlink():
+        raise ValueError("Upload root must be a local directory")
+    archives = sorted(upload.rglob("GT视频V2_A6000_3epoch_完整训练上传包_*.zip"))
+    if len({p.name for p in archives}) != len(archives):
+        raise ValueError("Multiple GT V2 packages have the same filename in upload. Check the source SHA-256.")
     checked = []
     destination = data.parent
     allowed = {"pointcloud_video_pairs_v2", "微调任务_GT视频V2_3epoch"}
     for archive in archives:
+        if archive.is_symlink() or not archive.resolve().is_relative_to(upload.resolve()):
+            raise ValueError(f"Invalid upload path: {archive}")
         _progress(run, "checking_uploaded_archive", archive=str(archive))
         archive_identity = identity(archive)
         with zipfile.ZipFile(archive) as handle:
@@ -205,6 +211,8 @@ def _uploaded_archives(run, data):
                 if relative.is_absolute() or ".." in relative.parts:
                     raise ValueError(f"Unsafe ZIP member: {member.filename}")
                 target = destination.joinpath(*relative.parts)
+                if not target.resolve().is_relative_to(destination.resolve()):
+                    raise ValueError(f"Unsafe import path: {target}")
                 if member.is_dir():
                     target.mkdir(parents=True, exist_ok=True)
                     continue
@@ -376,8 +384,7 @@ def prepare(run):
         archive_path = Path(archive["identity"]["path"])
         if identity(archive_path) != archive["identity"]:
             raise ValueError(f"Uploaded archive changed during validation: {archive_path}")
-        archive_path.unlink()
-        archive["uploaded_zip_deleted"] = True
+        archive["uploaded_zip_deleted"] = False
     report = dict(status="prepared", data_directory=str(data), cache_directory=str(cache),
                   split_counts=dict(counts), formal_videos=len(all_videos),
                   formal_video_bytes=sum(p.stat().st_size for p in all_videos),

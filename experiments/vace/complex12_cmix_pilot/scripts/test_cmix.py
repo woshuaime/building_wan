@@ -2,6 +2,7 @@
 import random
 import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -52,7 +53,6 @@ class CmixTests(unittest.TestCase):
 
     def test_cache_does_not_cross_versions(self):
         import torch
-        from pathlib import Path
         calls = []
         def sample(cs, start, version):
             return {'version': version}, common.np.zeros((5, 64, 64), common.np.float32), common.np.zeros((5, 64, 64), common.np.float32)
@@ -61,7 +61,7 @@ class CmixTests(unittest.TestCase):
             return {'input_latents': torch.zeros(1, 16, 5, 64, 64),
                     'vace_context': torch.full((1, 96, 5, 64, 64), 1.0 if sample['version'] == 'Rev1' else 2.0)}
         pipe = SimpleNamespace(device='cpu', vae=SimpleNamespace(to=lambda device: None))
-        with tempfile.TemporaryDirectory(dir=common.RUN / 'tmp') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); (root / 'cache').mkdir()
             with patch.object(training, 'RUN', root), patch.object(training, 'config', return_value={'config_id': 'test', 'training': {}}), \
                  patch.object(training, 'training_sample', sample), patch('vace_roof_training.encode_sample', encode):
@@ -73,7 +73,9 @@ class CmixTests(unittest.TestCase):
         self.assertEqual(values, [1.0, 2.0, 1.0])
 
     def test_original_training_and_inference_parameters_retained(self):
-        old = common.read_json(common.REV1_RUN / 'resolved_config.json')
+        old = common.verified_run_config(common.REV1_RUN)
+        self.assertTrue(Path(old['training']['initialization']).samefile(
+            common.REV1_RUN / 'checkpoints/shared_initialization.safetensors'))
         new = common.config()
         self.assertEqual(old['model'], new['model'])
         self.assertEqual(old['inference'], new['inference'])

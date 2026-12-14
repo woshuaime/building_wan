@@ -1,10 +1,12 @@
+> 历史专题，保留当时的操作与参数。当前目录和已清理内容请查[路径对照](PROJECT_STRUCTURE.md)。
+
 # VACE执行：准备、故障、完成与持续更新
 
 最近补记：2026-10-23（UTC+08:00，北京时间）。本文件持续保留P01模型准备、CPU检查、真实启动、八例Base复用与故障处理的完整过程。历史正文已恢复在原文件内，后续进展按日期追加；归档仅作备份，无需离开本文件才能阅读旧记录。
 
 阅读顺序：[此前累计正文](#history-records) → [2026-10-23阶段更新](#update-20261023) → [本次历史恢复及生效约定](#history-repair)。旧段落的“当前”“下一步”、命令和PID按其记录时点理解；较晚的更正与实际完成证据在后文，旧命令不因此重新执行。
 
-截至本次修复：Pilot8系列及Complex12的C/U/S各300更新、五方法60条81帧已完成。本次仅修复文档；[实验入口](../experiments/README.md)和[文档索引](../docs/DOCUMENTATION_INDEX.md)仍可直接使用。
+截至本次修复：Pilot8系列及Complex12的C/U/S各300更新、五方法60条81帧已完成。本次仅修复文档；[实验入口](../experiments/README.md)和[文档索引](DOCUMENTATION_INDEX.md)仍可直接使用。
 
 <a id="history-records"></a>
 
@@ -446,7 +448,7 @@ Complex12 C在服务器挂载恢复后从40真实更新恢复到300；U/S各300�
 
 #### 6. 维护与当前操作
 
-配置、输出、训练代码和历史事实分别查 [configs](../configs/README.md)、[outputs](../outputs/README.md)、[scripts](../scripts/README.md) 与 [实验台账](../EXPERIMENTS.md)。当前终端状态、失败处理和规定CPU检查统一见 [TRAINING](../TRAINING.md)。
+配置、输出、训练代码和历史事实分别查 [configs](../configs/README.md)、[outputs](../runs/README.md)、[scripts](../scripts/README.md) 与 [实验台账](../EXPERIMENTS.md)。当前终端状态、失败处理和规定CPU检查统一见 [TRAINING](../TRAINING.md)。
 
 既有tmux名称和PID只是当时记录，不能保证重启后仍存在。本次没有创建终端任务、调整环境、重新训练或推理；原run报告和冻结配置不因文档整理改写。
 <!-- RETAINED_UPDATE_END -->
@@ -459,4 +461,4 @@ Complex12 C在服务器挂载恢复后从40真实更新恢复到300；U/S各300�
 
 以后在本文件按日期追加阶段进展、失败与修复、参数变更、结论和核查范围。需要纠正旧结论时，说明原判断、后来的证据及新结论；原记录继续保留。可以在顶部维护简短状态和阅读索引，不能用摘要或归档链接替换历史正文。
 
-本次修复依据原文件备份及Git记录恢复，没有补造新的运行经历；原数据、权重、视频、指标、冻结报告和现有非Markdown工作保持原样。此次检查与恢复范围见[文档索引](../docs/DOCUMENTATION_INDEX.md)中的后续补记。
+本次修复依据原文件备份及Git记录恢复，没有补造新的运行经历；原数据、权重、视频、指标、冻结报告和现有非Markdown工作保持原样。此次检查与恢复范围见[文档索引](DOCUMENTATION_INDEX.md)中的后续补记。

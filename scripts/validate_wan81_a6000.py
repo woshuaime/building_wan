@@ -120,7 +120,7 @@ def main() -> None:
     checkpoint_dir = checkpoint_dir.resolve()
     step, checkpoint = latest_checkpoint(checkpoint_dir)
     experiment_name = checkpoint_dir.name
-    output = root / "outputs/validation" / experiment_name / f"step-{step}"
+    output = root / "runs/validation" / experiment_name / f"step-{step}"
     output.mkdir(parents=True, exist_ok=True)
     config_path = output / "validation_config.json"
 

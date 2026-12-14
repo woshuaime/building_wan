@@ -84,7 +84,7 @@ def prepare(run):
     for k in ("conditioning", "model_mask", "gt"):
         sample[k][0].save(run / "checks" / f"first_training_frame_{k}.png")
     np.savez_compressed(run / "checks/first_training_labels.npz", known=labels[:, 0], real=labels[:, 1], weak=labels[:, 2])
-    reference_path = ROOT / "outputs/pointcloud_vace/0_v3_base/run_20261109_175027/config.json"
+    reference_path = ROOT / "runs/pointcloud_vace/0_v3_base/run_20261109_175027/config.json"
     reference = json.loads(reference_path.read_text())
     prompt = (DATA / "0_v3/prompt.txt").read_text()
     (run / "prompt.txt").write_text(prompt)

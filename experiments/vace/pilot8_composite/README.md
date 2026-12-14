@@ -1,4 +1,13 @@
-# Pilot8：CPU缺口回贴诊断
+# 硬边界回贴
+
+**八栋 CPU 诊断。原始预测与回贴画面分开。**
+
+[材料](../../../runs/vace/composite_check/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。**历史检查已完成**，八例各三个成果。本项用已有Base预测判断错误来自缺损区还是已知区域，未训练、未加载新模型、未增加GPU推理。
 
@@ -11,7 +20,7 @@ Base会同时改变缺口、原有墙面和背景。把非缺损区域还原为D
 ## 输入、结果与边界
 
 - 数据身份、512×512/81帧/16FPS与 [原始Base实验](../pilot8_base/README.md)相同，编号01–08不变。
-- [八例成果](runs/cpu_check/)的物理位置为 `outputs/vace/composite_check/01–08/`。
+- [八例成果](runs/cpu_check/)的物理位置为 `runs/vace/composite_check/01–08/`。
 - [CPU实现](../../../scripts/composite_vace_results.py)读取现有预测和原始Damaged/Exact；GT仅用于并排比较。
 - 原始Base的四文件目录保持独立，Composite结果不能覆盖或冒充原始预测。
 
@@ -28,3 +37,5 @@ Base会同时改变缺口、原有墙面和背景。把非缺损区域还原为D
 后续 [LoRA17](../pilot8_lora17/README.md)、[LoRA81](../pilot8_lora81/README.md)与 [Complex12](../complex12_rev1/README.md)展示的都是原始模型预测，未采用这里的回贴。比较它们时应选对应Base原始结果，不能用Composite代替Base来改变评价口径。
 
 本目录保留这次诊断的来源与结论，不需要再运行、删除或合并到新的正式结果中。
+
+</details>

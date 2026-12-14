@@ -13,7 +13,7 @@ from experiments.pointcloud_vace.mesh_depth_full import gate, geometry as geo
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data/pointcloud_vace/sample-data-organized"
-DEFAULT = ROOT / "outputs/pointcloud_vace/mesh_depth_repair/diagnosis_20261130_023223"
+DEFAULT = ROOT / "runs/pointcloud_vace/mesh_depth_repair/diagnosis_20261130_023223"
 
 
 def scene(i):

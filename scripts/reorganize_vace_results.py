@@ -23,7 +23,7 @@ from vace_p01_results import HEADER_HEIGHT, SIZE, comparison_panel, ffmpeg_binar
 from vace_p01_reuse import check_no_symlink_components
 
 
-OUTPUT_ROOT = baseline.ROOT / "outputs/vace/test"
+OUTPUT_ROOT = baseline.ROOT / "runs/vace/test"
 FINAL_NAMES = ("01_补全结果.mp4", "02_补前_补后_GT_三栏对比.mp4",
                "03_补前_补后_GT_三行总览.png", "04_缺损_Mask_预测_GT_四栏验证.png")
 VIDEO_SIZE = (1536, 544)

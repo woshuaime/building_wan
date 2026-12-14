@@ -26,7 +26,7 @@ DEFAULT_MODEL = os.environ.get("CLAUDE_WORKER_MODEL", "claude-sonnet-5")
 API_URL = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/") + "/v1/messages"
 MAX_ROUNDS = 20
 MAX_OUTPUT = 30_000
-READ_ONLY_TOP_LEVEL = {"data", "models", "checkpoints", "cache", "outputs"}
+READ_ONLY_TOP_LEVEL = {"data", "models", "checkpoints", "cache", "outputs", "runs", "upload", "logs", "MeasDiff3D"}
 DENIED_EXECUTABLES = {
     "rm", "rmdir", "dd", "mkfs", "shutdown", "reboot", "poweroff",
     "git-reset", "git-clean", "git-push", "scancel", "sbatch",
@@ -335,7 +335,7 @@ Implement only the concrete task approved by the user and delegated by GPT. GPT 
 Rules:
 - Stay inside the approved paths and task scope. Inspect before editing.
 - Never reveal, print, store, or request API keys or other secrets.
-- Treat data/, models/, checkpoints/, cache/, and outputs/ as read-only through file tools.
+- Treat data/, models/, checkpoints/, cache/, outputs/, runs/, upload/, logs/, and MeasDiff3D/ as read-only through file tools.
 - Never delete datasets/checkpoints, rewrite Git history, force-push, or make unrelated refactors.
 - Do not claim success without evidence. Distinguish static checks from GPU/runtime validation.
 - Do not start training unless the delegation explicitly permits it. Prefer a short smoke test before long work.

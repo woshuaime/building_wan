@@ -1,4 +1,15 @@
-# GT V2 三维框架、整栋点分布与 VACE 联合训练
+# 三维框架监督
+
+**只完成 CPU 准备，保留数据库。**
+
+[材料](../../../runs/pointcloud_vace/adapter_gt_v2_structure/run_20261120_044354/) · [返回实验索引](../../README.md)
+
+现有 `data.json`、`geometry.sqlite` 和 `prepared.json` 是准备记录，尚无可交付的正式生成结果。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 每栋从实测残缺点预测一组共享端点、带类型的边和三角形表面片。点在预测表面内生成。整圈相机共享一次预测的框架和点集。VACE 在这些投影条件下生成独立 RGB 视频。数据准备可以提前在 CPU 做完。训练、恢复和正式验证由用户手动占用单卡。
 
@@ -8,7 +19,7 @@
 cd /mnt/windowsE/chuanjun/building_wan
 PY=/home/shi/miniconda3/envs/scj/bin/python
 ENTRY=experiments/pointcloud_vace/adapter_gt_v2_structure/scripts/run.py
-RUN=outputs/pointcloud_vace/adapter_gt_v2_structure/run_20261120_044354
+RUN=runs/pointcloud_vace/adapter_gt_v2_structure/run_20261120_044354
 
 # 可重复运行的 CPU 准备
 CUDA_VISIBLE_DEVICES='' "$PY" -Bu "$ENTRY" prepare --run "$RUN"
@@ -51,3 +62,5 @@ GPU 锁与 V2 训练和现有 VACE 流程共用。卡忙时立即返回。Ctrl+C
 ## CPU 就绪记录
 
 东京 2026-11-20 05:01:56 已发布 `prepared.json`。10,747 栋训练、8 栋验证、53,735 个可用排程窗口，数据库 3,892,776,960 字节，SQLite 完整性检查通过。49 栋超过 96 个几何角点的容量，原八栋中最大为 40 个。项目 298 项、原 V2 36 项和本实验 13 项 CPU 检查通过。使用原冻结 VAE 权重在 CPU 上完成 17 帧小窗解码并得到有限、非零的输入梯度。新 run 的 GPU 更新量与正式推理量均为 0。
+
+</details>

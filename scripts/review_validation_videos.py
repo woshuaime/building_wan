@@ -16,7 +16,7 @@ import imageio.v3 as iio
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-VIDEO_DIR = Path("outputs/validation/validation_all_single_orbit")
+VIDEO_DIR = Path("runs/validation/validation_all_single_orbit")
 OUT = VIDEO_DIR / "_review"
 STEP_RE = re.compile(r"step-(\d+)\.mp4")
 

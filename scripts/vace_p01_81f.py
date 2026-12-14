@@ -87,7 +87,7 @@ def read_gt_B020(config, project_root=ROOT):
 
 
 def check_output_volume():
-    destination = ROOT / "outputs/vace"
+    destination = ROOT / "runs/vace"
     existing = destination
     while not existing.exists():
         existing = existing.parent
@@ -212,7 +212,7 @@ def publish_results(staged, destination):
 def run_once(state):
     check_output_volume()
     experiment_config()
-    final = ROOT / "outputs/vace" / f"P01_465_81f_{datetime.now(timezone.utc):%Y%m%d_%H%M%S}_{os.getpid()}"
+    final = ROOT / "runs/vace" / f"P01_465_81f_{datetime.now(timezone.utc):%Y%m%d_%H%M%S}_{os.getpid()}"
     events = {}
 
     def receive_event(event):

@@ -27,6 +27,6 @@ export PYTHONDONTWRITEBYTECODE=1
 export DIFFSYNTH_SKIP_DOWNLOAD=True
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
-OUTPUT_DIR="$PROJECT_ROOT/outputs/vace/P01_465_17f_baseline_run_$(date -u +%Y%m%dT%H%M%S)_$$"
+OUTPUT_DIR="$PROJECT_ROOT/runs/vace/P01_465_17f_baseline_run_$(date -u +%Y%m%dT%H%M%S)_$$"
 printf '\nOne foreground VACE P01 experiment. Output directory:\n%s\n\n' "$OUTPUT_DIR"
 exec "$PYTHON_BIN" -u -B scripts/vace_p01.py --run --output-dir "$OUTPUT_DIR"

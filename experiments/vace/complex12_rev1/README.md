@@ -1,4 +1,15 @@
-# Complex12 Rev1：十二栋单轨配对实验
+# Complex12 Rev1
+
+**C、U、S 各 300 步，五方法共 60 条轨迹。**
+
+[成品](../../../outputs/VACE对照/Complex12/) · [报告](../../../docs/reports/20261022_Complex12_Rev1_十二栋单轨实验报告.md) · [材料](../../../runs/ComplexSingleOrbit_Rev1_Pilot_20261022/) · [返回实验索引](../../README.md)
+
+全组成片、关键指标和跨实验依赖均保留。部分帧与过程恢复点已清理，无法按原步恢复训练。请按[分组明细](../../../docs/PROJECT_STRUCTURE.md)判断哪些操作仍然可用。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。研究问题：普通LoRA C、均匀缺损加权U和结构带加权S，哪种方式对完整环绕建筑补全更有效？
 
@@ -16,7 +27,7 @@
 | 配置与方法 | [冻结配置](configs/pilot_20261022.json)、[原任务书](runs/20261022/task_brief.txt)、[损失映射](runs/20261022/mask_loss_mapping.md)、[共同采样表](runs/20261022/shared_sampling_table.csv) |
 | 实际状态与日志 | [progress.json](runs/20261022/progress.json)、[logs](runs/20261022/logs/)、[恢复入口](runs/20261022/resume.sh) |
 
-物理RUN_ROOT为 `/mnt/windowsE/chuanjun/building_wan/outputs/ComplexSingleOrbit_Rev1_Pilot_20261022/`。本页runs只是指向该目录的链接，没有复制或迁移成果。原run/scripts是到本实验scripts的兼容链接；正式源码只在本实验维护。
+物理RUN_ROOT为 `/mnt/windowsE/chuanjun/building_wan/runs/ComplexSingleOrbit_Rev1_Pilot_20261022/`。本页runs只是指向该目录的链接，没有复制或迁移成果。原run/scripts是到本实验scripts的兼容链接；正式源码只在本实验维护。
 
 ## 2. 数据身份与划分
 
@@ -174,8 +185,10 @@ B/CS04在保存完整预测后原生退出−6，独立复核后保留有效输�
 
 ## 2026-10-24：可带回家分析的完整报告
 
-日期采用UTC+09:00。新增 [Complex12 Rev1十二栋单轨实验报告](../../../upload/20261022_Complex12_Rev1_十二栋单轨实验报告.md)，可单独复制阅读。它从本实验冻结配置、采样、运行/错误记录、原始CSV和已有连续帧复核中整理，包含方法原理、训练与推理细节、900正式更新及6临时检查的区别、耗时/显存口径、逐栋数值与问题帧。
+日期采用UTC+09:00。新增 [Complex12 Rev1十二栋单轨实验报告](../../../docs/reports/20261022_Complex12_Rev1_十二栋单轨实验报告.md)，可单独复制阅读。它从本实验冻结配置、采样、运行/错误记录、原始CSV和已有连续帧复核中整理，包含方法原理、训练与推理细节、900正式更新及6临时检查的区别、耗时/显存口径、逐栋数值与问题帧。
 
 报告延续原结论：普通C相对B有较大改善；S的平均缺口优势有限，验证集S对U的改善集中于CS12，且保留区和闭环有代价。复杂屋脊尚未准确恢复；建议下一次独立实验做多训练种子配对确认，不在本次自动执行。
 
-本实验仍为C/U/S各300、五方法60条已完成，未重新训练或推理。原run及其冻结报告保持原样。后续每组独立实验都按 [upload说明](../../../upload/README.md) 留对应报告，同时继续累积本README和根目录长期历史。
+本实验仍为C/U/S各300、五方法60条已完成，未重新训练或推理。原run及其冻结报告保持原样。后续每组独立实验都按 [报告规范](../../../docs/reports/README.md) 留对应报告，同时继续累积本README和根目录长期历史。
+
+</details>

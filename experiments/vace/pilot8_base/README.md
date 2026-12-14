@@ -1,4 +1,13 @@
-# Pilot8：原始VACE八例基线
+# 八栋原版基线
+
+**八栋 81 帧原始结果，供微调结果对照。**
+
+[材料](../../../runs/vace/test/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。研究问题：原始VACE-1.3B能否恢复BuildingFiller八栋建筑的缺口？**P01–P08全部81帧已完成**，本目录归拢已有结果，没有启动新运行。
 
@@ -35,7 +44,7 @@ P01独立包与八例总包已通过身份对应检查。八例包位于 `data/b
 
 | 内容 | 路径 |
 | --- | --- |
-| 八例正式结果 | [runs/base81](runs/base81/) → outputs/vace/test/ |
+| 八例正式结果 | [runs/base81](runs/base81/) → runs/vace/test/ |
 | P01最早81帧结果 | [runs/p01_first81](runs/p01_first81/) |
 | P01数据交接检查 | [runs/p01_handoff](runs/p01_handoff/) |
 | 总流程与恢复 | [vace_building_test.py](../../../scripts/vace_building_test.py) |
@@ -60,3 +69,5 @@ P04屋顶凹槽/台阶、P06深色洞口未被Base可靠恢复，是后续两例
 历史P04开始前曾发生T5哈希检查异常，模型推理尚未开始；后续独立检查匹配并按用户授权继续完成。记录保留，不认定其原生或硬件根因已解决。早期P01未保留完整运行manifest，不能从视频反推种子；既有脚本、冻结参数、数据与后续复核是其可追溯范围。
 
 [Composite](../pilot8_composite/README.md)只做CPU诊断；[LoRA81](../pilot8_lora81/README.md)复用这八例Base，未无差别重跑。日常直接查看已有结果；[启动脚本](../../../scripts/run_vace_building_test.sh)无参数会执行任务，不应用于状态检查。历史过程见 [归档台账](../../../docs/history/20261023_before_structure/EXPERIMENTS.md)。
+
+</details>

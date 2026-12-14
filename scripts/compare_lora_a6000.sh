@@ -5,7 +5,7 @@
 #   bash scripts/compare_lora_a6000.sh --run        # also generate the six videos
 #   bash scripts/compare_lora_a6000.sh --run --date 0928
 #
-# Output goes to outputs/validation/<date>/ in the project root.
+# Output goes to runs/validation/<date>/ in the project root.
 # Training must not be running: the validator loads the full Wan pipeline.
 
 set -euo pipefail
@@ -31,7 +31,7 @@ cd "$ROOT"
 FIRST="checkpoints/building_wan_a6000_single_orbit_all"
 SECOND_DIR="$FIRST"
 
-OUTDIR="$ROOT/outputs/validation/$DATE"
+OUTDIR="$ROOT/runs/validation/$DATE"
 mkdir -p "$OUTDIR"
 
 CONFIG="$OUTDIR/validation_config.json"

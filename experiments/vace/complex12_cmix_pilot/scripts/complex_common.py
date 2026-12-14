@@ -17,13 +17,14 @@ from PIL import Image, ImageFilter
 SCRIPTS = Path(__file__).resolve().parent
 PROJECT = SCRIPTS.parents[3]
 RUN = Path(os.environ['CMIX_RUN_ROOT']).resolve()
-if not RUN.is_relative_to(PROJECT / 'outputs/vace/complex12_cmix_pilot'):
+if not RUN.is_relative_to(PROJECT / 'runs/vace/complex12_cmix_pilot'):
     raise ValueError('C_mix outputs must remain in their own run')
-REV1_RUN = PROJECT / 'outputs/ComplexSingleOrbit_Rev1_Pilot_20261022'
-HARD_RUN = PROJECT / 'outputs/vace/complex12_originalhard_eval/run_20261026_012033'
+REV1_RUN = PROJECT / 'runs/ComplexSingleOrbit_Rev1_Pilot_20261022'
+HARD_RUN = PROJECT / 'runs/vace/complex12_originalhard_eval/run_20261026_012033'
 PYTHON = '/home/shi/miniconda3/envs/scj/bin/python'
 sys.path.insert(0, str(PROJECT / 'scripts'))
 sys.path.insert(0, str(PROJECT / 'code/DiffSynth-Studio'))
+from project_layout import verified_run_config
 TRAIN = ['CS01', 'CS03', 'CS05', 'CS06', 'CS07', 'CS09', 'CS10', 'CS11']
 VAL = ['CS02', 'CS04', 'CS08', 'CS12']
 IDS = [f'CS{i:02}' for i in range(1, 13)]
@@ -54,11 +55,7 @@ def config_id(c):
 
 @lru_cache(maxsize=1)
 def config():
-    c = read_json(RUN / 'resolved_config.json')
-    fingerprint = c.pop('config_id')
-    require(config_id(c) == fingerprint, 'Frozen configuration changed')
-    c['config_id'] = fingerprint
-    return c
+    return verified_run_config(RUN, PROJECT)
 
 def read_csv(path):
     with Path(path).open(newline='', encoding='utf-8-sig') as f:

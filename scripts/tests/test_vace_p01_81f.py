@@ -335,7 +335,7 @@ class LauncherLifecycleTests(unittest.TestCase):
             for signum, handler in original_handlers.items():
                 self.assertEqual(signal.getsignal(signum), handler)
             self.assertEqual((foreign / "keep.txt").read_text(), "preserve")
-            output_root = root / "outputs/vace"
+            output_root = root / "runs/vace"
             finals = list(output_root.iterdir()) if output_root.exists() else []
             if actual == 0:
                 self.assertEqual(len(finals), 1)

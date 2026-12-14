@@ -21,8 +21,8 @@ from vace_p01 import ROOT, adapt_images, require, sha256
 from vace_p01_results import HEADER_HEIGHT, SIZE, comparison_panel, ffmpeg_binary, save_png_exclusive
 
 
-INPUT_ROOT = ROOT / "outputs/vace/test"
-OUTPUT_ROOT = ROOT / "outputs/vace/composite_check"
+INPUT_ROOT = ROOT / "runs/vace/test"
+OUTPUT_ROOT = ROOT / "runs/vace/composite_check"
 FINAL_NAMES = ("01_仅缺口补全.mp4", "02_四方视频对比.mp4", "03_关键帧对比.png")
 LABELS = ("Before", "Raw Prediction", "Composite", "GT")
 

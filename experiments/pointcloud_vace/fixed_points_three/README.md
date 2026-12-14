@@ -1,12 +1,22 @@
-> 2026-11-11 当前入口：[保留的最终结果](../../../outputs/pointcloud_vace/fixed_points_three/交付_20261110_234704)。只有三条四栏视频和实验报告.md；旧run链接及.archive已经实际删除。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+# 固定三维补点
 
-# 三栋固定三维补点与D-3000对照
+**三栋五栏对照。Origin 是实测参考，也有天然缺口。**
+
+[成品](../../../outputs/点云补全/固定三维补点/) · [报告](../../../docs/reports/20261110_三栋固定三维补点_与D3000对照_实验报告.md) · [材料](../../../runs/pointcloud_vace/fixed_points_three/交付_20261110_234704/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
+
+> 2026-11-11 当前入口：[保留的最终结果](../../../runs/pointcloud_vace/fixed_points_three/交付_20261110_234704)。只有三条四栏视频和实验报告.md；旧run链接及.archive已经实际删除。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+
 
 2026-11-10执行，2026-11-11（UTC+09）完成静态复核与报告。用户授权仅到三栋结果交付；新训练、新Wan推理均为0，500步模块未执行。
 
-固定run：`outputs/pointcloud_vace/fixed_points_three/run_20261110_234704`。三栋同一算法：01=eave_3230、04=strip_5016、07=wall_10416。D-3000复用`outputs/pointcloud_vace/adapter_d_eval/run_20261110_150749`，旧输出不改。
+固定run：`runs/pointcloud_vace/fixed_points_three/run_20261110_234704`。三栋同一算法：01=eave_3230、04=strip_5016、07=wall_10416。D-3000复用`runs/pointcloud_vace/adapter_d_eval/run_20261110_150749`，旧输出不改。
 
-[详细报告](../../../upload/20261110_三栋固定三维补点_与D3000对照_实验报告.md)；[看视频入口](../../../outputs/pointcloud_vace/fixed_points_three/run_20261110_234704/00_看结果/README_从这里开始.md)。
+[详细报告](../../../docs/reports/20261110_三栋固定三维补点_与D3000对照_实验报告.md)；[看视频入口](../../../runs/pointcloud_vace/fixed_points_three/交付_20261110_234704/)。
 
 ## 实现与数据隔离
 
@@ -31,7 +41,7 @@
 只读状态：
 
 ```bash
-cat /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/fixed_points_three/run_20261110_234704/status.json
+cat /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/fixed_points_three/run_20261110_234704/status.json
 ```
 
 run.py是执行入口，不是状态查询；遇到generation_all_frozen.json会拒绝重新生成，避免评分后覆盖候选。当前run已经完成，不执行它刷新状态。若未来用户明确授权复验，应新建时间戳目录后调用：
@@ -48,7 +58,7 @@ review.py只在冻结与评分后制图，不修改候选；报告与源码哈�
 
 ## 2026-11-11：当前只看这四个交付文件
 
-[打开交付文件夹](../../../outputs/pointcloud_vace/fixed_points_three/交付_20261110_234704)：01_檐口_四栏对比.mp4、04_长墙_四栏对比.mp4、07_墙面_四栏对比.mp4、实验报告.md。文件夹内仅这四项，视频及报告内容与原件相同。
+[打开交付文件夹](../../../runs/pointcloud_vace/fixed_points_three/交付_20261110_234704)：01_檐口_四栏对比.mp4、04_长墙_四栏对比.mp4、07_墙面_四栏对比.mp4、实验报告.md。文件夹内仅这四项，视频及报告内容与原件相同。
 
 用户更正后，中间文件集中到同级.archive/run_20261110_234704；原run名称是兼容符号链接，旧配置和报告中的路径仍有效。以上历史过程说明保留，当前对用户的交付以四文件目录为准，不要求查看中间图、CSV、帧目录或日志。没有重编码、重算和新GPU任务。
 
@@ -63,3 +73,5 @@ review.py只在冻结与评分后制图，不修改候选；报告与源码哈�
 ## 2026-11-12：五栏视频点数与mesh使用说明
 
 当前同名五栏成片已加双行点数及来源标题，整片2496×1248，每栏原图832×480、81帧/16 FPS。Origin739/4639/823，剩余696/4597/823，固定结果739＝696＋43、4603＝4597＋6、823＝823＋0。D只有视频，输出三维点数不适用。下排左为RGB127编辑占位，中为D生成视频面片，右为固定点云渲染；D训练用mesh弱监督，本次推理不读mesh。媒体源码新增--annotate-counts，对已记录SHA的旧五栏右下裁图；不重算几何或评估，旧无损点集/帧没有恢复。三视频一报告保持不变，当前校验值见报告11月12日附录。
+
+</details>

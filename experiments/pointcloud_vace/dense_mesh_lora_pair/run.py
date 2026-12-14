@@ -36,8 +36,8 @@ from vace_p01_environment import EXPECTED_PYTHON, check_environment
 INPUT = ROOT / "data/pointcloud_vace/20栋_密集墙面铺面_最终交付"
 MASK_PACK = INPUT.with_name(INPUT.name + "_掩码.zip")
 SOURCE_SHA = "6adee66745fa00016a5833815efb536cc43efc04e4a7dc3eb98081ca6eb2d14a"
-PREVIOUS = ROOT / "outputs/vace/complex12_orbit17_pair/run_20261027_200842"
-OUTPUT_ROOT = ROOT / "outputs/pointcloud_vace/dense_mesh_lora_pair"
+PREVIOUS = ROOT / "runs/vace/complex12_orbit17_pair/run_20261027_200842"
+OUTPUT_ROOT = ROOT / "runs/pointcloud_vace/dense_mesh_lora_pair"
 METHODS = ("C_lin17", "C_ring17")
 ARCHIVE_CONFIG_ID = "67c161780e5f164736e8de1e16cf43db2653081475e170d96007c25a4f5c8490"
 REPORT_NAME = "实验报告.md"
@@ -218,7 +218,8 @@ def report(run, started, started_clock, state, rows, config, weights, mask_sha, 
     text = "\n".join(lines) + "\n"
     atomic_text(run / REPORT_NAME, text)
     if archive:
-        atomic_text(ROOT / "upload" / f"{run.name[4:]}_20栋Mesh_线性与循环LoRA_实验报告.md", text)
+        (ROOT / "docs/reports").mkdir(parents=True, exist_ok=True)
+        atomic_text(ROOT / "docs/reports" / f"{run.name[4:]}_20栋Mesh_线性与循环LoRA_实验报告.md", text)
 
 
 def worker(building, method, checksum, input_fd, output_fd):

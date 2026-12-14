@@ -1,10 +1,12 @@
+> 历史专题，保留当时的操作与参数。当前目录和已清理内容请查[路径对照](PROJECT_STRUCTURE.md)。
+
 # BuildingFiller P01：原始交接与持续更新
 
 最近补记：2026-10-23（UTC+08:00，北京时间）。本文件持续保留三机交接、Windows上传步骤、数据核验、17帧方案和后续实验使用。历史正文已恢复在原文件内，后续进展按日期追加；归档仅作备份，无需离开本文件才能阅读旧记录。
 
 阅读顺序：[此前累计正文](#history-records) → [2026-10-23阶段更新](#update-20261023) → [本次历史恢复及生效约定](#history-repair)。旧段落的“当前”“下一步”、命令和PID按其记录时点理解；较晚的更正与实际完成证据在后文，旧命令不因此重新执行。
 
-截至本次修复：Pilot8系列及Complex12的C/U/S各300更新、五方法60条81帧已完成。本次仅修复文档；[实验入口](../experiments/README.md)和[文档索引](../docs/DOCUMENTATION_INDEX.md)仍可直接使用。
+截至本次修复：Pilot8系列及Complex12的C/U/S各300更新、五方法60条81帧已完成。本次仅修复文档；[实验入口](../experiments/README.md)和[文档索引](DOCUMENTATION_INDEX.md)仍可直接使用。
 
 <a id="history-records"></a>
 
@@ -287,9 +289,9 @@ BuildingFiller是独立数据制作项目，负责建筑几何配对、渲染、
 | --- | --- |
 | 原始ZIP与相邻SHA清单 | data/buildingfiller_import/P01_465/ |
 | 原收尾记录 | 同目录Stage1_Closeout_Report.md |
-| 接收审计 | [outputs/buildingfiller_handoff/P01_465_20261018](../outputs/buildingfiller_handoff/P01_465_20261018/) |
-| 已解包只读载荷 | [package/BuildingFiller_P01_465_512_v1](../outputs/buildingfiller_handoff/P01_465_20261018/package/BuildingFiller_P01_465_512_v1/) |
-| 随包校验器 | [verify_package.py](../outputs/buildingfiller_handoff/P01_465_20261018/package/BuildingFiller_P01_465_512_v1/verify_package.py) |
+| 接收审计 | [outputs/buildingfiller_handoff/P01_465_20261018](../runs/buildingfiller_handoff/P01_465_20261018/) |
+| 已解包只读载荷 | [package/BuildingFiller_P01_465_512_v1](../runs/buildingfiller_handoff/P01_465_20261018/package/BuildingFiller_P01_465_512_v1/) |
+| 随包校验器 | [verify_package.py](../runs/buildingfiller_handoff/P01_465_20261018/package/BuildingFiller_P01_465_512_v1/verify_package.py) |
 
 Windows的D:\P01_465及旧E盘路径只是上传来源，不是Linux可直接读取的位置。当前服务器根为/mnt/windowsE/chuanjun/building_wan；不需要因为归档包含SCP步骤而重复上传。
 
@@ -313,7 +315,7 @@ Damaged与Exact必须同原始帧、同尺寸和同视角。Exact白区代表生
 
 | 后续工作 | 当前状态/入口 |
 | --- | --- |
-| P01最早81帧 | [原始结果](../outputs/vace/P01_465_81f_20261019_171510_1691517/)保留 |
+| P01最早81帧 | [原始结果](../runs/vace/P01_465_81f_20261019_171510_1691517/)保留 |
 | 八例Base | [Pilot8 Base](../experiments/vace/pilot8_base/README.md)，P01结果复用 |
 | CPU缺口回贴 | [Composite](../experiments/vace/pilot8_composite/README.md)，独立后处理诊断 |
 | 两例LoRA17 | [P04/P06](VACE_P04_P06_LORA_SMOKE.md)，P01未参加训练 |
@@ -331,4 +333,4 @@ Damaged与Exact必须同原始帧、同尺寸和同视角。Exact白区代表生
 
 以后在本文件按日期追加阶段进展、失败与修复、参数变更、结论和核查范围。需要纠正旧结论时，说明原判断、后来的证据及新结论；原记录继续保留。可以在顶部维护简短状态和阅读索引，不能用摘要或归档链接替换历史正文。
 
-本次修复依据原文件备份及Git记录恢复，没有补造新的运行经历；原数据、权重、视频、指标、冻结报告和现有非Markdown工作保持原样。此次检查与恢复范围见[文档索引](../docs/DOCUMENTATION_INDEX.md)中的后续补记。
+本次修复依据原文件备份及Git记录恢复，没有补造新的运行经历；原数据、权重、视频、指标、冻结报告和现有非Markdown工作保持原样。此次检查与恢复范围见[文档索引](DOCUMENTATION_INDEX.md)中的后续补记。

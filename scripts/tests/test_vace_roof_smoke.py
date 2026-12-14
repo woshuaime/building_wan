@@ -34,6 +34,7 @@ class WindowTests(unittest.TestCase):
     def test_frozen_experiment_budget_and_prompt(self):
         config = data.load_config()
         self.assertEqual([item["source_indices"] for item in config["samples"]], [list(range(17))] * 2)
+        self.assertEqual(config["evaluation"]["output_root"], "runs/vace/lora_roof_smoke")
         self.assertEqual(config["training"]["save_updates"], [100, 300])
         self.assertEqual(config["evaluation"]["maximum_new_inferences"], 6)
 

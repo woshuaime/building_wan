@@ -71,7 +71,7 @@ def prepare(run):
     import torch
     baseline.require(not (run / "config.json").exists(), "Run already prepared")
     source = ROOT / "data/pointcloud_vace/0_v3"
-    reference = ROOT / "outputs/pointcloud_vace/0_v2_base/run_20261109_021750/config.json"
+    reference = ROOT / "runs/pointcloud_vace/0_v2_base/run_20261109_021750/config.json"
     config = json.loads(reference.read_text(encoding="utf-8"))
     config = {"model": config["model"], "inference": config["inference"]}
     config["inference"]["prompt"] = (source / "prompt.txt").read_text(encoding="utf-8")

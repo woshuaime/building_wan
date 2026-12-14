@@ -72,7 +72,7 @@ def main():
         'empty': 'original unweighted loss if M or E empty', 'model_mask': 'official unmodified VACE mapping, distinct from max-pooled loss labels'}
     c['split'] = {'train': TRAIN, 'val': VAL}
     c['samples'] = [idx[cs] for cs in IDS]
-    old_weight = PROJECT / 'outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors'
+    old_weight = PROJECT / 'runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors'
     require(old_weight.is_file(), 'Expected reference adapter is absent')
     c['legacy_lora'] = {'path': str(old_weight), 'sha256': sha(old_weight), 'bytes': old_weight.stat().st_size,
         'branch': 'vace', 'scale': 1.0, 'source': 'Pilot8 P04/source1227 and P06/source1848, B000-B016, 300 updates, seed20261018',

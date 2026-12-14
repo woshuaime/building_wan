@@ -22,7 +22,7 @@ def _digest(path):
 
 def run_p2_gate():
     from experiments.pointcloud_vace.mesh_depth_full import gate, geometry, run_data
-    base = _source_tree() / "outputs/pointcloud_vace/mesh_depth_repair"
+    base = _source_tree() / "runs/pointcloud_vace/mesh_depth_repair"
     config = {"representation": "P2 metric-depth round trip; one causal 17-frame clip",
               "input_source": str(base / "probe_phase_20261130_023354"),
               "postprocess_source_sha256": _digest(postprocess.__file__),

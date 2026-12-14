@@ -247,11 +247,11 @@ def review(run):
 """
     text += overview(results) + "\n\n" + "\n\n".join(case_section(m) for m in results) + "\n"
     report = run / "交付" / "实验报告.md"
-    archive = ROOT / "upload" / f"{run.name[4:]}_GT视频V2_点纹与视差_实验报告.md"
+    archive = ROOT / "docs/reports" / f"{run.name[4:]}_GT视频V2_点纹与视差_实验报告.md"
     validation.write_report(report, text)
     validation.write_report(archive, text)
     write_json(run / "validation_complete.json", dict(time=now(), completed=8, frames=648,
-               prediction_videos=8, comparison_videos=8, report=str(report), upload=str(archive),
+               prediction_videos=8, comparison_videos=8, report=str(report), report_archive=str(archive),
                visual_review="pending"))
     validation.progress(run, "complete", 8, step=30, scored=8)
 

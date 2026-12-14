@@ -1,8 +1,19 @@
-# Complex12 C_mix：固定预算的轻/重缺损覆盖对照
+# C_mix
+
+**300 步，16 条轨迹。CS10 有新增条纹。**
+
+[成品](../../../outputs/VACE对照/C_mix/) · [报告](../../../docs/reports/20261027_Complex12_C_mix_混合训练与配对评测报告.md) · [材料](../../../runs/vace/complex12_cmix_pilot/run_20261026_222008/) · [返回实验索引](../../README.md)
+
+全组成片、关键指标和跨实验依赖均保留。部分帧与过程恢复点已清理，无法按原步恢复训练。请按[分组明细](../../../docs/PROJECT_STRUCTURE.md)判断哪些操作仍然可用。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 用户于2026-10-26明确授权一组普通C_mix的300次更新和16条81帧推理；随后要求确认训练启动即可结束对话，视觉复核与最终报告等待另行通知。自动队列仍包括训练、推理、指标与视频，计算结束标记为`awaiting_visual_review`，不提前写效果结论。
 
-当前run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。
+当前run：`/mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_cmix_pilot/run_20261026_222008`。
 
 [结果入口](runs/run_20261026_222008/00_看结果/README_从这里开始.md) · [冻结配置](configs/run_20261026_222008.json) · [采样表](runs/run_20261026_222008/shared_sampling_table.csv)。启动与更新证据以run的progress和日志为准。
 
@@ -47,18 +58,18 @@
 只读查看：
 
 ```bash
-bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008/resume.sh
+bash /mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_cmix_pilot/run_20261026_222008/resume.sh
 ```
 
 已获授权的同一run恢复入口（先确认没有活跃runner）：
 
 ```bash
-bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008/resume.sh --resume
+bash /mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_cmix_pilot/run_20261026_222008/resume.sh --resume
 ```
 
 无参数只读；运行入口有run/GPU互斥锁。成功轨迹解码后复用；推理完成但CPU保存标记中断时，从raw_ready恢复，不重复GPU。进程异常保留输出、日志和完整训练状态，不能把异常状态写成成功。
 
-计算结束后不自动训练下一组。用户通知后再复核完整轨迹、撰写run中文结论及同内容upload报告，并追加长期记录。Hard只有50次更新、CS10只有14次；不改善不能直接证明普通LoRA或混合训练无效，改善也不是最优配比证明；CS12是唯一Hard未训练建筑，属于开发验证。
+计算结束后不自动训练下一组。用户通知后再复核完整轨迹、撰写run中文结论及同内容正式报告，并追加长期记录。Hard只有50次更新、CS10只有14次；不改善不能直接证明普通LoRA或混合训练无效，改善也不是最优配比证明；CS12是唯一Hard未训练建筑，属于开发验证。
 
 
 ## 2026-10-26：C_mix 固定配比实验启动与后续交接
@@ -68,7 +79,7 @@ bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_2
 
 ## 2026-10-27：C_mix 完整评测、视觉复核与收尾
 
-用户通知后已完成所有收尾，前述启动/等待说明保留为历史快照。[看结果](/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)，[同内容便携报告](/mnt/windowsE/chuanjun/building_wan/upload/20261027_Complex12_C_mix_混合训练与配对评测报告.md)，准确run为`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。
+用户通知后已完成所有收尾，前述启动/等待说明保留为历史快照。[看结果](../../../runs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)，[同内容便携报告](../../../docs/reports/20261027_Complex12_C_mix_混合训练与配对评测报告.md)，准确run为`/mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_cmix_pilot/run_20261026_222008`。
 
 - 300行真实优化器更新和原采样字段全部核对；250/50、CS09/10/11 Hard各20/14/16；零scheduler权重Rev1 4步/Hard 3步，无补步。最终optimizer steps=[300,300]。
 - 16/16完整81帧、1296PNG，32视频与6张固定Hard问题图完成；新增Rev1 CS10/B020反例，没有替换原反例。Hard CS01–08链接复用Rev1，不另计轨迹。
@@ -78,3 +89,5 @@ bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_2
 结果未达到双重目标：Hard CS10 MAE−4.07%而Sobel+12.06%，连接仍错；Hard CS12 MAE−1.78%、MSE+9.65%、Sobel+5.01%，缺口首尾0.115625→0.117000。Rev1有10/12栋MAE退步，CS10出现百叶状条纹，MAE0.009775→0.127054；所有16输入known MAE及全图首尾均变差。
 
 保留旧C作为参考。后续仅建议当前入口纯Rev1、相同初始化/300预算对照，先看Rev1 CS10和Hard CS10/12三条，定位显著退化；未执行，不自动扩大预算或加模块。最终完成状态见progress.json与logs/final_review.done.json；原evaluate.done.json的待复核字段是计算结束时快照，不覆盖改写。
+
+</details>

@@ -19,7 +19,7 @@ from vace_building_reuse import validate_completed_sample
 
 
 ROOT = baseline.ROOT
-OUTPUT_ROOT = ROOT / "outputs/vace/test"
+OUTPUT_ROOT = ROOT / "runs/vace/test"
 QUEUE = delivery.SAMPLE_MAPPING[1:]
 TEMP_PREFIX = "building_wan_vace_remaining_"
 
@@ -85,7 +85,7 @@ def p01_source(output_root=None):
     if existing.exists() or existing.is_symlink():
         validate_p01_results(existing)
         return existing
-    return find_verified_p01(ROOT / "outputs/vace")
+    return find_verified_p01(ROOT / "runs/vace")
 
 
 def preflight(state, resume=False):

@@ -11,8 +11,8 @@ import time
 from zoneinfo import ZoneInfo
 
 BASE = Path(__file__).resolve().parents[3]
-RUN = BASE / 'MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server_Package_v1/runs/A1_881'
-VIEW = BASE / 'outputs/pointcloud_vace/measdiff3d_a1_881/A1_881_实时进度.txt'
+RUN = BASE / 'MeasDiff3D/A1/MeasDiff3D_A1_Server_Package_v1/runs/A1_881'
+VIEW = BASE / 'logs/pointcloud_vace/measdiff3d_a1_881/A1_881_实时进度.txt'
 SMI = BASE / 'MeasDiff3D/A_881_eebaf483fdd0/.host/bin/nvidia-smi'
 GPU = 'GPU-b6fb252e-60d3-3ee2-db86-c0117a1ab943'
 FINAL = {'PAUSED', 'FAILED', 'INCOMPLETE', 'EXTRACTED'}

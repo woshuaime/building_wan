@@ -340,8 +340,9 @@ def review(run, epochs, progress):
         progress.update(building=building, scored=i)
     report = _report(run, epochs, completion, results)
     places = (final_dir(run, epochs) / "实验报告.md",
-              ROOT / "upload" / f"{run.name[4:12]}_GT视频V2_三维框架_{run.name[13:]}_{epochs}轮_实验报告.md")
+              ROOT / "docs/reports" / f"{run.name[4:12]}_GT视频V2_三维框架_{run.name[13:]}_{epochs}轮_实验报告.md")
     for path in places:
+        path.parent.mkdir(parents=True, exist_ok=True)
         staged = path.with_suffix(".tmp")
         staged.write_text(report, encoding="utf-8")
         os.replace(staged, path)

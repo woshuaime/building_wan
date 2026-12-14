@@ -1,4 +1,13 @@
-# P04/P06：17帧VACE LoRA小样本
+# 屋顶 17 帧微调
+
+**P04、P06 各 150 步。第 100 和 300 步权重保留。**
+
+[材料](../../../runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。研究问题：固定两个训练题，能否让VACE分支学习恢复表面？**首轮已经完成300次真实优化器更新、六次17帧推理，以及两例各四项可视化。**
 
@@ -35,7 +44,7 @@ GT只作官方FlowMatch监督目标；Damaged白区填灰127和二值ModelMask�
 
 [运行目录](runs/20261020/)物理路径：
 
-`outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/`
+`runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/`
 
 | 位置 | 作用 |
 | --- | --- |
@@ -59,3 +68,5 @@ GT只作官方FlowMatch监督目标；Damaged白区填灰127和二值ModelMask�
 关键帧里P04凹槽和P06开口明显变为连续表面；300相对100的RGB误差继续下降，但不等于所有几何/时序方面都更好。这是训练题效果，不能当作独立泛化证据。原experiment.json中的pending_user_review保留，不能用自动完成状态代替用户验收。
 
 全流程749.247秒；训练550.933秒，峰值allocated15.139GiB/reserved15.393GiB，均为当时实测。后续 [八例81帧](../pilot8_lora81/README.md)单独验证了整圈与迁移；这份LoRA-300也作为 [Complex12](../complex12_rev1/README.md)的L参考，但C/U/S未以它初始化。
+
+</details>

@@ -21,7 +21,7 @@ def main():
     data = destination/'BuildingFiller_Complex12_OriginalHard_512_20261025'
     samples = read_json(data/'dataset_index.json')['samples']
     require([s['display_id'] for s in samples] == IDS, 'Expected the original twelve fixed identities')
-    original = read_json(SOURCE_RUN/'resolved_config.json')
+    original = verified_run_config(SOURCE_RUN, PROJECT)
     old_index = {s['display_id']: s for s in original['samples']}
     c = {k: copy.deepcopy(original[k]) for k in ('model','inference','evaluation','split','legacy_lora')}
     c['training'] = {k: original['training'][k] for k in ('lora_target_modules','lora_rank','lora_alpha','lora_base_model')}

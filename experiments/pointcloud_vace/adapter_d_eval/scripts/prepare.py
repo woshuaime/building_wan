@@ -22,7 +22,7 @@ def prepare(run):
     for d in ("cache", "checks", "cases", "logs"):
         (run / d).mkdir(parents=True, exist_ok=True)
     training = json.loads((TRAIN_RUN / "config.json").read_text())
-    baseline = json.loads((ROOT / "outputs/pointcloud_vace/0_v3_base/run_20261109_175027/config.json").read_text())
+    baseline = json.loads((ROOT / "runs/pointcloud_vace/0_v3_base/run_20261109_175027/config.json").read_text())
     split_path = ROOT / "data/pointcloud_vace/微调任务/候选空间划分.csv"
     split = {r["id"]: r for r in csv.DictReader(split_path.open(encoding="utf-8-sig"))}
     training_ids = {r["building_id"] for r in json.loads((TRAIN_RUN / "schedule.json").read_text())}

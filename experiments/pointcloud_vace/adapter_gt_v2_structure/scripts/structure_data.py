@@ -19,8 +19,8 @@ import validation_delivery as delivery
 from common import ROOT, identity, now, sha, write_json
 from mesh_labels import read_obj, structural_edges
 
-OUTPUTS = ROOT / "outputs/pointcloud_vace/adapter_gt_v2_structure"
-BASE = ROOT / "outputs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
+OUTPUTS = ROOT / "runs/pointcloud_vace/adapter_gt_v2_structure"
+BASE = ROOT / "runs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
 CLOUDS = delivery.DATASET.parent / "mesh_gt_pointcloud_stable"
 MESHES = delivery.DATASET.parent / "sample-data-organized/mesh"
 VALIDATION_IDS = ("358", "2825", "5954", "4850", "3538", "2016", "6485", "5466")

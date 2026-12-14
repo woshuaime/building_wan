@@ -1,3 +1,5 @@
+> 历史专题，保留当时的操作与参数。当前目录和已清理内容请查[路径对照](PROJECT_STRUCTURE.md)。
+
 # P04/P06 VACE条件补全LoRA小样本验证
 
 文档更新：2026-10-23（UTC+09:00）。本页保留2026-10-20两例17帧首轮的完整参数和当时验收范围。后续[八例81帧评估](../experiments/vace/pilot8_lora81/README.md)及[Complex12 Rev1](../experiments/vace/complex12_rev1/README.md)也已经完成，属于独立实验，不能倒改本run的pending_user_review。权重/结果快捷入口见[LoRA17实验页](../experiments/vace/pilot8_lora17/README.md)。

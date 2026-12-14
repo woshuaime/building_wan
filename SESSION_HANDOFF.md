@@ -1,3 +1,18 @@
+# 接手清单
+
+最近核对于 2026-12-14。服务器 `lab-codex` 的系统主机名为 `vccip`，账号 `scj`。工作区为 `/mnt/windowsE/chuanjun/building_wan`。
+
+1. 用户说“上传好了”，先递归查看根目录 [upload/](upload/)。用户要看或下载结果，直接进入 [outputs/](outputs/)。两个方向分开，默认不外传。
+2. 当前研究见[项目状态](PROJECT_CONTEXT.md)。A1 已在第 400 步导出，A 在第 06 阶段成网失败。保留两个上传包、运行记录、权重和已有归档。没有待自动启动的新实验。
+3. 查[当前命令](TRAINING.md)，从[实验索引](experiments/README.md)定位配置和原始证据。旧记录中的 PID 和 `outputs/` 路径按历史理解。旧网格监视会话 `mesh_resume_1130_1637` 中留有读取旧日志路径的 `tail`，本次未操作该会话。以 `runs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/status.json` 为准。
+4. [迁移与清理表](docs/PROJECT_STRUCTURE.md)说明删除边界和路径变化。保留 A 内共享环境。`MeasDiff3D_Research/` 是单独的 Git 工作区，本次未修改。
+5. 每次先检查 `git status --short`。服务器上原有一组未提交的 A6000 工具和测试修改，本轮按原样保留。勿顺带提交或丢弃。
+
+> 2026-12-14 更新，时间采用东京时间。下方折叠区保留历次原文。旧的 `outputs/<任务>/<run>` 现从 `runs/` 进入，原 `upload/` 报告转到 `docs/reports/`。历史命令、状态与进程号仅对应记录当时。
+
+<details>
+<summary>展开历次记录与原始正文</summary>
+
 # 会话交接与持续更新记录
 
 最近补记：2026-10-23（UTC+08:00，北京时间）。本文件持续保留历次会话接手事实、用户约定、阶段进度、故障处理和交接结果。历史正文已恢复在原文件内，后续进展按日期追加；归档仅作备份，无需离开本文件才能阅读旧记录。
@@ -258,7 +273,7 @@ py_compile 均通过。scripts/tests 的 36 项测试与既有训练工具的 12
 
 Complex12的C/U/S均300更新，B/L/C/U/S各12条81帧；60轨迹、4860PNG、12视频、12总览、指标及中文报告齐全。progress.json为complete，无待自动续跑任务。
 
-[结果入口](outputs/ComplexSingleOrbit_Rev1_Pilot_20261022/00_看结果/README_从这里开始.md)提供12栋身份、媒体链接与训练/验证表。S的平均数略领先U，不代表结构全面改善；细部弯折、保留区变化、闭环代价均已写入[报告](outputs/ComplexSingleOrbit_Rev1_Pilot_20261022/00_看结果/最终实验结论.md)。
+[结果入口](runs/ComplexSingleOrbit_Rev1_Pilot_20261022/00_看结果/README_从这里开始.md)提供12栋身份、媒体链接与训练/验证表。S的平均数略领先U，不代表结构全面改善；细部弯折、保留区变化、闭环代价均已写入[报告](runs/ComplexSingleOrbit_Rev1_Pilot_20261022/00_看结果/最终实验结论.md)。
 
 #### 3. 重要路径与兼容关系
 
@@ -312,7 +327,7 @@ CPU检查按TRAINING执行；原6466个成果文件和历史权重保护，不�
 
 ## 四、2026-10-24：upload报告已建立，后续会话继续遵守
 
-本次补记采用UTC+09:00。用户要把每组实验的详细文字报告带回家分析。现已创建根目录 [upload/README.md](upload/README.md)，并完成 [Complex12 Rev1完整实验报告](upload/20261022_Complex12_Rev1_十二栋单轨实验报告.md)；该文件可独立阅读，关键参数、训练/验证表、逐栋观察和下一步建议都在正文。
+本次补记采用UTC+09:00。用户要把每组实验的详细文字报告带回家分析。现已创建根目录 [upload/README.md](docs/reports/README.md)，并完成 [Complex12 Rev1完整实验报告](docs/reports/20261022_Complex12_Rev1_十二栋单轨实验报告.md)；该文件可独立阅读，关键参数、训练/验证表、逐栋观察和下一步建议都在正文。
 
 Complex12实验本身仍是已完成状态：C/U/S各300更新、五方法60轨迹、4860 PNG、12视频与12总览。此次仅编写报告，没有启动GPU、复制大成果或向外部机器传输。原冻结结果位于outputs/ComplexSingleOrbit_Rev1_Pilot_20261022，报告不替代其证据。
 
@@ -345,7 +360,7 @@ Complex12实验本身仍是已完成状态：C/U/S各300更新、五方法60轨�
 
 复核记录：2026-10-26T02:41:09+09:00（UTC+09:00）。本次接手已核对20个新worker退出0、40条复用，共60条81帧/4860 PNG，12视频/12总览和统一指标均完成；用户要求审查困难结构效果后，逐段查看CS09–CS12全部81帧联系图及六个原尺寸问题帧。新增训练更新0，本次没有启动新GPU任务。此前启动/待复核快照按原文保留。
 
-run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_originalhard_eval/run_20261026_012033`。直接观看入口：[00_看结果](outputs/vace/complex12_originalhard_eval/run_20261026_012033/00_看结果/README_从这里开始.md)；完整可携带报告：[OriginalHard已有权重评测](upload/20261026_Complex12_OriginalHard_已有权重评测报告.md)。最终结论在run的00_看结果/最终实验结论.md，核查后progress更新为complete。完成指执行和报告完整，不表示补全质量全部合格。
+run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_originalhard_eval/run_20261026_012033`。直接观看入口：[00_看结果](runs/vace/complex12_originalhard_eval/run_20261026_012033/00_看结果/README_从这里开始.md)；完整可携带报告：[OriginalHard已有权重评测](docs/reports/20261026_Complex12_OriginalHard_已有权重评测报告.md)。最终结论在run的00_看结果/最终实验结论.md，核查后progress更新为complete。完成指执行和报告完整，不表示补全质量全部合格。
 
 CS09、CS11明显改善；CS10连接面/折线仍错，C的MAE最低；CS12错误折面及首尾形状差异明显，旧L反而最好。新缺损四栋B/L/C/U/S的MAE为0.069922/0.036078/0.036619/0.036443/0.035899。S比B降低48.66%，但比C/U只低1.97%/1.49%；S相对C保留区变化增加4.17%、全图闭环误差增加13.78%，不能称S稳定胜出。CS12的S首尾缺损区误差0.126121，L为0.029390。
 
@@ -360,7 +375,7 @@ CS09、CS11明显改善；CS10连接面/折线仍错，C的MAE最低；CS12错�
 
 核查时间：2026-10-26T22:26:41+08:00。用户授权一组普通C_mix的300更新、16条81帧推理及配对指标/视频，随后要求确认训练启动即可结束对话，视觉复核和最终报告等待另行通知。当前running，已记录33/300次真实优化器更新、推理0/16；这不是完成或效果确认。
 
-实际run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。研究入口：[C_mix](experiments/vace/complex12_cmix_pilot/README.md)，观看入口：[00_看结果](outputs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)。tmux为`complex12_rev1:cmix_pilot`（%2），runner PID 2179781，GDB worker PID 2179822。
+实际run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。研究入口：[C_mix](experiments/vace/complex12_cmix_pilot/README.md)，观看入口：[00_看结果](runs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)。tmux为`complex12_rev1:cmix_pilot`（%2），runner PID 2179781，GDB worker PID 2179822。
 
 从旧Rev1 shared_initialization及原始VACE开始，新AdamW，普通C损失与参数不变。旧300行顺序/窗口/随机字段保留；局部Random(20261026)按CS09/10/11抽20/14/16行Hard，合计Rev1 250/Hard 50。验证CS02/04/08/12任何版本不入训练。条件缓存按版本、建筑、窗口隔离；合法零scheduler权重计数、不重抽不补步。两版改变了缺损位置与连接线索，不是同一缺口单纯扩大。
 
@@ -373,7 +388,7 @@ CS09、CS11明显改善；CS10连接面/折线仍错，C的MAE最低；CS12错�
 
 ## 2026-10-27：C_mix 完整评测、视觉复核与收尾
 
-接手先读[本轮完整报告](upload/20261027_Complex12_C_mix_混合训练与配对评测报告.md)及[结果入口](outputs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)。真实run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。此前33/300与等待用户通知为历史快照；本次用户已经通知收尾，训练、评测与视觉/报告均已完成。
+接手先读[本轮完整报告](docs/reports/20261027_Complex12_C_mix_混合训练与配对评测报告.md)及[结果入口](runs/vace/complex12_cmix_pilot/run_20261026_222008/00_看结果/README_从这里开始.md)。真实run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_cmix_pilot/run_20261026_222008`。此前33/300与等待用户通知为历史快照；本次用户已经通知收尾，训练、评测与视觉/报告均已完成。
 
 已完成一个C_mix的300更新（250/50）、16条81帧/1296PNG、32视频；Hard六张固定问题帧未替换，新增Rev1 CS10/B020。训练及16推理/CPU评估全部EXIT 0，无本run实际恢复/重试。全16条000–080静态连续帧复核完成；没有实时播放或三维/定量闪烁验证声明。
 
@@ -394,7 +409,7 @@ run与upload报告内容一致，新增链接有效；11份既有MD完整历史�
 
 核查时间：2026-10-27T20:16:32+09:00（UTC+09:00）。用户已授权线性组和循环组都执行，并要求确认实际开始训练后结束本轮对话。当前status=running，C_lin17已完成22/600次真实AdamW更新，C_ring17为0/600（待串行执行），推理0/40；日志已有有限loss及参数实际变化。这是启动快照，不是两组完成或效果验证。
 
-固定run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_orbit17_pair/run_20261027_200842`。专用源码与说明：[Orbit17实验](experiments/vace/complex12_orbit17_pair/README.md)；[结果导航](outputs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)。tmux=`complex12_rev1:orbit17_pair`（%3），runner PID 2469437，GDB worker PID 2469491；源码提交`1a82bd5`。
+固定run：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_orbit17_pair/run_20261027_200842`。专用源码与说明：[Orbit17实验](experiments/vace/complex12_orbit17_pair/README.md)；[结果导航](runs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)。tmux=`complex12_rev1:orbit17_pair`（%3），runner PID 2469437，GDB worker PID 2469491；源码提交`1a82bd5`。
 
 已启动的同一队列包含：线性0→300、四条81帧复现探针与CPU提前核对、完整状态恢复线性301→600、循环0→600、循环300四条探针、两组600各16条正式预测，最后统一CPU评测和视频。提前核对保留复现证据，不因主观效果选择性取消循环组。总预算两组各600、40条81帧、3240原PNG；计划48视频、7固定问题图和4张七行探针总览。旧C两版原预测直接复用，无新增B/L/U/S/C_mix推理。
 
@@ -407,7 +422,7 @@ run与upload报告内容一致，新增链接有效；11份既有MD完整历史�
 
 ## 2026-10-29：Orbit17配对实验复核与最终报告完成
 
-接手从本节和[详细便携报告](upload/20261029_Complex12_Orbit17_线性与循环窗口配对实验报告.md)；[直接看结果](outputs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)开始，之前启动时刻和C_mix结论保留。
+接手从本节和[详细便携报告](docs/reports/20261029_Complex12_Orbit17_线性与循环窗口配对实验报告.md)；[直接看结果](runs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)开始，之前启动时刻和C_mix结论保留。
 
 计算于2026-10-27T23:41:29+09:00结束，用户随后通知复核/报告收尾；10月28日至29日完成本次复核。实际run为`outputs/vace/complex12_orbit17_pair/run_20261027_200842`。两组各600真实AdamW更新、40条81帧/3240原PNG、48视频、7固定问题图和4张最终七行探针总览齐全；另保留4张早期探针图与1张覆盖图。45个队列worker均单次启动、EXIT 0；线性300→600为计划内完整optimizer/RNG恢复，循环连续0→600，没有失败后回放或新增GPU任务。
 
@@ -445,7 +460,7 @@ Hard CS12旧C/lin600/ring600缺口MAE为0.056055/0.023890/0.020890，主要错�
 
 ## 2026-11-09：0号建筑点云原版VACE报告交接
 
-用户已要求这次详细报告及以后每组实验统一归档。使用已有根目录upload，不另建目录；[本次报告](upload/20261109_0号建筑点云_Wan21_VACE原版基线_实验报告.md)与[总索引](upload/README.md)已补齐。此要求持续有效，完成/失败/部分完成均如实记录并主动同步长期MD，不再等用户提醒。
+用户已要求这次详细报告及以后每组实验统一归档。使用已有根目录upload，不另建目录；[本次报告](docs/reports/20261109_0号建筑点云_Wan21_VACE原版基线_实验报告.md)与[总索引](docs/reports/README.md)已补齐。此要求持续有效，完成/失败/部分完成均如实记录并主动同步长期MD，不再等用户提醒。
 
 唯一run：`outputs/pointcloud_vace/0_v2_base/run_20261109_021750`。一次原版VACE推理、无LoRA/训练，81×832×480/16FPS、30步、CFG5、seed20261018，worker退出0。结束东京02:27:48（服务器01:27:48），339.223秒；81原PNG/2视频/5比较PNG齐全。前一次派发记录不删，不能把GPU空闲误认为没运行，更不能重跑。
 
@@ -474,7 +489,7 @@ Hard CS12旧C/lin600/ring600缺口MAE为0.056055/0.023890/0.020890，主要错�
 
 ## 2026-11-09：V3三墙对照报告交接
 
-用户通知本组结束并要求按项目MD写报告，现[upload详细报告](upload/20261109_0号建筑点云_V3三墙对照_Wan21_VACE原版_实验报告.md)及索引已补齐，原文件历史只追加。run：`outputs/pointcloud_vace/0_v3_base/run_20261109_175027`，一次原版VACE、无LoRA/训练，81帧832×480/16FPS、30步、CFG5、seed20261018，worker返回0，334.8306秒，东京18:03:56结束。81PNG/两视频/五关键帧齐全，不能再次启动成功任务。
+用户通知本组结束并要求按项目MD写报告，现[upload详细报告](docs/reports/20261109_0号建筑点云_V3三墙对照_Wan21_VACE原版_实验报告.md)及索引已补齐，原文件历史只追加。run：`outputs/pointcloud_vace/0_v3_base/run_20261109_175027`，一次原版VACE、无LoRA/训练，81帧832×480/16FPS、30步、CFG5、seed20261018，worker返回0，334.8306秒，东京18:03:56结束。81PNG/两视频/五关键帧齐全，不能再次启动成功任务。
 
 本次全81建筑区域静态复核与9帧V2/V3原像素对比：C生成黑底规则点阵、回程更碎，旧A/B点阵仍在且纹理改变。V3白区首尾MAE46.411138/255，C48.216107，A/B41.056499；局部A/B比V2低45.95%不代表全局闭环修复。共同已知区MAE略升3.77%，无完整GT，不把输出差当质量改善。
 
@@ -500,7 +515,7 @@ Hard CS12旧C/lin600/ring600缺口MAE为0.056055/0.023890/0.020890，主要错�
 
 2026-11-10T14:54:28+09:00核查：固定run `outputs/pointcloud_vace/adapter_d/run_20261110_050724` 已完成3,000/3,000次真实AdamW更新、3,000栋use=train建筑，2026-11-10T13:04:49+09:00正常退出0，28382.635秒（7小时53分）。原版VACE冻结，Adapter142929＋注意力LoRA2949120参数；17帧832×480/BF16配置未降级，无OOM或重试。最终两类增量及完整恢复点已CPU读回验证，264个optimizer参数step均为3000；峰值allocated/reserved为15.109656/15.361328GiB。
 
-[训练阶段详细实验报告](upload/20261110_点云D组_八视角结构Adapter微调_训练阶段实验报告.md)已归档。弱目标构造成功165批，当前窗口有效弱区162批（5.4%）、其中有效时间权重159批；真实互补监督0，其余主要为可靠观测区学习。结构上游首次非零梯度在第3步，累计2492批；最终全部24个Adapter/240个LoRA张量改变。该结果证明执行完成，墙面稀疏点、檐口、漂移/闭环效果均尚未验证。八栋推理、evaluate.py及其他对照仍等待用户新授权，本次状态收尾GPU任务0。
+[训练阶段详细实验报告](docs/reports/20261110_点云D组_八视角结构Adapter微调_训练阶段实验报告.md)已归档。弱目标构造成功165批，当前窗口有效弱区162批（5.4%）、其中有效时间权重159批；真实互补监督0，其余主要为可靠观测区学习。结构上游首次非零梯度在第3步，累计2492批；最终全部24个Adapter/240个LoRA张量改变。该结果证明执行完成，墙面稀疏点、檐口、漂移/闭环效果均尚未验证。八栋推理、evaluate.py及其他对照仍等待用户新授权，本次状态收尾GPU任务0。
 
 完成证据见本run training_complete.json/exit.json及completion_review_20261110_145428/completion_check.json。此前启动快照和全部历史保留；不能把待评测状态当作需要重跑训练。
 
@@ -524,14 +539,14 @@ Hard CS12旧C/lin600/ring600缺口MAE为0.056055/0.023890/0.020890，主要错�
 
 本次状态核查确认run `outputs/pointcloud_vace/adapter_d_eval/run_20261110_150749` 已完成8/8条81帧推理，8个GPU worker全部exit0，无重试；全队列2026-11-10T16:02:08+09:00退出0，2839.762秒。8原始视频＋8四栏对比、648原PNG＋48展示PNG、8份指标和JSON/CSV汇总齐全，本次CPU重新完整解码16视频/1296帧及696张PNG通过。峰值allocated/reserved为18.601651/31.675781GiB。
 
-[八栋推理与自动指标报告](upload/20261110_点云D组_八栋81帧推理与自动指标_实验报告.md)已归档。参考背景误填29.865%–87.838%，7个可计算白区首尾MAE为50.356–83.551/255；高点中心命中不能抵消背景误填。wall_10416无隐藏实测点，恢复类指标null；wall_2534首帧白区为空，白区首尾MAE无定义。当前仅完整性与自动指标复核，未人工看图/实时播放或三维跟踪，status为complete_awaiting_visual_review，不将生成完成写成视觉效果通过。
+[八栋推理与自动指标报告](docs/reports/20261110_点云D组_八栋81帧推理与自动指标_实验报告.md)已归档。参考背景误填29.865%–87.838%，7个可计算白区首尾MAE为50.356–83.551/255；高点中心命中不能抵消背景误填。wall_10416无隐藏实测点，恢复类指标null；wall_2534首帧白区为空，白区首尾MAE无定义。当前仅完整性与自动指标复核，未人工看图/实时播放或三维跟踪，status为complete_awaiting_visual_review，不将生成完成写成视觉效果通过。
 
 progress.json的running是最后批次快照，completed_cases已有8/8；以status.json/exit.json及新completion_check为完成依据，不重启已成功推理。原始日志/配置/视频和启动历史保留，本次新增GPU任务0。下一阶段是现有视频视觉复核；新训练或其他组仍需用户授权。
 
 
 ## 2026-11-11：三栋固定三维补点实验完成交接
 
-本轮用户要求完成三栋交付，已实现并计算完毕，新run `outputs/pointcloud_vace/fixed_points_three/run_20261110_234704`，[完整便携报告](upload/20261110_三栋固定三维补点_与D3000对照_实验报告.md)已归档。01=eave_3230、04=strip_5016、07=wall_10416（严格按用户本轮编号）。三条四栏视频均在对应cases/<name>/input_D_fixed_reference.mp4；00_看结果有导航。新Wan推理/训练0，D-3000旧视频只读复用，后续500步微调没有执行。
+本轮用户要求完成三栋交付，已实现并计算完毕，新run `outputs/pointcloud_vace/fixed_points_three/run_20261110_234704`，[完整便携报告](docs/reports/20261110_三栋固定三维补点_与D3000对照_实验报告.md)已归档。01=eave_3230、04=strip_5016、07=wall_10416（严格按用户本轮编号）。三条四栏视频均在对应cases/<name>/input_D_fixed_reference.mp4；00_看结果有导航。新Wan推理/训练0，D-3000旧视频只读复用，后续500步微调没有执行。
 
 三栋同一算法，只用剔除hidden IDs后的实测P/RGB及粗框，墙/屋面独立拟合，框轴不当法向。全部三栋候选99/20/0、保留43/6/0冻结后，单独进程才读取参考RGB、tracks及隐藏坐标；mesh未读。数据和源码哈希保存在generation_all_frozen，评分后没有修改候选。观测XYZ/RGB原样保留，243帧P重建与damaged逐RGB相等；独立000/080不同像素0，无尾帧替换。
 
@@ -594,7 +609,7 @@ progress.json的running是最后批次快照，completed_cases已有8/8；以sta
 
 本轮`outputs/pointcloud_vace/reference_guidance_eval/run_20261112_025414`现只有7条正式MP4和`report.md`，无子目录或隐藏归档。直接看`00_对比视频.mp4`；其余为A/B/C两seed的六条原始正式视频，同目录文件名为`A/B/C_seed_<seed>.mp4`。只改文件布局，原视频原样保留，未重编码或重跑。
 
-已实际删除52个中间文件（7729998字节）：参考图、关键帧、RGB/mask和几何缓存、配置、日志、指标JSON、PID/锁与状态记录；本轮临时预览和CPU测试输出也已清理。删除前将参数、完整prompt、实际帧号、参考来源、六次耗时与观测区MAE、资源和正常退出事实写入同目录说明，并保存到[upload生成阶段报告](upload/20261112_VACE单张参考图引导V2_实验报告.md)。该说明标注视觉待复核，不替代后续效果分析。
+已实际删除52个中间文件（7729998字节）：参考图、关键帧、RGB/mask和几何缓存、配置、日志、指标JSON、PID/锁与状态记录；本轮临时预览和CPU测试输出也已清理。删除前将参数、完整prompt、实际帧号、参考来源、六次耗时与观测区MAE、资源和正常退出事实写入同目录说明，并保存到[upload生成阶段报告](docs/reports/20261112_VACE单张参考图引导V2_实验报告.md)。该说明标注视觉待复核，不替代后续效果分析。
 
 原有启动和完成快照在长期MD原处保留，其旧JSON/缓存/分组目录和状态命令属于清理前历史。当前进度直接读report.md，不因旧marker缺失判断未完成或重启任务。本次只清理本轮中间文件，原始data、基座与D-3000权重、源码和其他实验未改。后续交付继续只留成品视频与一份报告，中间材料用完实际清理，不另藏一份。
 
@@ -616,7 +631,7 @@ progress.json的running是最后批次快照，completed_cases已有8/8；以sta
 
 全量生成已于2026-11-13T05:00:16.607566+09:00结束，实际耗时9,271.255秒；清理前summary为complete，日志BATCH_FINISHED记录成功15,890、跳过0、失败0，原PID1768992已结束。最终目录`/mnt/windowsE/chuanjun/building_wan/data/pointcloud_vace/mesh_gt_pointcloud/`实有15,890个同编号PLY，每栋16,384点，XYZ double/法向float，约8.73GiB；目录没有其他产物。只核对完成状态与数量，未做逐栋质量验收或新训练/推理。
 
-用户本次明确要求删除中间结果，已实际删除整个mesh_gt_runtime及4,498个文件（74,406,620字节），包括日志/状态/启动记录、依赖安装副本、编译产物和缓存；仅用于查看日志的tmux已关闭，没有隐藏备份。项目及第三方源码、原始数据、最终PLY和其他实验保留。旧runtime路径和启动快照继续作为历史，不能因日志缺失重跑；未来如明确重用采样器须先重建运行依赖。[完成与清理报告](upload/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)保留参数和真实计数，点云目录只留GT。
+用户本次明确要求删除中间结果，已实际删除整个mesh_gt_runtime及4,498个文件（74,406,620字节），包括日志/状态/启动记录、依赖安装副本、编译产物和缓存；仅用于查看日志的tmux已关闭，没有隐藏备份。项目及第三方源码、原始数据、最终PLY和其他实验保留。旧runtime路径和启动快照继续作为历史，不能因日志缺失重跑；未来如明确重用采样器须先重建运行依赖。[完成与清理报告](docs/reports/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)保留参数和真实计数，点云目录只留GT。
 
 本次文档收尾检查：diff、shell语法和Python编译通过；CUDA_VISIBLE_DEVICES为空时实跑298项CPU回归，66.111秒，仍有两项在TemporaryDirectory清理时报DirectoryNotEmpty（test_stage_lora_targets_only_vace_with_multiplier_one、test_actual_flow_loss_backpropagates_through_frozen_dit_and_saves_deltas），与启动阶段同类错误。未改无关测试或采样代码，检查临时目录和输出已实际删除，不保留日志副本。
 
@@ -625,7 +640,7 @@ progress.json的running是最后批次快照，completed_cases已有8/8；以sta
 
 当前GT实际位于`/mnt/windowsE/chuanjun/building_wan/data/pointcloud_vace/mesh_gt_pointcloud_stable/`：15,890个PLY及coordinate_offsets.csv；旧mesh_gt_pointcloud目录/下载ZIP当前不存在。全部GT已完整读取，每栋16,384点，格式、长度、有限值、法向和偏移表检查问题0；GT与15,890个OBJ编号完全相同。15,881份残缺实测点云（13,841 PLY/2,040 XYZ）按编号全部有唯一GT，另外9个GT无残缺文件：15896/15901/15902/15903/15908/15914/15915/15987/16109，与原始数量相符。
 
-该上传版GT已平移到局部坐标，原始残缺点云/OBJ仍是世界坐标。使用时GT_world=GT_local+offset，或Damaged_local=Damaged_world-offset，同栋用coordinate_offsets.csv同一偏移；该CSV是必要元数据，不能当中间文件删除。全部GT加回偏移后处于同编号OBJ边界；0/10416/13697三栋全部GT点贴合各自mesh，残缺到GT中位距离约0.0873/0.0505/0.0817米。建筑级配对成立，点数/点序不同，未逐栋检查所有表面质量；不能直接混用局部GT与世界坐标残缺。仅只读审查，无数据修改或新GPU任务；[原报告已追加本次审查](upload/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。
+该上传版GT已平移到局部坐标，原始残缺点云/OBJ仍是世界坐标。使用时GT_world=GT_local+offset，或Damaged_local=Damaged_world-offset，同栋用coordinate_offsets.csv同一偏移；该CSV是必要元数据，不能当中间文件删除。全部GT加回偏移后处于同编号OBJ边界；0/10416/13697三栋全部GT点贴合各自mesh，残缺到GT中位距离约0.0873/0.0505/0.0817米。建筑级配对成立，点数/点序不同，未逐栋检查所有表面质量；不能直接混用局部GT与世界坐标残缺。仅只读审查，无数据修改或新GPU任务；[原报告已追加本次审查](docs/reports/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。
 
 2026-11-14文档收尾：diff、shell语法与Python编译检查通过。CUDA关闭后实跑298项项目CPU回归，63.766秒，仍有既有两项TemporaryDirectory清理DirectoryNotEmpty错误；不写为全通过，不与本次GT全量数据检查问题0混淆。检查临时目录与日志均已删除，未修改无关测试或数据。
 
@@ -634,7 +649,7 @@ progress.json的running是最后批次快照，completed_cases已有8/8；以sta
 
 ## 2026-11-15 交给其他AI的综合分析底稿
 
-用户要求详细说明正在做什么、整个实验进展、代码结构和遇到的困难。已生成[完整可携带报告](upload/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)；包含实验总账、D实现/损失/监督覆盖、八栋数值、固定3D反例、参考图限制、新GT坐标、代码地图、复现缺口及给接收AI的问题。没有调用外部worker或向其他AI发送内容。
+用户要求详细说明正在做什么、整个实验进展、代码结构和遇到的困难。已生成[完整可携带报告](docs/reports/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)；包含实验总账、D实现/损失/监督覆盖、八栋数值、固定3D反例、参考图限制、新GT坐标、代码地图、复现缺口及给接收AI的问题。没有调用外部worker或向其他AI发送内容。
 
 接手重点：完整GT已有15,890份，实测输入15,881份，全量配对历史成立；当前旧微调任务/划分/case/evaluate.py路径不可用，新GT未接入训练。最终目标需先明确XYZ补全与RGB视频的分工，不能仅凭视频和loss判断三维成功。原19项无关代码修改保持，不进入本轮文档提交；历史正文保留，不重跑成功任务。
 
@@ -668,12 +683,12 @@ GT 视频 V2 的 32,241 个整帧窗口已完成，正式训练开始。用户�
 
 ## 2026-11-19　GT 视频 V2 训练计算候选通过配对核对
 
-固定 run 为 outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803。用户授权只在原标准通过时切换训练计算；已从第 3,072 步完整状态完成对照，采用显存更低且两轮均更快的候选。正式计数自 3,073 延续，临时测量未计入 32,241 窗预算。 [阶段报告](upload/20261119_GT视频V2_A6000训练计算提速对照_阶段报告.md)。
+固定 run 为 outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803。用户授权只在原标准通过时切换训练计算；已从第 3,072 步完整状态完成对照，采用显存更低且两轮均更快的候选。正式计数自 3,073 延续，临时测量未计入 32,241 窗预算。 [阶段报告](docs/reports/20261119_GT视频V2_A6000训练计算提速对照_阶段报告.md)。
 
 
 ## 2026-11-19　GT 视频 V2 三轮训练完成
 
-北京时间 21:46:36 正常退出，最终两增量和原 run 的恢复点已在 CPU 读回。run 内的本地交付目录引用最终两份权重和 upload 中的正式报告。原 run 继续保留全部正式记录和整帧缓存索引，tmux 第 2 个窗口显示 100%。验证集和测试集推理等待用户另行发起。 [交付目录](outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/) · [训练完成报告](upload/20261119_GT视频V2_三轮全量微调_训练完成报告.md)
+北京时间 21:46:36 正常退出，最终两增量和原 run 的恢复点已在 CPU 读回。run 内的本地交付目录引用最终两份权重和 upload 中的正式报告。原 run 继续保留全部正式记录和整帧缓存索引，tmux 第 2 个窗口显示 100%。验证集和测试集推理等待用户另行发起。 [交付目录](runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/) · [训练完成报告](docs/reports/20261119_GT视频V2_三轮全量微调_训练完成报告.md)
 
 
 ## 2026-11-19　GT 视频 V2 八栋留出验证启动
@@ -688,22 +703,22 @@ GT 视频 V2 的 32,241 个整帧窗口已完成，正式训练开始。用户�
 
 ## 2026-11-20　GT 视频 V2 八栋验证成片
 
-东京 00:23:58 完成全部八栋留出验证，原队列退出 0。用户只需在成品目录查看 8 条视频。生成时 30 步、CFG 5，6 号案例做过资格核对，末两栋耗时 317.8 和 318.8 秒。单次八栋抽样的结论见内部报告。 [验证视频](outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/) · [验证报告](upload/20261120_GT视频V2_八栋留出验证视频_实验报告.md)。
+东京 00:23:58 完成全部八栋留出验证，原队列退出 0。用户只需在成品目录查看 8 条视频。生成时 30 步、CFG 5，6 号案例做过资格核对，末两栋耗时 317.8 和 318.8 秒。单次八栋抽样的结论见内部报告。 [验证视频](runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/) · [验证报告](docs/reports/20261120_GT视频V2_八栋留出验证视频_实验报告.md)。
 
 
 ## 2026-11-20　GT 视频 V2 开源推理内核实测
 
-八栋正式成片已经交付。随后对外部开源内核和本项目的 Triton 归一化做了独立对照；建筑 6485 完整 81 帧与旧成片中央预测区逐像素相同。后续 GT V2 验证可从已有队列入口自动选速。当前八条视频保留原文件。 [开源内核对照报告](upload/20261120_GT视频V2_A6000开源推理内核对照_实验报告.md)。
+八栋正式成片已经交付。随后对外部开源内核和本项目的 Triton 归一化做了独立对照；建筑 6485 完整 81 帧与旧成片中央预测区逐像素相同。后续 GT V2 验证可从已有队列入口自动选速。当前八条视频保留原文件。 [开源内核对照报告](docs/reports/20261120_GT视频V2_A6000开源推理内核对照_实验报告.md)。
 
 
 ## 2026-11-20　GT 视频 V2 播放偏色修复与交付清理
 
-本组收尾已经完成。已实际清除训练缓存、测速、阶段检查点、恢复状态、日志和旧 RGB 4:4:4 成片，保留两份最终 safetensors、8 条可播放的三栏视频和一份实验报告。清理 run 过程文件和独占缓存时，数据盘可用空间增加 74,706,612,224 字节。不要因为旧日志、缓存索引或 marker 缺失而重跑。截图所示 2825 的浅灰背景已经核对，粗檐属于模型结果。 [2825 对照视频](outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/02_ID2825.mp4) · [交付报告](outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/实验报告.md)
+本组收尾已经完成。已实际清除训练缓存、测速、阶段检查点、恢复状态、日志和旧 RGB 4:4:4 成片，保留两份最终 safetensors、8 条可播放的三栏视频和一份实验报告。清理 run 过程文件和独占缓存时，数据盘可用空间增加 74,706,612,224 字节。不要因为旧日志、缓存索引或 marker 缺失而重跑。截图所示 2825 的浅灰背景已经核对，粗檐属于模型结果。 [2825 对照视频](runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/02_ID2825.mp4) · [交付报告](runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/实验报告.md)
 
 
 ## 2026-11-20　GT 视频 V2 独立预测视频
 
-本组最终交付包括 8 条单独预测视频、8 条三栏视频、两份最终权重和一份报告。独立视频沿用三栏文件的建筑编号。 [独立 Prediction 视频](outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/Prediction_八栋/)
+本组最终交付包括 8 条单独预测视频、8 条三栏视频、两份最终权重和一份报告。独立视频沿用三栏文件的建筑编号。 [独立 Prediction 视频](runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/Prediction_八栋/)
 
 
 ## 2026-11-20　GT V2 屋顶增量与 LoRA 短对照启动
@@ -720,15 +735,15 @@ CPU 就绪证据是新 run 的 `prepared.json`，东京 05:01:56 发布，数据
 
 用户授权启动并在首个正式更新后交接。新 run 为 `outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625`，启动时 supervisor PID 2866682、训练 PID 2866703。原 V2 三轮增量在 `outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成`。首步 1163 的 B019–035；实际 sigma 0.44041、总损失 0.059381、五帧 RGB 辅助到 LoRA 的梯度范数 5.41e-5、峰值分配 34.30 GiB。北京时间 04:17:59 已到 4/32,241、验证 0/8。进度优先读 run 中 `train_progress.json`、`validation_progress.json` 和 `progress.json`，日常查看不启动任务。八栋验证结束时按实际视频复核和历史要求维护文档。 [运行说明](experiments/pointcloud_vace/adapter_gt_v2/README.md)
 
-11 月 20 日东京时间 14:47:46 核对，同一 supervisor 和训练 PID 仍在，第 2 轮已更新 14,121 次。tmux「训练」原上栏在第 5,805 步附近读取 `train_progress.json` 时遇到 FileNotFoundError 后退出，本次在该分栏恢复显示，下栏继续跟随原始日志。第 14,094 步完整恢复点已读回，含 24 个 Adapter 张量、240 个 LoRA 张量、264 组 AdamW 状态及各 RNG。训练无需人工续跑。 [当前进度](outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/train_progress.json)
+11 月 20 日东京时间 14:47:46 核对，同一 supervisor 和训练 PID 仍在，第 2 轮已更新 14,121 次。tmux「训练」原上栏在第 5,805 步附近读取 `train_progress.json` 时遇到 FileNotFoundError 后退出，本次在该分栏恢复显示，下栏继续跟随原始日志。第 14,094 步完整恢复点已读回，含 24 个 Adapter 张量、240 个 LoRA 张量、264 组 AdamW 状态及各 RNG。训练无需人工续跑。 当前进度（原文件已清理，见[实验报告](docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md)）
 
 ## 2026-11-21　V2 RGB 复核结束
 
-完成状态以本轮报告为准。训练 32,241/32,241、验证 8/8、视频 16 条，训练及验证输出已通过字节校验，原生预测及三栏分开按统一的建筑编号存放。旧案例子目录、运行脚本、日志、缓存与完整恢复点已依用户确认清理。若接续研究，主要问题是点芯对比和复杂屋脊丢失，优先考虑原像素尺度的等预算比较。本次未发起后续 GPU 作业。 [交付目录](outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/) · [归档报告](upload/20261120_GT视频V2_RGB辅助_041625_实验报告.md)
+完成状态以本轮报告为准。训练 32,241/32,241、验证 8/8、视频 16 条，训练及验证输出已通过字节校验，原生预测及三栏分开按统一的建筑编号存放。旧案例子目录、运行脚本、日志、缓存与完整恢复点已依用户确认清理。若接续研究，主要问题是点芯对比和复杂屋脊丢失，优先考虑原像素尺度的等预算比较。本次未发起后续 GPU 作业。 [交付目录](runs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/) · [归档报告](docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md)
 
 ## 2026-11-21　V2 点纹分布补充复核
 
-本轮报告已追加屋面和墙面的等覆盖比较、局部明暗起伏和外观损失的反例。复核沿用原 16 条成片与旧 V2，后续训练建议尚未执行。 [点形与分布复核](upload/20261120_GT视频V2_RGB辅助_041625_实验报告.md#point-texture-review)
+本轮报告已追加屋面和墙面的等覆盖比较、局部明暗起伏和外观损失的反例。复核沿用原 16 条成片与旧 V2，后续训练建议尚未执行。 [点形与分布复核](docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md#point-texture-review)
 
 ## 2026-11-22　V2 原尺寸视差组准备完成
 
@@ -736,11 +751,11 @@ CPU 就绪证据是新 run 的 `prepared.json`，东京 05:01:56 发布，数据
 
 ## 2026-11-23　V2 原尺寸视差组暂停交接
 
-用户手动启动后请求暂停。东京时间 19:33:57 核实队列 paused，supervisor 和训练进程已退出，正式更新、缓存窗口和验证均为 0。保留 `stop.request`、原配置、排程及已读回的 `checkpoints/shared.pt`。首步前暂停时恢复入口读取旧 V2 初始化和共享缓存，第一次更新以后才生成 `latest.pt`。当前等待用户续跑。[运行目录](outputs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/)
+用户手动启动后请求暂停。东京时间 19:33:57 核实队列 paused，supervisor 和训练进程已退出，正式更新、缓存窗口和验证均为 0。保留 `stop.request`、原配置、排程及已读回的 `checkpoints/shared.pt`。首步前暂停时恢复入口读取旧 V2 初始化和共享缓存，第一次更新以后才生成 `latest.pt`。当前等待用户续跑。[运行目录](runs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/)
 
 ## 2026-11-24　V2 原尺寸视差组排队交接
 
-用户授权当前作业全部结束后自动续跑。同一 run 于东京时间 00:12:19 入队，队列进程 2186156、等待作业根 PID 1998730。当时 GPU 仍由该作业的推理子进程占用，视差训练 worker 尚未启动。等待条件和进程启动时刻保存在 `launch.json`。排队与开始训练以 `status.sh` 的实际状态为准。[运行状态](outputs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/progress.json)
+用户授权当前作业全部结束后自动续跑。同一 run 于东京时间 00:12:19 入队，队列进程 2186156、等待作业根 PID 1998730。当时 GPU 仍由该作业的推理子进程占用，视差训练 worker 尚未启动。等待条件和进程启动时刻保存在 `launch.json`。排队与开始训练以 `status.sh` 的实际状态为准。[运行状态](runs/pointcloud_vace/adapter_gt_v2_parallax/run_20261122_035139/progress.json)
 
 ## 2026-11-24　V2 原尺寸视差组运行中
 
@@ -749,53 +764,53 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 
 ## 2026-11-30　天然建筑深度 VACE 三栋验收与全量训练
 
-独立 run 为 `outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852`。三栋 358/3538/1796 的直接与 VAE 成网共六项全部通过且验收进程退出 0，队列才从原版 Wan2.1-VACE-1.3B 启动新 LoRA。正式两轮均全覆盖 10,747 栋，最多按冻结的 96 栋对照决定第三轮。 上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 后续先查看 `status.json` 和 `gate/result.json`。正式阶段由 `first_formal_update.json`、`train_progress.json` 以及各 worker 的退出码确认。用户本次要求启动即交接。完整逐栋效果报告在完成接手时写入 upload。 [启动证据](outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852/gate/first_vae.json) · [实验入口](experiments/pointcloud_vace/mesh_depth_full/README.md)
+独立 run 为 `outputs/pointcloud_vace/mesh_depth_full/run_20261130_020852`。三栋 358/3538/1796 的直接与 VAE 成网共六项全部通过且验收进程退出 0，队列才从原版 Wan2.1-VACE-1.3B 启动新 LoRA。正式两轮均全覆盖 10,747 栋，最多按冻结的 96 栋对照决定第三轮。 上海时间 2026-11-30 02:09:15，A6000 上的 Wan VAE 已完成建筑 358 的真实 17 帧 GT 编码。进程 PID 4133749，输入 [17, 512, 512, 3]，潜变量 [1, 16, 5, 64, 64]。 这是启动时快照。真实 VAE 三栋最终验收、正式更新及模型效果以 run 的后续记录为准。 后续先查看 `status.json` 和 `gate/result.json`。正式阶段由 `first_formal_update.json`、`train_progress.json` 以及各 worker 的退出码确认。用户本次要求启动即交接。完整逐栋效果报告在完成接手时写入 upload。 [启动证据](runs/pointcloud_vace/mesh_depth_full/run_20261130_020852/gate/first_vae.json) · [实验入口](experiments/pointcloud_vace/mesh_depth_full/README.md)
 
 
 ## 2026-11-30　三栋成网验收结束
 
-同一 run 已于上海 02:09:23 按阈值停止。三栋 GT 深度直接成网全部通过，三栋 Wan VAE 往返未达标。358、3538、1796 的最差主要墙覆盖分别为 85.49%、77.99%、44.14%，门限 90%。1796 的超距预测竖墙占 14.67%，门限 5%；正式训练 0 次更新。 [阶段报告](upload/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md)
+同一 run 已于上海 02:09:23 按阈值停止。三栋 GT 深度直接成网全部通过，三栋 Wan VAE 往返未达标。358、3538、1796 的最差主要墙覆盖分别为 85.49%、77.99%、44.14%，门限 90%。1796 的超距预测竖墙占 14.67%，门限 5%；正式训练 0 次更新。 [阶段报告](docs/reports/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md)
 
 
 ## 2026-11-30　天然网格 VACE 修复通过并启动全量训练
 
-358、3538、1796 经两周期相位深度编码、原生 Wan VAE 和局部平面成网，在同一原门槛下的最差墙覆盖分别为 99.41%、98.70%、91.23%。1796 的假墙面积比例为 1.06%。正式 run 为 `outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 上海时间 02:41:11，10,747 栋正式训练已完成第 1 次 AdamW 更新。建筑为 13295, 1443, 9499, 2744，FlowMatch loss 0.083558，裁剪前梯度范数 0.058875，本步 12.60 秒，PyTorch 峰值已分配显存 17.03 GiB。 [阶段报告](upload/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
+358、3538、1796 经两周期相位深度编码、原生 Wan VAE 和局部平面成网，在同一原门槛下的最差墙覆盖分别为 99.41%、98.70%、91.23%。1796 的假墙面积比例为 1.06%。正式 run 为 `outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021`。 上海时间 02:41:11，10,747 栋正式训练已完成第 1 次 AdamW 更新。建筑为 13295, 1443, 9499, 2744，FlowMatch loss 0.083558，裁剪前梯度范数 0.058875，本步 12.60 秒，PyTorch 峰值已分配显存 17.03 GiB。 [阶段报告](docs/reports/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
 
 
 ## 2026-11-30　第一轮完整训练已结束，轮末验证在第七栋中断
 
-上海 12:06:48 已完成第一轮第 2,687 次正式更新，10,747 个训练 ID 各访问一次。轮末固定 96 栋验证已有 6 栋保存网格并完成评分。第 7 栋（219 号）已保存采样潜变量和相机参数，尚无最终网格或评分。12:11:07 验证进程以 −11（SIGSEGV）退出，队列停止，第二轮尚未开始。 本组以天然残缺实测 XYZ 点云构造观测深度，完整 OBJ 提供配对监督，VACE 预测多视角深度与前景，TSDF 融合及平面调整后产出世界坐标三角网格。 [同一实验的阶段报告](upload/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
+上海 12:06:48 已完成第一轮第 2,687 次正式更新，10,747 个训练 ID 各访问一次。轮末固定 96 栋验证已有 6 栋保存网格并完成评分。第 7 栋（219 号）已保存采样潜变量和相机参数，尚无最终网格或评分。12:11:07 验证进程以 −11（SIGSEGV）退出，队列停止，第二轮尚未开始。 本组以天然残缺实测 XYZ 点云构造观测深度，完整 OBJ 提供配对监督，VACE 预测多视角深度与前景，TSDF 融合及平面调整后产出世界坐标三角网格。 [同一实验的阶段报告](docs/reports/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
 
 
 ## 2026-11-30　第一轮验证从 219 号恢复
 
-上海 16:37:24，原 run 重新进入第 2,687 步的 96 栋验证。219 号复用原采样并完成评分（204,848 个三角面）；恢复后首个新建筑 257 号也已生成有效结果。16:38:25 按指标文件核查已完成 8/96 栋正确条件。前一轮 10,747 栋训练和原有验证结果均已复用。 [同一实验的恢复记录](upload/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
+上海 16:37:24，原 run 重新进入第 2,687 步的 96 栋验证。219 号复用原采样并完成评分（204,848 个三角面）；恢复后首个新建筑 257 号也已生成有效结果。16:38:25 按指标文件核查已完成 8/96 栋正确条件。前一轮 10,747 栋训练和原有验证结果均已复用。 [同一实验的恢复记录](docs/reports/20261130_天然建筑网格_VAE深度与前景拆分_修复验收和全量训练启动.md)
 
 
 ## 2026-11-30　第一轮 96 栋验证完成，第二轮开始更新
 
-上海时间 17:34:17，正确条件 96 栋和错配条件 8 次均已保存评分，验证进程 17:34:18 以退出码 0 结束。17:34:42 完成第二轮首个正式更新（累计第 2,688 步）。 截至上海 17:35:18，累计更新 2,693/5,374，第二轮已访问 24 栋。 远程终端可用 `tmux attach -t mesh_resume_1130_1637` 观察后续更新。 [第二轮训练日志](outputs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/logs/train_5374.log)
+上海时间 17:34:17，正确条件 96 栋和错配条件 8 次均已保存评分，验证进程 17:34:18 以退出码 0 结束。17:34:42 完成第二轮首个正式更新（累计第 2,688 步）。 截至上海 17:35:18，累计更新 2,693/5,374，第二轮已访问 24 栋。 远程终端可用 `tmux attach -t mesh_resume_1130_1637` 观察后续更新。 [第二轮训练日志](runs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/logs/train_5374.log)
 
 
 ## 2026-12-07　20 栋 Mesh 配对推理交接
 
-唯一 run `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010`，tmux `mesh_lora_pair_20261207_044010`。用户要求队列自行运行。日常先读 `实验报告.md` 和已有三栏成片，`start` 会新建 run。配套输入掩码独立放在数据目录，SHA-256 `25edc4ee46f41d81d9942013bd329925219169d6e0729d2e4127156c8f0143d4`。本组使用既有权重推理。队列退出时生成正式报告和 upload 副本，逐样本视觉结论以之后的实际复核为准。 [报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md) · [运行说明](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md)
+唯一 run `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010`，tmux `mesh_lora_pair_20261207_044010`。用户要求队列自行运行。日常先读 `实验报告.md` 和已有三栏成片，`start` 会新建 run。配套输入掩码独立放在数据目录，SHA-256 `25edc4ee46f41d81d9942013bd329925219169d6e0729d2e4127156c8f0143d4`。本组使用既有权重推理。队列退出时生成正式报告和 upload 副本，逐样本视觉结论以之后的实际复核为准。 [报告](runs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md) · [运行说明](experiments/pointcloud_vace/dense_mesh_lora_pair/README.md)
 
 东京 04:43:31 已确认首栋 10830 的 C_lin17 完成第 1/30 步，CUDA 同步后已分配 15.18 GiB。此刻两版权重对照成片为 0/20，后台队列继续执行。
 
 
 ## 2026-12-07　20 栋 Mesh 配对推理与成片完成
 
-`run_20261207_044010` 已结束，20 栋各有一条残缺输入、线性版、循环版三栏视频。交付报告和 upload 版本字节一致，20 条视频完整解码通过。视觉复核仍待进行。 [交付目录](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) · [正式报告](upload/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md)
+`run_20261207_044010` 已结束，20 栋各有一条残缺输入、线性版、循环版三栏视频。交付报告和 upload 版本字节一致，20 条视频完整解码通过。视觉复核仍待进行。 [交付目录](runs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) · [正式报告](docs/reports/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md)
 
 
 ## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
 
-截至东京时间 15:31 的回访，tmux 会话已退出，GPU 已释放。固定目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881`。请先看 `raw/881/generated.mp4`、`raw/881/native_decode.mp4`、`recovery/881/raw_world.ply` 和 `fused_world.ply`。06 在第一项视频场表面提取时失败，实测约束版提面和独立 GT 评价未执行。不要因 ZIP 存在判定成功，或因缺 OBJ 重跑模型。 [详细报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
+截至东京时间 15:31 的回访，tmux 会话已退出，GPU 已释放。固定目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881`。请先看 `raw/881/generated.mp4`、`raw/881/native_decode.mp4`、`recovery/881/raw_world.ply` 和 `fused_world.ply`。06 在第一项视频场表面提取时失败，实测约束版提面和独立 GT 评价未执行。不要因 ZIP 存在判定成功，或因缺 OBJ 重跑模型。 [详细报告](docs/reports/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
 
 ## 2026-12-14　881 墙面缺失复核
 
-东京时间 15:46 已复核 16 个视角。查看[五栏视频](outputs/pointcloud_vace/measdiff3d_a_881/review_20261214_1541/881_depth_comparison.mp4)的第 5 秒和第 13 秒，正式结果在最低屋檐以下的 GT 墙面位置均无有效深度。[原报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)末节已补充定量诊断。此次未重跑 00–06，原始预测、点云及部分返回包均未改动。
+东京时间 15:46 已复核 16 个视角。查看[五栏视频](runs/pointcloud_vace/measdiff3d_a_881/review_20261214_1541/881_depth_comparison.mp4)的第 5 秒和第 13 秒，正式结果在最低屋檐以下的 GT 墙面位置均无有效深度。[原报告](docs/reports/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)末节已补充定量诊断。此次未重跑 00–06，原始预测、点云及部分返回包均未改动。
 
 ## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
 
@@ -807,4 +822,10 @@ A1 从固定的第 100 步继续，到东京时间 19:14:15 已更新 332 步，
 
 ## 2026-12-14　MeasDiff3D-A1 881 归档与网格复核
 
-东京时间 19:19:22 归档结束。两个训练段和两个快照都已完成，本任务会话与计算进程均已退出。回传包共 189,348,962 字节，SHA-256 为 `68c8af9caf45f4a14d324159c4fa32616086ad0888e96a801811f4cfda26fb0f`，清单中 193 个文件已逐项验证。检查 `snapshots/step_000400/scores/comparison.mp4` 与主引导网格时注意墙面缺口，EXTRACTED 不保证几何闭合。[报告与取回位置](upload/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md)
+东京时间 19:19:22 归档结束。两个训练段和两个快照都已完成，本任务会话与计算进程均已退出。回传包共 189,348,962 字节，SHA-256 为 `68c8af9caf45f4a14d324159c4fa32616086ad0888e96a801811f4cfda26fb0f`，清单中 193 个文件已逐项验证。检查 `snapshots/step_000400/scores/comparison.mp4` 与主引导网格时注意墙面缺口，EXTRACTED 不保证几何闭合。[报告与取回位置](docs/reports/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md)
+
+</details>
+
+## 2026-12-14　目录整理与交接
+
+迁移已分离结果、运行材料、上传原件和报告。操作记录位于 `logs/maintenance/reorg_20261214/`，原始下载包及实验记录继续保留。新接手无需重建已清理的旧缓存。

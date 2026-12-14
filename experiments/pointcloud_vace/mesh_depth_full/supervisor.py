@@ -13,8 +13,8 @@ from . import protocol
 from .run_data import (DATA, HERE, MANIFEST, PACKAGE, QA_IDS, ROOT, SEED, TRAIN_SIZE,
                        UPDATES, checked_codec, codec_prompts, file_sha, load_json, now, plan_codec, sources, train_ids, write_json)
 
-OUT = ROOT / "outputs/pointcloud_vace/mesh_depth_full"
-REPAIR_OUT = ROOT / "outputs/pointcloud_vace/mesh_depth_repair"
+OUT = ROOT / "runs/pointcloud_vace/mesh_depth_full"
+REPAIR_OUT = ROOT / "runs/pointcloud_vace/mesh_depth_repair"
 
 
 def status(run, phase, **record):

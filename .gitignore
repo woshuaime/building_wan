@@ -1,4 +1,4 @@
-﻿cache/
+cache/
 checkpoints/
 data/
 models/
@@ -16,8 +16,17 @@ __pycache__/
 *.ckpt
 opencode.json
 
-outputs/*
-!outputs/README.md
+# Incoming originals, local deployments and generated artifacts never enter Git.
+/upload/*
+!/upload/.gitignore
+/MeasDiff3D/
+# The research checkout has its own Git history.
+/MeasDiff3D_Research/
+/outputs/
+/runs/*
+!/runs/README.md
+/docs/meetings/
+/.pre_git_sync_20260924/
 logs/
 *.egg-info/
 

@@ -8,7 +8,7 @@ DIFFSYNTH_ROOT="$ROOT/code/DiffSynth-Studio"
 VALIDATION_ENTRY="$ROOT/code/Python_3D_Scanner/training/validate_domain_lora.py"
 ANALYZER="$ROOT/code/Python_3D_Scanner/training/analyze_validation_videos.py"
 CONFIG="$ROOT/code/Python_3D_Scanner/training/configs/building_wan_a100_validation.json"
-OUTPUT_DIR="$ROOT/outputs/validation/building_wan"
+OUTPUT_DIR="$ROOT/runs/validation/building_wan"
 
 export PYTHONUNBUFFERED=1
 export PYTHONDONTWRITEBYTECODE=1

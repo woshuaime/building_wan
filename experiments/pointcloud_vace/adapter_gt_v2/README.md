@@ -1,4 +1,15 @@
-# GT 视频 V2：八视角结构 Adapter＋VACE LoRA，完整训练划分 3 epoch
+# GT 视频 V2
+
+**10,747 栋三轮训练，原八栋留出评估完成。**
+
+[成品](../../../outputs/点云补全/GT视频V2/) · [报告](../../../docs/reports/20261120_GT视频V2_八栋留出验证视频_实验报告.md) · [材料](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/) · [返回实验索引](../../README.md)
+
+同批八栋也有 [RGB 辅助对照](../../../outputs/点云补全/RGB辅助/)和[正式报告](../../../docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md)。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 本实验把**原样残缺点云视频＋同一残缺点集的八视角结构**映射到完整几何 GT 点云视频。从官方 Wan2.1-VACE-1.3B 新建 Adapter 和 LoRA，保留原 D 组结构与注入位置，不加载 D-3000 增量、旧优化器或弱监督目标。任务由独立后台程序串行完成导入、测速、选型、缓存、正式训练和最终保存；本入口不连接 validation/test 推理、视频展示或旧 `evaluate.py`。
 
@@ -6,14 +17,14 @@
 
 ## 路径与启动
 
-项目根目录为 `/mnt/windowsE/chuanjun/building_wan`，已有 Python 为 `/home/shi/miniconda3/envs/scj/bin/python`。输入目录为 `data/pointcloud_vace/pointcloud_video_pairs_v2/`，实测原点云复用 `data/pointcloud_vace/sample-data-organized/pointcloud/`。新代码位于本实验 `scripts/`；缓存写入 `cache/pointcloud_vace/adapter_gt_v2/`，每个 run 使用独立的 `outputs/pointcloud_vace/adapter_gt_v2/run_<时间戳>/`。
+项目根目录为 `/mnt/windowsE/chuanjun/building_wan`，已有 Python 为 `/home/shi/miniconda3/envs/scj/bin/python`。输入目录为 `data/pointcloud_vace/pointcloud_video_pairs_v2/`，实测原点云复用 `data/pointcloud_vace/sample-data-organized/pointcloud/`。新代码位于本实验 `scripts/`；缓存写入 `cache/pointcloud_vace/adapter_gt_v2/`，每个 run 使用独立的 `runs/pointcloud_vace/adapter_gt_v2/run_<时间戳>/`。
 
 创建配置与启动使用如下入口；`RUN` 应替换为本次确定的绝对路径，续跑时保留原路径：
 
 ```bash
 PYTHON=/home/shi/miniconda3/envs/scj/bin/python
 SCRIPTS=/mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/adapter_gt_v2/scripts
-RUN='/mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/adapter_gt_v2/run_<时间戳>'
+RUN='/mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/adapter_gt_v2/run_<时间戳>'
 
 "$PYTHON" "$SCRIPTS/configure.py" --run "$RUN"
 "$PYTHON" "$SCRIPTS/run.py" launch "$RUN"
@@ -128,7 +139,7 @@ CUDA_VISIBLE_DEVICES='' /home/shi/miniconda3/envs/scj/bin/python -m unittest dis
 
 ## 2026-11-18：同一 run 的缓存执行加速
 
-用户询问并要求处理缓存过慢。固定 run 仍为 `outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803`；原训练配置、初始化、划分、窗口、全部 32,241 样本、原缓存和历史选型记录均继续使用。原 supervisor 在完整缓存文件边界主动停止，退出130；此时正式 optimizer 更新仍为0。该退出表示有序切换执行程序。
+用户询问并要求处理缓存过慢。固定 run 仍为 `runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803`；原训练配置、初始化、划分、窗口、全部 32,241 样本、原缓存和历史选型记录均继续使用。原 supervisor 在完整缓存文件边界主动停止，退出130；此时正式 optimizer 更新仍为0。该退出表示有序切换执行程序。
 
 新增 `scripts/fast_vae.py` 只调整同一九块空间 tile 的执行批量、复制和拼接位置，不改 tile_size/stride、时序编码、模型权重或训练定义。`scripts/cache_acceleration.py` 在同一 GPU 锁和 tmux 中串行测试原编码、GPU拼接、2/3/9块批量；各候选5次热身和20次稳定计时，每份结果与原始缓存按BF16 `rtol=.005, atol=.005`核对，区域权重和身份要求精确相同，未通过者排除。不同候选为独立进程；不并发争用GPU，不放宽显存预算。原编码也是候选，不能承诺加速倍数。
 
@@ -153,7 +164,7 @@ CUDA_VISIBLE_DEVICES='' /home/shi/miniconda3/envs/scj/bin/python -m unittest dis
 tmux attach -t adapter_gt_v2_20261117_225803
 # 会话内切换至 fullframe 窗口
 # 从项目根目录只读查看当前阶段
-cat outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/progress.json
+cat runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/progress.json
 ```
 
 本轮继续使用 run 自身的 `stop.sh` 和 `resume.sh`。执行入口将在独立子进程中为正式训练及恢复加载同一份整帧配置，采用完整 optimizer/RNG 检查点并以样本游标计数。正式效果待用户另行发起验证。本次启动检查包括 298 项项目 CPU 回归、19 项数据/流水线检查和 17 项模型/缓存检查。
@@ -201,14 +212,14 @@ cat outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/progress.json
 
 两轮正常模式的平均完整步耗时从 2.0656 秒降到 2.0349 秒，缩短约 1.48%。两轮均快，整卡峰值均从 32.789 GiB 降至 32.664 GiB，相差 128 MiB。严格模式下 25 步的损失与梯度范数逐步相同，两类增量最终参数变化与梯度逐值相同，Torch CPU/CUDA、Python 和 NumPy 随机状态均一致。每次候选测试记录了 25 次完整前向和 25 次诊断，回退次数为 0。
 
-从第 3,072 步起剩余 29,169 窗。按两轮均值外推，后续计算可省 14.9 分钟。隔离测试占用 7.0 分钟，从暂停前最后一次正式更新到恢复后的第一次正式更新相隔 7.5 分钟。扣除测速和切换后，本轮预计净省约 7 分钟。磁盘等待和定期保存会影响实际完成时刻。 正式第 3,073 步起采用候选。参见[本次阶段报告](../../../upload/20261119_GT视频V2_A6000训练计算提速对照_阶段报告.md)。
+从第 3,072 步起剩余 29,169 窗。按两轮均值外推，后续计算可省 14.9 分钟。隔离测试占用 7.0 分钟，从暂停前最后一次正式更新到恢复后的第一次正式更新相隔 7.5 分钟。扣除测速和切换后，本轮预计净省约 7 分钟。磁盘等待和定期保存会影响实际完成时刻。 正式第 3,073 步起采用候选。参见[本次阶段报告](../../../docs/reports/20261119_GT视频V2_A6000训练计算提速对照_阶段报告.md)。
 
 11 月 19 日北京时间 14:30（东京 15:30）复核，正式日志连续记录了 21,832/32,241 次更新，已进入第 3 轮。正式进程正在使用新计算路径，进度记录的最近完整恢复点为第 21,730 步。最近 1,000 个正式更新含读取及保存，平均每步 2.504 秒。按剩余 10,409 步外推，约需 7 小时 14 分钟，预计北京时间当日 21:45 左右结束。
 
 
 ## 2026-11-19　GT 视频 V2 三轮训练完成
 
-北京时间 11 月 19 日 21:46:36，固定 run 正常退出。逐行核对三轮共 32,241 个窗口，全部建筑编号、帧号和更新游标与固定样本表相符；每轮恰好覆盖 10,747 栋。两项最终增量共 3,092,049 个 FP32 参数，CPU 读回与第 3 轮末及最新完整恢复点逐值相同。正式训练从首次启动至退出共 22 小时 18 分 52 秒，三轮平均训练损失 0.040020、0.037004、0.036319。验证和测试集推理均为 0。 [交付目录](../../../outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/) · [训练完成报告](../../../upload/20261119_GT视频V2_三轮全量微调_训练完成报告.md)
+北京时间 11 月 19 日 21:46:36，固定 run 正常退出。逐行核对三轮共 32,241 个窗口，全部建筑编号、帧号和更新游标与固定样本表相符；每轮恰好覆盖 10,747 栋。两项最终增量共 3,092,049 个 FP32 参数，CPU 读回与第 3 轮末及最新完整恢复点逐值相同。正式训练从首次启动至退出共 22 小时 18 分 52 秒，三轮平均训练损失 0.040020、0.037004、0.036319。验证和测试集推理均为 0。 [交付目录](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/) · [训练完成报告](../../../docs/reports/20261119_GT视频V2_三轮全量微调_训练完成报告.md)
 
 
 ## 2026-11-19　GT 视频 V2 八栋留出验证启动
@@ -231,26 +242,26 @@ cat outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/progress.json
 
 ## 2026-11-20　GT 视频 V2 八栋验证成片
 
-八栋视频于东京 00:23:58 全部完成，原队列从启动至退出 43 分 57 秒。按先前固定的 8 个 ID 输出 8 个 MP4，编码后逐帧核验左右栏与对应的原始输入与 GT。中央原始预测的外观、网格占据与灰度误差及局限详见报告。 [验证视频](../../../outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/) · [验证报告](../../../upload/20261120_GT视频V2_八栋留出验证视频_实验报告.md)。
+八栋视频于东京 00:23:58 全部完成，原队列从启动至退出 43 分 57 秒。按先前固定的 8 个 ID 输出 8 个 MP4，编码后逐帧核验左右栏与对应的原始输入与 GT。中央原始预测的外观、网格占据与灰度误差及局限详见报告。 [验证视频](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/验证视频_八栋_20261119/) · [验证报告](../../../docs/reports/20261120_GT视频V2_八栋留出验证视频_实验报告.md)。
 
 
 ## 2026-11-20　GT 视频 V2 开源推理内核实测
 
-PyTorch 自动选择的 Flash 后端保持生效。新增 `scripts/validation_rmsnorm.py`，只替换已测 A6000 与 PyTorch 版本下原版 DiT/VACE 长序列 BF16 RMSNorm。第 7 栋 6485 的同输入双 CFG 实测由 9.8266 降到 9.3043 秒/步（相对前次加速），新实现完整输出 81 帧的 RGB 与原视频逐像素一致。未来仍由正式队列按两个真实步的逐值检查及速度门槛选型，训练入口未引入此模块。 [开源内核对照报告](../../../upload/20261120_GT视频V2_A6000开源推理内核对照_实验报告.md)。
+PyTorch 自动选择的 Flash 后端保持生效。新增 `scripts/validation_rmsnorm.py`，只替换已测 A6000 与 PyTorch 版本下原版 DiT/VACE 长序列 BF16 RMSNorm。第 7 栋 6485 的同输入双 CFG 实测由 9.8266 降到 9.3043 秒/步（相对前次加速），新实现完整输出 81 帧的 RGB 与原视频逐像素一致。未来仍由正式队列按两个真实步的逐值检查及速度门槛选型，训练入口未引入此模块。 [开源内核对照报告](../../../docs/reports/20261120_GT视频V2_A6000开源推理内核对照_实验报告.md)。
 
 
 ## 2026-11-20　GT 视频 V2 播放偏色修复与交付清理
 
-训练及验证已收尾。历史章节中的缓存、checkpoints、日志和恢复命令属于清理前状态。本组已有验证入口支持仅凭最终成品目录的权重、原始配对数据和仓库中的身份核对记录开展后续验证。每栋在预测结束后再读取 GT。已经完成的八栋保持同名，所用展示规格为 H.264 High、8 位 yuv420p、BT.709 有限范围。全部 648 帧已做 CPU 核对，8 条均在 Firefox 中播放通过。 [当前报告](../../../outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/实验报告.md)
+训练及验证已收尾。历史章节中的缓存、checkpoints、日志和恢复命令属于清理前状态。本组已有验证入口支持仅凭最终成品目录的权重、原始配对数据和仓库中的身份核对记录开展后续验证。每栋在预测结束后再读取 GT。已经完成的八栋保持同名，所用展示规格为 H.264 High、8 位 yuv420p、BT.709 有限范围。全部 648 帧已做 CPU 核对，8 条均在 Firefox 中播放通过。 [当前报告](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/实验报告.md)
 
 
 ## 2026-11-20　GT 视频 V2 独立预测视频
 
-八栋独立预测视频取已交付三栏视频中的中央画面。每条 832×480、81 帧、16 fps。 [独立 Prediction 视频](../../../outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/Prediction_八栋/)
+八栋独立预测视频取已交付三栏视频中的中央画面。每条 832×480、81 帧、16 fps。 [独立 Prediction 视频](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/Prediction_八栋/)
 
 ## 2026-11-20　接续三轮 V2 的屋脊与稀疏点纹 RGB 训练
 
-本次实际运行位于 [run_20261120_041625](../../../outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/)。起点是原三轮 [V2 Adapter 与 LoRA](../../../outputs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/)。原骨干冻结，仅更新 142,929 个 Adapter 参数及 2,949,120 个 VACE 注意力 LoRA 参数，rank 与 alpha 均为 8。已有三维框架方案使用单独入口，本任务的推理条件仍是原 V2 残缺视频、全一编辑 mask、残缺点的八视角几何与文本。
+本次实际运行位于 [run_20261120_041625](../../../runs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/)。起点是原三轮 [V2 Adapter 与 LoRA](../../../runs/pointcloud_vace/adapter_gt_v2/run_20261117_225803/交付_训练完成/)。原骨干冻结，仅更新 142,929 个 Adapter 参数及 2,949,120 个 VACE 注意力 LoRA 参数，rank 与 alpha 均为 8。已有三维框架方案使用单独入口，本任务的推理条件仍是原 V2 残缺视频、全一编辑 mask、残缺点的八视角几何与文本。
 
 原训练划分 10,747 栋，三轮各取一栋一窗，共 32,241 次 AdamW 更新，batch 1、累积 1。首轮按 V2 seed 20261115 洗牌，每轮窗口起点绕 80 个唯一机位前移 27 格。6,455 个窗跨过 079→000。既有原片审查记录 31,771 条视频的 000/080 相同，相机随使用核对。原 832×480 画面上下各补 176 像素背景灰，再面积缩放为 512×512，相机内参同步变换，RGB 辅助只在原视野内计算。RGB GT 来自上传的原稀疏点渲染。
 
@@ -258,11 +269,11 @@ PyTorch 自动选择的 Flash 后端保持生效。新增 `scripts/validation_rm
 
 每次更新做一次 VACE 前向，17 帧全窗参与原加权 FM。实际 sigma 落入 [0.10, 0.60] 时，由本次输出恢复干净 latent，取原生因果前两格解码出前五个实际视频帧。在可编辑区域比较颜色、明暗、深浅覆盖和 16/32/64 像素小区点纹，在结构区域比较低通亮度及 Sobel 梯度，并比较实际相邻帧变化与 GT 的残差。辅助基准系数为 0.10、0.10、0.02，步 1–1000 的总倍率从 0.1 线性升到 1。已知点及邻近一像素的 RGB 辅助梯度屏蔽。首步使用区间内噪声，后续按原时间步分布单次抽取。
 
-首个正式更新使用建筑 1163 的 B019–035，对 B019–023 解码。sigma 0.44041，FM 0.059069，加权辅助 0.000313，总损失 0.059381。辅助单独到一处可训练 LoRA 的梯度范数 5.41e-5，合并损失反传并更新后，实测 Adapter、LoRA 参数均有变化。首步 CUDA 峰值分配 34.30 GiB、预留 36.28 GiB。 [首步记录](../../../outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/first_update.json)
+首个正式更新使用建筑 1163 的 B019–035，对 B019–023 解码。sigma 0.44041，FM 0.059069，加权辅助 0.000313，总损失 0.059381。辅助单独到一处可训练 LoRA 的梯度范数 5.41e-5，合并损失反传并更新后，实测 Adapter、LoRA 参数均有变化。首步 CUDA 峰值分配 34.30 GiB、预留 36.28 GiB。 首步记录（原文件已清理，见[实验报告](../../../docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md)）
 
 ```bash
 cd /mnt/windowsE/chuanjun/building_wan
-RUN=outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625
+RUN=runs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625
 tmux attach -t v2_rgb_20261120_041625
 # 离开面板并让它继续运行：按 Ctrl+b，松开，再按 d
 # 以下命令在普通终端运行
@@ -278,6 +289,8 @@ bash "$RUN/resume.sh"
 
 ## 2026-11-21　屋脊和点纹 RGB 续训结果
 
-训练在东京 02:58:37 完成，32,241 次更新中 RGB 辅助触发 6,581 次。八栋同条件验证与自动量化于 03:39:02 完成，随后按成片逐栋复核。屋脊检出 904/1,128→673/1,128，近中性的深点明显变少，首尾屋面差 37.94→15.23/255。原像素复算与下一轮的单组等预算设计在详细报告中。 [归档报告](../../../upload/20261120_GT视频V2_RGB辅助_041625_实验报告.md)
+训练在东京 02:58:37 完成，32,241 次更新中 RGB 辅助触发 6,581 次。八栋同条件验证与自动量化于 03:39:02 完成，随后按成片逐栋复核。屋脊检出 904/1,128→673/1,128，近中性的深点明显变少，首尾屋面差 37.94→15.23/255。原像素复算与下一轮的单组等预算设计在详细报告中。 [归档报告](../../../docs/reports/20261120_GT视频V2_RGB辅助_041625_实验报告.md)
 
-按本次确认，run 交付仅为两类成片、两份最终增量及一份汇总报告。终态恢复点在 CPU 读回并与最终权重逐张量核对后清理。之前的可中断训练命令是本组运行期记录。 [成片和权重](../../../outputs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/)
+按本次确认，run 交付仅为两类成片、两份最终增量及一份汇总报告。终态恢复点在 CPU 读回并与最终权重逐张量核对后清理。之前的可中断训练命令是本组运行期记录。 [成片和权重](../../../runs/pointcloud_vace/adapter_gt_v2_rgb/run_20261120_041625/)
+
+</details>

@@ -1,109 +1,53 @@
-# 项目目录与文档维护约定
+# 文件放在哪里
 
-更新：2026-10-23（UTC+09:00）。按研究想法组织工作入口，已有大型成果保持物理位置。目录整理与本次Markdown维护均未启动训练、推理或媒体重编码。
+在实验室主机上用 VS Code Remote SSH 打开 `lab-codex:/mnt/windowsE/chuanjun/building_wan`。**上传放 [upload/](../upload/)，浏览与下载看 [outputs/](../outputs/)**。需要重新处理时下载相应的 MP4、PLY 或 OBJ 即可。
 
-## 1. 公共代码、实验和运行产物
-
-| 层次 | 位置 | 职责 |
+| 内容 | 项目根目录下的位置 | 写入与维护 |
 | --- | --- | --- |
-| 公共层 | scripts/、code/Python_3D_Scanner/training/ | 已有适配器、通用工具、兼容入口、回归 |
-| 第三方引擎 | code/DiffSynth-Studio/ | 供应商源码，项目层能解决的问题不改其核心 |
-| 实验层 | experiments/<任务>/<想法>/ | 一个研究问题的说明、专用实现、配置入口、runs链接 |
-| 运行层 | outputs/<任务>/<想法>/<run_id>/ | 一次实际运行的权重、预测、指标、日志、可视化与冻结参数 |
-| 公共数据与模型 | data/、models/、cache/、历史checkpoints/ | 保留原始来源和已有大文件，不因归类搬动 |
+| 实验室主机上传的所有材料 | `upload/` | 唯一收件处，允许嵌套目录。按文件名查找，核对大小与完整哈希，保留原件 |
+| 可下载结果 | `outputs/<方向>/<实验名>/` | 一份 `实验报告.md` 加选定成品。项目名称或内容名即可，同名不同内容另取能区分方法的短名 |
+| 专用代码与方案 | `experiments/<任务>/<实验>/` | 由[实验索引](../experiments/README.md)进入，保留运行身份和证据入口 |
+| 运行记录与数值结果 | `runs/<任务>/<实验>/<run>/` | 冻结配置、状态、评价、原始预测、恢复记录和交付清单。时间戳只用于内部区分运行 |
+| 运行日志、权重与缓存 | `logs/`、`checkpoints/`、`cache/` | 新运行三处使用相同相对目录。运行目录内的相对链接供脚本读取 |
+| 正式实验报告与讨论材料 | `docs/reports/`、`docs/meetings/` | 报告单独登记，组会、汇报和私人讨论材料只在服务器保存 |
+| 公共程序、配置、原始数据与模型 | `scripts/`、`code/`、`configs/`、`data/`、`models/` | 不改第三方引擎或覆盖原始数据。Windows 扫描器内部的同名目录归其自身管理 |
 
-实验代表研究问题，run代表一次执行。更换损失设计或研究问题新建idea；相同想法的重复实验新建run。多个方法可以作为同一配对实验的子组，但数据、初始化、预算和评测关系应写清楚。
+发布按[新实验模板](../experiments/_template/README.md)操作。先写入 `runs/`，核对退出码、更新数、生成质量和关键产物后选定成品。生成失败时只列出已验证的部分和失败原因。不要把调试图、逐帧 PNG、JSON、CSV、权重、日志、临时文件夹、链接或 ZIP 混进 `outputs/`。没有成品时，只记录阶段报告和状态。默认不另做回传包，不发往外部机器。
 
-## 2. 新实验建议结构
+## 历史路径对照
 
-```text
-experiments/vace/<idea>/
-├── README.md
-├── scripts/
-├── configs/
-└── runs/
-    └── <run_id> -> 对应outputs目录
-
-outputs/vace/<idea>/<run_id>/
-├── 00_看结果/
-├── checkpoints/
-├── predictions/
-├── metrics/
-├── logs/
-├── resolved_config.json
-└── progress.json
-```
-
-只创建实际需要的内容，必要恢复状态、采样表、缓存和resume入口归到对应run。没有执行的方法写明未执行，不制造空预测、假权重或完成状态。模板见 [实验模板](../experiments/_template/README.md)。
-
-专用源码在experiments维护，公共能力从scripts/code复用。现有公共入口不为目录整洁而随意迁移；跨实验导入和已有测试应保持可用。
-
-## 3. 已有目录如何归类
-
-| 原位置 | 当前导航/维护位置 | 处理 |
-| --- | --- | --- |
-| outputs/vace/test | experiments/vace/pilot8_base/runs/base81 | 链接；结果不搬 |
-| outputs/vace/composite_check | experiments/vace/pilot8_composite/runs/cpu_check | 链接；标明CPU回贴 |
-| outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720 | experiments/vace/pilot8_lora17/runs/20261020 | 链接 |
-| outputs/vace/lora300_eval81/run_20261020_194300_145372 | experiments/vace/pilot8_lora81/runs/20261020 | 链接 |
-| outputs/ComplexSingleOrbit_Rev1_Pilot_20261022 | experiments/vace/complex12_rev1/runs/20261022 | 链接 |
-| Complex12原scripts下13个Python | experiments/vace/complex12_rev1/scripts | 源码已迁移；原scripts保留兼容链接 |
-| Complex12原resolved_config.json | experiments/vace/complex12_rev1/configs/pilot_20261022.json | 配置链接，唯一内容仍在原run |
-| outputs/validation下历史结果 | experiments/t2v各实验runs | 链接 |
-
-Complex12代码显式区分PROJECT、SCRIPTS、RUN，原resume.sh仍可定位源码与输出。当前RUN固定服务已完成实验，新想法不能直接复用其输出目录、配置或完成标记。
-
-## 4. 文档分工与优先级
-
-| 文档 | 负责内容 |
+| 以前 | 现在 |
 | --- | --- |
-| 根README.md | 项目发展时间线、原有介绍、后续更新和阅读入口 |
-| 根PROJECT_CONTEXT.md | 历次目标/环境/状态、当前事实和未解决事项 |
-| 根EXPERIMENTS.md | 完整实验过程、失败/修复、横向结果和结论演变 |
-| 根TRAINING.md | 各时期操作与故障处理、当前状态读取/恢复/检查 |
-| 根SESSION_HANDOFF.md | 历次会话交接、用户约定和最新接手事实 |
-| AGENTS.md | 当前工作规则、授权边界和规则沿革 |
-| experiments各README | 该想法的数据、配置、代码、结果和局限 |
-| docs专项说明 | 数据交接、技术细节、历史故障和工具 |
-| docs/DOCUMENTATION_INDEX.md | 文档全量清单、更新范围与检查 |
-| run内报告/日志 | 该次执行的冻结证据，后续文档不倒改 |
+| `MeasDiff3D_upload/<哈希>/`、`MeasDiff3D_A1_upload/<哈希>/` | [upload/](../upload/)，两份 ZIP 和校验文件保留原名 |
+| `upload/` 中的实验报告及讨论稿 | [正式报告](reports/README.md)与 `docs/meetings/` |
+| `outputs/meeting_briefing/` | `docs/meetings/` |
+| 旧 `outputs/pointcloud_vace/`、`outputs/vace/`、`outputs/validation/` 和 `outputs/buildingfiller_handoff/` | 首段换成 `runs/`，其余相对路径不变。旧 Rev1 同样改为 `runs/ComplexSingleOrbit_Rev1_Pilot_20261022/` |
+| `MeasDiff3D_A1/28d2b21fd874/` | [MeasDiff3D/A1/](../MeasDiff3D/A1/)，含环境入口和上传包解压后的工程 |
+| `MeasDiff3D/A_881_eebaf483fdd0/` | 位置不变。其 `.venv` 与 `.host` 仍供 A1 使用 |
 
-docs旧PROJECT_CONTEXT/EXPERIMENTS/HANDOFF/PROGRESS恢复早期正文并追加后来更正，当前状态仍以根文档最新补记为准。此前“只作兼容导航”的做法已按用户要求纠正。原文件必须能读到历史；若旧记录与后来结论不同，应保留原判断及其后续更正，不能删去失败记录来制造一致。
+A 和 A1 的原始运行、权重、归档与日志维持包内布局，详见[运行目录](../runs/README.md)。`MeasDiff3D_Research/` 有自己的 Git 工作区。旧说明中的路径、旧运行状态和签名配置是当时的证据，读取时使用上表转换。旧程序按文件校验通过后再解析路径，不编辑原运行报告、签名和数值结果。复现实验前应匹配冻结版本与输入来源。迁移前的项目提交为 `16ba892`。
 
-## 5. 历史保护与Git
+## 2026-12-14 清理明细
 
-原始数据、模型、权重、视频、预测图、日志和缓存默认只读且不入Git。runs链接仅记录目标路径，Git不会沿链接打包成果。其他平台不支持链接时，从实验README的原路径定位；GitHub上无法读取服务器媒体属于部署差异。
+清理时先核查进程、运行锁、外部引用、权重与包身份。按路径、设备、文件编号、大小、修改时间和链接数逐项复查，实际删除 **23,388 个文件，共 24,358,748,732 字节（22.69 GiB）**。下表按原文件逻辑大小统计，新增的独立成品另计。
 
-chuanjun.code-workspace只描述Windows工作区，不加入服务器绝对路径。已跟踪的旧run配置、损失映射和resume文件作为历史来源保留，不代表未来把源码放回outputs。
+| 实验 | 删除数 | 大小 | 删除范围 | 保留与限制 |
+| --- | ---: | ---: | --- | --- |
+| 天然建筑网格修复 | 10,747 | 13.121 GiB | 仅 `training_pair` 训练潜变量 | 训练 ID、原始点云与 OBJ、编码器及方案核对通过。保留 96 份验证、8 份错配缓存，全部网格、指标、权重、恢复点及异常证据 |
+| Complex12 Rev1 | 2,163 | 2.434 GiB | 1,296 帧、498 张检查图、231 份缓存、9 份恢复状态、67 个临时文件、62 份普通日志 | 保留 3,564 帧、共享初始化和 C/U/S 权重，含 CS04 异常证据 |
+| OriginalHard | 1,344 | 0.140 GiB | 1,296 帧、26 张检查图、22 份普通日志 | 保留新增的 324 张 C 预测及 40 条指向 Rev1 的复用链接 |
+| C_mix | 975 | 1.445 GiB | 648 帧、238 份缓存、3 份恢复状态、69 个临时文件、17 份普通日志 | 保留 648 张被引用的预测与第 300 步权重 |
+| Orbit17 | 8,002 | 3.179 GiB | 3,240 帧、529 份缓存、4 份恢复状态、4,187 个临时文件、42 份普通日志 | 保留线性与循环各 300、600 步权重、成片、反例和配对指标 |
+| 早期 T2V | 150 | 2.368 GiB | 58 份非关键阶段权重、23 条阶段视频、69 张预览 | A100 保留 4000、8000、12000、15296，A6000 保留 800、2400、3200、3600、11200。Base 加五条代表视频、原始指标与约 5.75 GiB 不可重建缓存保留 |
+| GT 视频 V2 | 7 | 0.13 MiB | 已正常结束的测试输出日志 | 原始数据、训练与验证成果不变 |
+| 点纹与视差、三维结构分支、MeasDiff3D A 和 A1 | 0 | 0 | 未删除实验文件 | 视觉待验资料、预处理数据库、全部原有检查点和封存包保留 |
 
-本次全面更新针对32份项目维护Markdown。第三方文档、数据包说明、冻结run报告、.pre_git_sync与既有历史快照不改写；9份容易误导的旧说明逐字保存到 [更新前归档](history/20261023_before_md_refresh/README.md)。完整范围见 [文档索引](DOCUMENTATION_INDEX.md)。
+四组 Complex12 共保留 104 条成片、4,536 张实际预测和 9 份正式权重及初始化文件。删除的 16 份过程状态包含优化器或随机状态，**已无法按原步完整续训**。除保留的预测外，无法直接复算所有逐帧指标。历史报告中的计数表示当时完成量。T2V 和早期 VACE 另有 6 对视频逐字节相同，校验后共享一个文件实体，保留现有读取路径。勿原地编辑这些历史文件。
 
-## 6. 结构整理与本次文档检查的区别
+服务器 `logs/maintenance/reorg_20261214/` 留存迁移表 `moves.tsv`、逐文件删除清单 `removed.tsv.gz`、校验摘要 `verified.json`、成品哈希 `deliveries.json` 和分组统计 `summary.json`。清单只记录文件身份与去向，无被删除内容的隐藏备份。扣除新增成品并计入相同视频去重后，按文件大小净减少约 21.99 GiB。
 
-此前结构整理已经通过298项项目CPU回归、8项Complex12专用CPU检查、两个状态入口兼容检查、159个本地导航链接及6466个成果文件元数据比对。这些是该次结构整理的记录，不冒充本次重新执行结果。
+## 2026-12-15 复核补充
 
-本次Markdown维护另执行项目规定检查、当前文档链接核对、归档原文核对及已有成果/非Markdown修改保护检查，具体结果统一记录在 [文档索引](DOCUMENTATION_INDEX.md)。文档任务不需要新的GPU验证或全项目哈希审计。
-
-## 7. 2026-10-23后续修正：恢复原文件里的历史正文
-
-前述结构整理与第一轮Markdown维护虽然保留了归档，但将长期MD缩成当前摘要，未满足用户要求。现从整理前原文与Git恢复四份根长期记录、根README及九份旧专题/工具说明，后续完成结果继续保留在同一文件。
-
-长期MD采用“阅读索引＋此前累计正文＋按日期追加更新”。历史只调整标题层级以便阅读，不删除参数、命令、失败、过程和当时结论；日期或阶段不同的状态可以并存，由后续补记说明演变。归档仅作备份，不代替正文。
-
-未来目录整理只改变工作入口；新想法可以新建实验目录，但主文档中的项目发展史继续累积。维护摘要、修正链接或增加索引时，必须核对原有记录仍完整存在，不能重复本次错误。
-
-## 8. 2026-10-24：新增upload，保存每组实验的可携带报告
-
-日期采用UTC+09:00。用户要求在项目根目录新增 `upload/`，每组实验完成后写一份详细MD，方便复制到家中机器分析。目录职责补充为：
-
-| 位置 | 内容与边界 |
-| --- | --- |
-| upload/README.md | 报告索引、命名与完整性要求 |
-| upload/<实验日期>_<实验组或版本>_实验报告.md | 可独立阅读的方案、实际执行、参数、数值结果、视觉问题、局限与下一步 |
-| experiments/<任务>/<想法>/ | 想法的代码、配置入口、研究记录及run导航 |
-| outputs中的原run | 大体积权重、预测、媒体、指标、日志和冻结报告，保持原位置 |
-| 根目录长期MD | 项目从以前到现在的累计过程，每次追加，不由upload报告取代 |
-
-首份为 [Complex12详细报告](../upload/20261022_Complex12_Rev1_十二栋单轨实验报告.md)，完整规范见 [upload/README](../upload/README.md)。upload是文字报告目录，不放模型或复制整个run；复制单份MD可阅读正文，媒体按需另取。目录名不表示已上传到外部机器。
-
-本次只新增文字报告和相关导航/规则，未改动既有大型成果结构。今后新想法仍按前述experiments与outputs规范组织，实验收尾额外生成一份upload报告，不另建复杂配置体系。
+- 网格修复的 `plan.json` 记录 23 个源文件哈希，其中 22 个可从提交 `16ba892` 核对。另一个是服务器现有的 `code/DiffSynth-Studio/diffsynth/models/wan_video_vae.py`，不在该提交中，文件内容仍匹配。迁移后的调度入口、P01 公共脚本和 V2 数据入口有变化，不能直接用旧签名批准新的训练。
+- D 组早期 `微调任务/cases/` 在整理前就已缺失，限制见[八栋验收记录](../experiments/pointcloud_vace/adapter_d_eval/README.md)。另一个 `微调任务_GT视频V2_3epoch/` 目录属于后续任务，不可替代原案例。
+- 本机 CPU 回归共 496 项通过，2 项原始 D 组案例测试因缺少上述材料跳过。另用临时点云、真实 Adapter 权重和 81 帧合成相机验证接口。三维框架测试已通过已有数据库读回真实样本窗口。检查了 78 份项目文档中的 1,400 个本地链接。没有启动训练、正式推理或重新编码成品。

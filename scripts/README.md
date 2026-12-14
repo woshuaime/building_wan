@@ -1,6 +1,11 @@
-# 公共适配器、兼容入口与CPU检查
+# 公共脚本
 
-更新：2026-10-23（UTC+09:00）。这里保留跨实验代码和已有命令入口。新实验专用源码放experiments；Complex12的13个脚本已经位于 [专属目录](../experiments/vace/complex12_rev1/scripts/)。
+日常只读命令见[操作手册](../TRAINING.md)。新实验代码放 `experiments/`，公共脚本避免绑定单次结果。
+
+| 入口 | 职责 |
+| --- | --- |
+| [project_layout.py](project_layout.py) | `uploaded_file` 在统一收件目录查找原件，`create_run` 创建隔离运行、日志、缓存与权重目录，`verified_run_config` 验证旧 Complex12 配置再转换路径 |
+| [publish_results.py](publish_results.py) | 按显式清单核对和发布实体视频、对照图、点云、网格及一份报告。无 `--publish` 时只读。用法见[模板](../experiments/_template/README.md) |
 
 ## 1. 工具地图
 
@@ -43,5 +48,3 @@ T2V的共享prompt缓存、历史LoRA和续训游标只适用于对应历史实�
 ## 4. 修改后检查
 
 从项目根目录按 [TRAINING](../TRAINING.md)执行规定shell语法、Python编译、scripts/tests及git diff检查。CPU测试可设置CUDA_VISIBLE_DEVICES为空，避免附带CUDA计算。测试中的模拟模型和临时视频不能计作真实训练或推理成果。
-
-本次Markdown更新不改这里已有的未提交代码，也不把它们混入文档提交。当前测试结果和文档链接检查记录见 [文档索引](../docs/DOCUMENTATION_INDEX.md)。

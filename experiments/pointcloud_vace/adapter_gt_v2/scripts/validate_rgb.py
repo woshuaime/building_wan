@@ -17,7 +17,7 @@ import validation_delivery as delivery
 from rgb_recipe import IDS, TOTAL, PARALLAX_OUT
 from validation_queue import verify_video
 
-BASE = ROOT / "outputs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
+BASE = ROOT / "runs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
 OUTPUT = "验证_八栋"
 
 
@@ -234,6 +234,7 @@ def case_report(result):
 
 
 def write_report(path, report):
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(report, encoding="utf-8")
     os.replace(tmp, path)
@@ -293,11 +294,11 @@ def review(run):
 ```
 """
     path = run / OUTPUT / "实验报告.md"
-    archive = ROOT / "upload" / f"{run.name[4:12]}_GT视频V2_RGB辅助_{run.name[13:]}_实验报告.md"
+    archive = ROOT / "docs/reports" / f"{run.name[4:12]}_GT视频V2_RGB辅助_{run.name[13:]}_实验报告.md"
     write_report(path, report)
     write_report(archive, report)
     write_json(run / "validation_complete.json", dict(time=now(), completed=len(IDS), frames=648,
-               prediction_videos=8, comparison_videos=8, report=str(path), upload=str(archive),
+               prediction_videos=8, comparison_videos=8, report=str(path), report_archive=str(archive),
                building_reports=8, visual_review="pending"))
     progress(run, "complete", 8, step=30, scored=8)
 

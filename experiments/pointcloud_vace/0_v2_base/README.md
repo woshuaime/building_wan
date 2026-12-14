@@ -1,6 +1,16 @@
-> 2026-11-11 当前入口：[保留的最终结果](../../../outputs/pointcloud_vace/0_v2_base/run_20261109_021750)。该目录保留raw_vace.mp4、input_mask_raw.mp4和实验报告.md。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+# 0 号建筑 · V2
 
-# 0号建筑点云原版VACE基线
+**原版 VACE 基线。保留原始生成和对比。**
+
+[成品](../../../outputs/点云补全/原版VACE基线/) · [报告](../../../docs/reports/20261109_0号建筑点云_Wan21_VACE原版基线_实验报告.md) · [材料](../../../runs/pointcloud_vace/0_v2_base/run_20261109_021750/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
+
+> 2026-11-11 当前入口：[保留的最终结果](../../../runs/pointcloud_vace/0_v2_base/run_20261109_021750)。该目录保留raw_vace.mp4、input_mask_raw.mp4和实验报告.md。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+
 
 2026-11-09（UTC+09:00）。用户授权仅一次正式推理；确认实际GPU采样后结束会话，不等待完成。新实验不沿用mesh LoRA、训练缓存或提示词。
 
@@ -18,7 +28,7 @@
 
 专用入口`scripts/run.py`复用项目`scripts/vace_p01.py`的官方权重核验、模型加载与真实`vace_video`/`vace_video_mask`参数构造。第三方引擎未修改。Python为`/home/shi/miniconda3/envs/scj/bin/python`。
 
-本次实际run：`/mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run_20261109_021750`。目录创建时采用Asia/Tokyo实际时间。输入保留绝对路径及SHA256，prompt原文副本在run。准备检查不进行模型推理。
+本次实际run：`/mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/0_v2_base/run_20261109_021750`。目录创建时采用Asia/Tokyo实际时间。输入保留绝对路径及SHA256，prompt原文副本在run。准备检查不进行模型推理。
 
 独立session中的父进程持有项目GPU锁，启动一个worker且等待真实退出。`run.pid`是父进程、`worker.pid`是GPU子进程；`run.log`保存完整实时输出。`config.json`记录最终参数、模型哈希、环境、输入逐帧检查；`sampling_started.json`仅在首个完整扩散步骤执行且CUDA同步后写入。
 
@@ -29,9 +39,9 @@
 ## 只读查看
 
 ```bash
-tail -n 40 /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run_20261109_021750/run.log
-cat /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run_20261109_021750/status.json
-ls -lh /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run_20261109_021750/raw_vace.mp4 /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run_20261109_021750/exit.json
+tail -n 40 /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/0_v2_base/run_20261109_021750/run.log
+cat /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/0_v2_base/run_20261109_021750/status.json
+ls -lh /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/0_v2_base/run_20261109_021750/raw_vace.mp4 /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/0_v2_base/run_20261109_021750/exit.json
 ```
 
 后两项只有实际保存/退出后才存在。不要用supervise入口查询状态；同run已有attempt标记会拒绝第二次执行。
@@ -44,8 +54,10 @@ ls -lh /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/0_v2_base/run
 
 ## 2026-11-09：执行完成、静态复核与独立报告
 
-[详细报告](../../../upload/20261109_0号建筑点云_Wan21_VACE原版基线_实验报告.md)已写入统一upload目录。实际一次81帧/30步GPU推理，worker退出0，东京02:27:48结束，总耗时339.2228秒；81原PNG、原视频、三栏对比和5张关键帧均已存在。峰值allocated/reserved为18.3960/31.0273GiB。没有失败重试或第二次推理。
+[详细报告](../../../docs/reports/20261109_0号建筑点云_Wan21_VACE原版基线_实验报告.md)已写入统一报告目录。实际一次81帧/30步GPU推理，worker退出0，东京02:27:48结束，总耗时339.2228秒；81原PNG、原视频、三栏对比和5张关键帧均已存在。峰值allocated/reserved为18.3960/31.0273GiB。没有失败重试或第二次推理。
 
 本次完整解码两视频和81PNG、静态复核全部81建筑区域及000/020/032/047/060/080原像素局部，结论：原版生成了暗底密集规则点阵/网格面，没有匹配输入稀疏观测点；原观测点有重绘；000/080输入/mask相同而生成白区首尾MAE75.957650/255。未做实时播放、量化闪烁或三维验证，未将点纹理认作真实三维点恢复。
 
-新复核材料在原run的report_review_20261109_024727，最终记录final_review.json；原status的complete_awaiting_visual_review是当时快照并保留。用户要求后续每组实验主动生成upload报告、更新索引与长期MD；本轮无新增GPU任务。
+新复核材料在原run的report_review_20261109_024727，最终记录final_review.json；原status的complete_awaiting_visual_review是当时快照并保留。用户要求后续每组实验主动生成正式报告、更新索引与长期MD；本轮无新增GPU任务。
+
+</details>

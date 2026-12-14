@@ -17,8 +17,11 @@ class EvaluationTests(unittest.TestCase):
     def setUp(self):
         torch.set_num_threads(2)
 
+    @unittest.skipUnless(CASES.is_dir(), "requires the original private D case bundle")
     def test_withheld_original_ids_are_removed_before_geometry(self):
-        case = CASES / "eave_3230"
+        self.check_withheld(CASES / "eave_3230")
+
+    def check_withheld(self, case):
         record = json.loads((case / "case.json").read_text())
         points, colors, cameras, scale, audit = observed_points(case)
         self.assertEqual(len(points), record["cloud_size"] - record["count"])
@@ -27,6 +30,35 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(np.allclose(cameras[0]["position"], cameras[-1]["position"]))
         self.assertFalse(audit["mesh_used"])
         self.assertFalse(audit["target_video_decoded"])
+
+    def test_observed_only_geometry_and_saved_adapter_with_temporary_case(self):
+        """Exercise the full CPU path independently of the original camera/holdout file."""
+        from geometry import orbit
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "data/pointcloud_vace/sample-data-organized/pointcloud"
+            folder.mkdir(parents=True)
+            cloud = folder / "1.xyz"
+            xyz = np.random.default_rng(42).uniform(-3, 3, (256, 3))
+            origin = np.array([450000., 6000000., 10.])
+            np.savetxt(cloud, np.column_stack([xyz + origin, np.full_like(xyz, 120)]))
+            case = root / "fixture"
+            (case / "reference").mkdir(parents=True)
+            withheld = [0, 17, 42, 127, 255]
+            record = dict(id="1", cloud_size=len(xyz), hidden_original_point_ids=withheld,
+                          count=len(withheld), point_cloud_sha256=sha(cloud),
+                          world_to_local_origin=origin.tolist())
+            (case / "case.json").write_text(json.dumps(record))
+            views, _ = orbit(np.delete(xyz, withheld, axis=0))
+            cameras = [dict(frame=view["frame"], projection="perspective",
+                            position=view["position"].tolist(), right=view["R"][0].tolist(),
+                            up=(-view["R"][1]).tolist(), forward=view["R"][2].tolist())
+                       for view in views]
+            (case / "reference/camera_poses.json").write_text(json.dumps(cameras))
+            with patch("common.ROOT", root):
+                self.check_withheld(case)
+                self.check_adapter(case)
 
     def test_both_cfg_branches_receive_same_geometry_and_projection(self):
         tokens, mask, projection = object(), object(), object()
@@ -68,11 +100,15 @@ class EvaluationTests(unittest.TestCase):
                     postprocess.postprocess(run, "test")
                 decode.assert_not_called()
 
+    @unittest.skipUnless(CASES.is_dir(), "requires the original private D case bundle")
     def test_loaded_adapter_handles_full_81_frame_observed_geometry(self):
+        self.check_adapter(CASES / "eave_3230")
+
+    def check_adapter(self, case):
         from geometry import geometry_bundle
         from adapter import MultiViewStructureAdapter
         from safetensors.torch import load_file
-        points, _, cameras, scale, _ = observed_points(CASES / "eave_3230")
+        points, _, cameras, scale, _ = observed_points(case)
         bundle = geometry_bundle(points, cameras, scale, list(range(81)))
         g = {k: torch.from_numpy(np.asarray(v).copy())[None] for k, v in bundle.items()}
         module = MultiViewStructureAdapter()

@@ -26,7 +26,7 @@ class FrontendTests(unittest.TestCase):
     def test_modified_frozen_config_is_logged_as_failure_without_starting_worker(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            output = root / "outputs/vace/rejected_config"
+            output = root / "runs/vace/rejected_config"
             config = vace_p01.load_frozen_config()
             config["inference"]["seed"] = 123
             changed = root / "changed.json"

@@ -23,7 +23,7 @@
     "num_frames": 81
   },
   "validation": {
-    "output_dir": "/home/share/CHUANJUN/building_wan/outputs/validation/building_wan",
+    "output_dir": "/home/share/CHUANJUN/building_wan/runs/validation/building_wan",
     "checkpoints": [
       {"label": "base", "path": null},
       {"label": "step-4000", "path": "/home/share/CHUANJUN/building_wan/checkpoints/building_wan/step-4000.safetensors"},

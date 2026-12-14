@@ -1,4 +1,15 @@
-# 历史T2V：A6000单轨统一prompt
+# A6000 单轨
+
+**保留五份关键权重、六条对照视频和不可重建的缓存。**
+
+[材料](../../../runs/validation/validation_all_single_orbit/) · [返回实验索引](../../README.md)
+
+T2V 已从成品页退下。权重和代表视频按[保留清单](../../../docs/PROJECT_STRUCTURE.md)查找。原单轨视频目录当前缺失，保留已有共享缓存。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。本实验学习灰色建筑外观和环绕视频生成，属于历史Wan2.1-T2V-1.3B任务，与VACE的Damaged/Mask条件补全分开。
 
@@ -23,7 +34,7 @@
 ## 已有成果与完成边界
 
 - [28份保留权重](../../../checkpoints/building_wan_a6000_single_orbit_all/)：文件步号400–11200。
-- [29个比较视频](runs/validation/)：Base加保留权重比较，原位置outputs/validation/validation_all_single_orbit。
+- [保留的比较视频](runs/validation/)：Base加保留权重比较，原位置runs/validation/validation_all_single_orbit。
 - 旧日志最后一段记录至11562；根据当时batch/skip/initial参数推算预算末步为13536，缺独立正常终止记录。
 - 因此“完成全部8 epochs”仍待核实；不能用最高checkpoint或已有验证视频替代训练退出证据。
 - logger step每个物理batch加一，不是optimizer update；梯度累积和历史batch变化必须计入样本预算换算。
@@ -39,3 +50,5 @@
 原生free()/SIGSEGV在workers0下仍出现，根因未确认。串行反向长测试没有复现，不意味着普通反向已修好；部分串行测试产物按用户要求删除，保留 [故障文档](../../../docs/NATIVE_STABILITY_20261014.md)。本任务不自动重新启动诊断。
 
 操作与检查规则见 [TRAINING.md](../../../TRAINING.md)。详细历史参数、分段续训及失败过程保留在 [旧台账](../../../docs/history/20261023_before_structure/EXPERIMENTS.md) 和 [旧操作手册](../../../docs/history/20261023_before_structure/TRAINING.md)。
+
+</details>

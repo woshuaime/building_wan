@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[4]
 TRAIN_SOURCE = ROOT / "experiments/pointcloud_vace/adapter_d/scripts"
-TRAIN_RUN = ROOT / "outputs/pointcloud_vace/adapter_d/run_20261110_050724"
+TRAIN_RUN = ROOT / "runs/pointcloud_vace/adapter_d/run_20261110_050724"
 CASES = ROOT / "data/pointcloud_vace/微调任务/cases"
 PYTHON = "/home/shi/miniconda3/envs/scj/bin/python"
 sys.path.insert(0, str(TRAIN_SOURCE))

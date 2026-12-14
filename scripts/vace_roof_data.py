@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 import vace_p01 as baseline
+from project_layout import relocated_paths
 
 
 ROOT = baseline.ROOT
@@ -43,7 +44,7 @@ def load_config():
         indices = sample["source_indices"]
         baseline.require(indices == list(range(indices[0], indices[0] + 17))
                          and 0 <= indices[0] <= 63, "Expected one fixed continuous 17-frame window")
-    return config
+    return relocated_paths(config, ROOT)
 
 
 def read_png(bundle, member, role):
@@ -143,7 +144,7 @@ def prepare(config, check_interfaces=True):
     print("PASS local VACE/T5/VAE/tokenizer present; VACE header checked; no full-model hash scan", flush=True)
     for tool in ("ffmpeg", "ffprobe"):
         baseline.require(shutil.which(tool), f"Missing existing video tool: {tool}")
-    for destination in (ROOT / "outputs/vace", Path(tempfile_root())):
+    for destination in (ROOT / "runs/vace", Path(tempfile_root())):
         baseline.require(destination.is_dir() and os.access(destination, os.W_OK | os.X_OK)
                          and shutil.disk_usage(destination).free >= 2 * 1024 ** 3,
                          f"Need writable storage with at least 2 GiB free: {destination}")

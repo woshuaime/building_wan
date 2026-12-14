@@ -27,10 +27,10 @@ from vace_roof_smoke import inference_arguments, load_stage_lora
 
 
 ROOT = baseline.ROOT
-TRAINING = ROOT / "outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training"
+TRAINING = ROOT / "runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training"
 LORA = TRAINING / "lora_update0300.safetensors"
-OUTPUT_ROOT = ROOT / "outputs/vace/lora300_eval81"
-BASE_ROOT = ROOT / "outputs/vace/test"
+OUTPUT_ROOT = ROOT / "runs/vace/lora300_eval81"
+BASE_ROOT = ROOT / "runs/vace/test"
 TRAINED = ("04", "06")
 TRANSFER = ("01", "02", "03", "05", "07", "08")
 FINAL_NAMES = (

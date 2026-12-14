@@ -8,7 +8,7 @@ def main():
         sampling()
         print(f'REUSE existing C_mix run: {RUN}', flush=True)
         return
-    c = read_json(REV1_RUN / 'resolved_config.json')
+    c = verified_run_config(REV1_RUN, PROJECT)
     c.pop('config_id')
     for key in ('legacy_lora', 'paired_sampling_sha256'):
         c.pop(key, None)

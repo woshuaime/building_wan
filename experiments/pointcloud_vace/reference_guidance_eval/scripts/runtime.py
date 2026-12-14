@@ -16,8 +16,8 @@ for directory in (TRAIN_SOURCE, ROOT / "scripts"):
         sys.path.append(str(directory))
 PYTHON = "/home/shi/miniconda3/envs/scj/bin/python"
 CASE = ROOT / "data/pointcloud_vace/微调任务/cases/wall_13697"
-TRAIN_RUN = ROOT / "outputs/pointcloud_vace/adapter_d/run_20261110_050724"
-OLD_PREDICTION = ROOT / "outputs/pointcloud_vace/adapter_d_eval/run_20261110_150749/cases/wall_13697/raw_vace.mp4"
+TRAIN_RUN = ROOT / "runs/pointcloud_vace/adapter_d/run_20261110_050724"
+OLD_PREDICTION = ROOT / "runs/pointcloud_vace/adapter_d_eval/run_20261110_150749/cases/wall_13697/raw_vace.mp4"
 
 
 def now():

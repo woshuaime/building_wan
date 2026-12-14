@@ -1,4 +1,13 @@
-# 全部OBJ离线生成完整几何GT点云
+# 几何 GT 制备
+
+**15,890 份局部坐标 PLY，按同名 ID 加回偏移恢复世界坐标。**
+
+[报告](../../../docs/reports/20261113_全部OBJ完整几何GT点云_生成与清理报告.md) · [材料](../../../data/pointcloud_vace/mesh_gt_pointcloud_stable/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 2026-11-13（UTC+09）。用户授权先下载作者代码、用临时构造网格调通程序，再后台启动全部OBJ转换；启动确认后交接，不等待全量结束，不自动验证或训练。
 
@@ -52,7 +61,7 @@ tmux `mesh_gt_20261113_022544`，PID1768992，启动时间2026-11-13T02:25:45+09
 
 05:00:16.607566（UTC+09）结束，耗时9,271.255秒；清理前summary/日志记录complete、成功15,890、跳过0、失败0，原worker已结束。最终`/mnt/windowsE/chuanjun/building_wan/data/pointcloud_vace/mesh_gt_pointcloud/`只含15,890个PLY，每栋16,384点，共约8.73GiB，无其他文件或子目录。
 
-按用户本次要求，mesh_gt_runtime整个目录已实际删除（含日志、状态、缓存、编译产物及运行依赖副本），没有隐藏归档；tmux日志查看窗口已关闭。源码与原始数据保留。上文日志/状态命令仅代表清理前历史，不再可用；不要因此重新启动完成任务。以后若明确需要重新运行，先按build_fps.py重建运行依赖，再使用入口，不能直接套用旧启动命令。[完成与清理报告](../../../upload/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。本次没有新增GPU任务或质量验收。
+按用户本次要求，mesh_gt_runtime整个目录已实际删除（含日志、状态、缓存、编译产物及运行依赖副本），没有隐藏归档；tmux日志查看窗口已关闭。源码与原始数据保留。上文日志/状态命令仅代表清理前历史，不再可用；不要因此重新启动完成任务。以后若明确需要重新运行，先按build_fps.py重建运行依赖，再使用入口，不能直接套用旧启动命令。[完成与清理报告](../../../docs/reports/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。本次没有新增GPU任务或质量验收。
 
 本次文档收尾检查：diff、shell语法和Python编译通过；CUDA_VISIBLE_DEVICES为空时实跑298项CPU回归，66.111秒，仍有两项在TemporaryDirectory清理时报DirectoryNotEmpty（test_stage_lora_targets_only_vace_with_multiplier_one、test_actual_flow_loss_backpropagates_through_frozen_dit_and_saves_deltas），与启动阶段同类错误。未改无关测试或采样代码，检查临时目录和输出已实际删除，不保留日志副本。
 
@@ -61,11 +70,13 @@ tmux `mesh_gt_20261113_022544`，PID1768992，启动时间2026-11-13T02:25:45+09
 
 当前GT实际位于`/mnt/windowsE/chuanjun/building_wan/data/pointcloud_vace/mesh_gt_pointcloud_stable/`：15,890个PLY及coordinate_offsets.csv；旧mesh_gt_pointcloud目录/下载ZIP当前不存在。全部GT已完整读取，每栋16,384点，格式、长度、有限值、法向和偏移表检查问题0；GT与15,890个OBJ编号完全相同。15,881份残缺实测点云（13,841 PLY/2,040 XYZ）按编号全部有唯一GT，另外9个GT无残缺文件：15896/15901/15902/15903/15908/15914/15915/15987/16109，与原始数量相符。
 
-该上传版GT已平移到局部坐标，原始残缺点云/OBJ仍是世界坐标。使用时GT_world=GT_local+offset，或Damaged_local=Damaged_world-offset，同栋用coordinate_offsets.csv同一偏移；该CSV是必要元数据，不能当中间文件删除。全部GT加回偏移后处于同编号OBJ边界；0/10416/13697三栋全部GT点贴合各自mesh，残缺到GT中位距离约0.0873/0.0505/0.0817米。建筑级配对成立，点数/点序不同，未逐栋检查所有表面质量；不能直接混用局部GT与世界坐标残缺。仅只读审查，无数据修改或新GPU任务；[原报告已追加本次审查](../../../upload/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。
+该上传版GT已平移到局部坐标，原始残缺点云/OBJ仍是世界坐标。使用时GT_world=GT_local+offset，或Damaged_local=Damaged_world-offset，同栋用coordinate_offsets.csv同一偏移；该CSV是必要元数据，不能当中间文件删除。全部GT加回偏移后处于同编号OBJ边界；0/10416/13697三栋全部GT点贴合各自mesh，残缺到GT中位距离约0.0873/0.0505/0.0817米。建筑级配对成立，点数/点序不同，未逐栋检查所有表面质量；不能直接混用局部GT与世界坐标残缺。仅只读审查，无数据修改或新GPU任务；[原报告已追加本次审查](../../../docs/reports/20261113_全部OBJ完整几何GT点云_生成与清理报告.md)。
 
 2026-11-14文档收尾：diff、shell语法与Python编译检查通过。CUDA关闭后实跑298项项目CPU回归，63.766秒，仍有既有两项TemporaryDirectory清理DirectoryNotEmpty错误；不写为全通过，不与本次GT全量数据检查问题0混淆。检查临时目录与日志均已删除，未修改无关测试或数据。
 
 
 ## 2026-11-15 综合报告与下一阶段接入边界
 
-[项目全景报告](../../../upload/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)记录本GT与实测P的配对/坐标关系及当前代码缺口。目录实有15,890份stable PLY和15,890行offset，原实测15,881份；本次只核对数量及元数据，没有重做全量几何验收。当前训练尚未读取stable GT，旧D读取器不支持无RGB二进制PLY；采样器默认输出仍是旧mesh_gt_pointcloud，不负责stable转换。运行依赖已清理，不重跑已完成GT。
+[项目全景报告](../../../docs/reports/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)记录本GT与实测P的配对/坐标关系及当前代码缺口。目录实有15,890份stable PLY和15,890行offset，原实测15,881份；本次只核对数量及元数据，没有重做全量几何验收。当前训练尚未读取stable GT，旧D读取器不支持无RGB二进制PLY；采样器默认输出仍是旧mesh_gt_pointcloud，不负责stable转换。运行依赖已清理，不重跑已完成GT。
+
+</details>

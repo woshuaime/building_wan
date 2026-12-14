@@ -1,4 +1,13 @@
-# Pilot8：LoRA-300完整81帧评估
+# 八栋 81 帧评估
+
+**P04、P06 是训练样本，其余六栋用于迁移检查。**
+
+[成品](../../../outputs/VACE对照/八栋建筑补全/) · [报告](../../../docs/reports/20261020_Pilot8_八栋建筑补全与81帧评估.md) · [材料](../../../runs/vace/lora300_eval81/run_20261020_194300_145372/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 更新：2026-10-23（UTC+09:00）。研究问题：P04/P06的17帧收益能否扩展到完整环绕，并迁移到其他六栋？**八例81帧已经完成，最终32项成果，没有新增训练。**
 
@@ -6,7 +15,7 @@
 
 只使用 [P04/P06 LoRA17](../pilot8_lora17/README.md)的300更新权重：
 
-`/mnt/windowsE/chuanjun/building_wan/outputs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors`
+`/mnt/windowsE/chuanjun/building_wan/runs/vace/lora_roof_smoke/run_20261020_165237_150325_2048720/training/lora_update0300.safetensors`
 
 加载到vace分支、scale1，不叠加LoRA-100、T2V或其他增量。每例从原始VACE新加载。Base全部复用 [八例原始结果](../pilot8_base/README.md)，没有重跑Base。
 
@@ -20,7 +29,7 @@
 
 [八例成果](runs/20261020/)物理位置：
 
-`outputs/vace/lora300_eval81/run_20261020_194300_145372/`
+`runs/vace/lora300_eval81/run_20261020_194300_145372/`
 
 | 每例文件 | 内容 |
 | --- | --- |
@@ -53,3 +62,5 @@
 - 无参数或--dry-run执行CPU预检；--run-trained和--run-transfer会启动对应GPU批次。
 - --render-only配合既有output-root，只从保留原始视频完成CPU制图，不重新推理。已有完整结果不需要执行它。
 - 历史故障和授权补跑过程见 [原台账](../../../docs/history/20261023_before_structure/EXPERIMENTS.md)；不要用重新启动代替读取结果。
+
+</details>

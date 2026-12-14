@@ -11,7 +11,7 @@ import data
 import validation_delivery as delivery
 from common import ROOT, PYTHON, now, sha, write_json
 
-OUT = ROOT / "outputs/pointcloud_vace/adapter_gt_v2_rgb"
+OUT = ROOT / "runs/pointcloud_vace/adapter_gt_v2_rgb"
 PARALLAX_OUT = OUT.with_name("adapter_gt_v2_parallax")
 PARALLAX_TASK = "v2_native_parallax"
 IDS = ("358", "2825", "5954", "4850", "3538", "2016", "6485", "5466")
@@ -70,7 +70,7 @@ def prepare(run, native=False):
         raise ValueError(f"Create run_* directly under {parent}")
     if run.exists() and any(run.iterdir()):
         raise FileExistsError(run)
-    weights = delivery.final_weights(ROOT / "outputs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME)
+    weights = delivery.final_weights(ROOT / "runs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME)
     model = delivery.model_config()
     rows = train_rows()
     schedule = orbit_schedule(rows, offset=13 if native else 0)

@@ -51,7 +51,7 @@ def main():
             sampling(method)
         print(f'REUSE prepared run {RUN}', flush=True)
         return
-    old = read_json(REV1_RUN / 'resolved_config.json')
+    old = verified_run_config(REV1_RUN, PROJECT)
     roots = {'Rev1': str(PROJECT / 'data/buildingfiller_import/Complex12/BuildingFiller_Complex12_512_Rev1_20261022'),
              'OriginalHard': str(HARD_RUN / 'input_data/BuildingFiller_Complex12_OriginalHard_512_20261025')}
     initial = REV1_RUN / 'checkpoints/shared_initialization.safetensors'
@@ -85,7 +85,7 @@ def main():
              sampling_seeds={'extension': 20261027, 'circular': 20261028},
              environment=dict(python=PYTHON, project_git_commit_at_preparation=subprocess.check_output(
                  ['git', 'rev-parse', 'HEAD'], cwd=PROJECT, text=True).strip(), gpu=_nvml_snapshot()),
-             report_policy='Automatic metrics/media; human visual review and upload report after user follow-up')
+             report_policy='Automatic metrics/media; human visual review and formal report after user follow-up')
     c['training'].update(max_updates=600, save_updates=[300, 600], initialization=str(initial),
                          sample_order='sampling_<method>.csv',
                          loss='ordinary C: original FlowMatch all-latent MSE and scheduler time weight',

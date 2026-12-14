@@ -1,4 +1,15 @@
-# Complex12 Orbit17：线性与循环17帧窗口配对实验
+# Orbit17
+
+**线性和循环各 600 步，40 条轨迹。**
+
+[成品](../../../outputs/VACE对照/Orbit17/) · [报告](../../../docs/reports/20261029_Complex12_Orbit17_线性与循环窗口配对实验报告.md) · [材料](../../../runs/vace/complex12_orbit17_pair/run_20261027_200842/) · [返回实验索引](../../README.md)
+
+全组成片、关键指标和跨实验依赖均保留。部分帧与过程恢复点已清理，无法按原步恢复训练。请按[分组明细](../../../docs/PROJECT_STRUCTURE.md)判断哪些操作仍然可用。
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
 
 2026-10-27（UTC+09:00）建立。用户已授权两组都执行，并要求确认开始训练后结束本轮对话。当前启动快照见本文末尾与根目录长期文档；计划完成量不等于已经完成。
 
@@ -19,9 +30,9 @@
 
 项目根为 `/mnt/windowsE/chuanjun/building_wan`。来源只读：
 
-- Rev1 run：`outputs/ComplexSingleOrbit_Rev1_Pilot_20261022`。
+- Rev1 run：`runs/ComplexSingleOrbit_Rev1_Pilot_20261022`。
 - Rev1数据：`data/buildingfiller_import/Complex12/BuildingFiller_Complex12_512_Rev1_20261022`。
-- Hard run：`outputs/vace/complex12_originalhard_eval/run_20261026_012033`。
+- Hard run：`runs/vace/complex12_originalhard_eval/run_20261026_012033`。
 - Hard数据：该run的 `input_data/BuildingFiller_Complex12_OriginalHard_512_20261025`。
 - 初始LoRA：Rev1 run的 `checkpoints/shared_initialization.safetensors`。
 - 原300行：Rev1 run的 `shared_sampling_table.csv`。
@@ -100,19 +111,19 @@ GT、Damaged、Exact及结构标签先按同一`frame_ids`取出完整有序17�
 
 直接复用Rev1训练中的普通C目标、模型加载、优化器更新、参数装卸和文本编码函数；复用Rev1纯像素指标，以及项目现有VACE输入、LoRA加载、推理参数和终端进度函数。适配器将这些函数绑定到新run，旧固定300步入口不调用，不修改第三方核心或旧实验源码。
 
-实际产物目录：`/mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_orbit17_pair/run_20261027_200842/`。
+实际产物目录：`/mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_orbit17_pair/run_20261027_200842/`。
 
 `checkpoints/<组>/`存300/600和必要恢复状态；`predictions/<组>/step<步数>/<版本>/<建筑>/`存原PNG；`metrics/`、`logs/`、`cache/`、两份采样CSV、`resolved_config.json`、`progress.json`及`resume.sh`均在此run。`runs/`和`configs/`只作导航链接，不移动或复制大结果。正式源码不放进outputs。
 
 只读查询：
 
 ```bash
-bash /mnt/windowsE/chuanjun/building_wan/outputs/vace/complex12_orbit17_pair/run_20261027_200842/resume.sh
+bash /mnt/windowsE/chuanjun/building_wan/runs/vace/complex12_orbit17_pair/run_20261027_200842/resume.sh
 ```
 
 用户已授权的同run任务恢复使用该入口`--resume`；不作为日常状态查询。尚在运行时不再次启动它。
 
-训练启动后记录实际更新、进程、tmux及检查结果并提交Git。自动队列结束只标记计算/媒体完成；视觉复核、最终中文报告及同内容upload便携Markdown留待用户通知。根长期文档按日期追加，旧历史不删。任何新预算、配比或几何/时序模块均不在本轮自动展开。
+训练启动后记录实际更新、进程、tmux及检查结果并提交Git。自动队列结束只标记计算/媒体完成；视觉复核、最终中文报告及对应正式报告留待用户通知。根长期文档按日期追加，旧历史不删。任何新预算、配比或几何/时序模块均不在本轮自动展开。
 
 
 ## 2026-10-27：Orbit17线性/循环配对实验已启动
@@ -123,14 +134,14 @@ tmux：`complex12_rev1:orbit17_pair`；runner 2469437，GDB worker 2469491。本
 
 本次实测14项Orbit17专项CPU检查通过（1.466秒），298项项目CPU回归通过（50.203秒），规定shell语法/Python编译及git diff --check通过；没有额外GPU试跑。准备时覆盖图首次因服务器缺少matplotlib失败，随后改用现有Pillow生成并通过；没有安装依赖，未重复GPU任务，prepare.log保留实际错误与后续成功。旧run、原始数据、模型、第三方源码及19项既有无关工作区修改保持原样且不纳入本轮提交。
 
-每10更新保存完整恢复状态，300/600保存LoRA，300另保留恢复点；两组状态独立。缓存按版本/建筑/完整有序frame_ids/编码设置区分，放在新run。自动队列完成后标记awaiting_visual_review；之后按用户通知进行完整轨迹视觉复核、run最终中文报告及upload同内容便携报告。此时不能预先宣称循环优于线性，也不能把视频解码当人工播放或三维验证。新预算、配比或模块不自动展开。
+每10更新保存完整恢复状态，300/600保存LoRA，300另保留恢复点；两组状态独立。缓存按版本/建筑/完整有序frame_ids/编码设置区分，放在新run。自动队列完成后标记awaiting_visual_review；之后按用户通知进行完整轨迹视觉复核、run最终中文报告及正式报告。此时不能预先宣称循环优于线性，也不能把视频解码当人工播放或三维验证。新预算、配比或模块不自动展开。
 
 
 ## 2026-10-29：Orbit17配对实验复核与最终报告完成
 
-计算于2026-10-27T23:41:29+09:00结束，用户随后通知复核/报告收尾；10月28日至29日完成本次复核。实际run为`outputs/vace/complex12_orbit17_pair/run_20261027_200842`。两组各600真实AdamW更新、40条81帧/3240原PNG、48视频、7固定问题图和4张最终七行探针总览齐全；另保留4张早期探针图与1张覆盖图。45个队列worker均单次启动、EXIT 0；线性300→600为计划内完整optimizer/RNG恢复，循环连续0→600，没有失败后回放或新增GPU任务。
+计算于2026-10-27T23:41:29+09:00结束，用户随后通知复核/报告收尾；10月28日至29日完成本次复核。实际run为`runs/vace/complex12_orbit17_pair/run_20261027_200842`。两组各600真实AdamW更新、40条81帧/3240原PNG、48视频、7固定问题图和4张最终七行探针总览齐全；另保留4张早期探针图与1张覆盖图。45个队列worker均单次启动、EXIT 0；线性300→600为计划内完整optimizer/RNG恢复，循环连续0→600，没有失败后回放或新增GPU任务。
 
-[详细便携报告](../../../upload/20261029_Complex12_Orbit17_线性与循环窗口配对实验报告.md)；[直接看结果](../../../outputs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)。本节更新此前“等待用户通知”的状态，旧段落仍是对应时刻的历史记录。
+[详细便携报告](../../../docs/reports/20261029_Complex12_Orbit17_线性与循环窗口配对实验报告.md)；[直接看结果](../../../runs/vace/complex12_orbit17_pair/run_20261027_200842/00_看结果/README_从这里开始.md)。本节更新此前“等待用户通知”的状态，旧段落仍是对应时刻的历史记录。
 
 两组仅用Rev1训练8栋、验证4栋不变，Hard只评测；普通C、共同初始LoRA与新AdamW、600预算相同。线性起点0–63，循环模80起点0–79，完整17帧同步读取后编码，080不训练。原线性前300行保留，扩表seed20261027、循环起点seed20261028，其他逐步随机字段配对。每组600中12步合法零时间权重按表计数，不补步。循环600有127个跨界窗，跨训练8栋的000/079曝光139/135，线性为7/15。
 
@@ -143,3 +154,5 @@ Hard CS12旧C/lin600/ring600缺口MAE为0.056055/0.023890/0.020890，主要错�
 本次CPU完整解码3240原PNG、48条视频及16张展示PNG；全部40条000–080通过连续静态联系图复核（缩略内容），7张固定问题图按完整512内容检查。没有实时视频播放、定量闪烁或三维验证，不能把文件可读写成模型效果全达标。原evaluate.done的待复核状态与既有启动正文保留为历史，当前交付状态以progress和logs/final_review.done.json为准。
 
 下一步仅建议第二训练随机序列的600更新线性/循环配对复验，检验像素收益与首尾代价是否可重复；尚未执行或排队。Hard未训练建筑仅CS12，是开发验证，不能夸大泛化。旧run、权重、原始数据/预测和已有报告保持不变；本次收尾不自动开启任何训练、推理或新模块。
+
+</details>

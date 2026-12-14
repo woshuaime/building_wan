@@ -1,13 +1,23 @@
-> 2026-11-11 当前入口：[保留的最终结果](../../../outputs/pointcloud_vace/adapter_d/run_20261110_050724)。仅保留实验报告.md与checkpoints/adapter_final.safetensors、lora_final.safetensors；完整恢复点和初值已删。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+# D 组结构 Adapter
 
-# 天然残缺建筑：D 组八视角结构 Adapter 微调
+**完成 3,000 步，保留正式 Adapter 与 LoRA。**
+
+[成品](../../../outputs/点云补全/D组结构Adapter/) · [报告](../../../docs/reports/20261110_点云D组_八视角结构Adapter微调_训练阶段实验报告.md) · [材料](../../../runs/pointcloud_vace/adapter_d/run_20261110_050724/) · [返回实验索引](../../README.md)
+
+<details>
+<summary>原实验方案、参数与阶段记录</summary>
+
+以下命令保留用于追溯。运行状态、可用材料和收件位置按本页顶部及[当前目录](../../../docs/PROJECT_STRUCTURE.md)核对。
+
+> 2026-11-11 当前入口：[保留的最终结果](../../../runs/pointcloud_vace/adapter_d/run_20261110_050724)。仅保留实验报告.md与checkpoints/adapter_final.safetensors、lora_final.safetensors；完整恢复点和初值已删。 用户已要求删除中间文件；下文旧日志、状态、配置、帧目录、归档和恢复命令仅为清理前历史，不再使用，也不据缺失文件重跑。
+
 
 2026-11-10（UTC+09:00）。本轮用户只授权实现并启动 D 组；正式作业完成第一次 AdamW 参数更新及恢复点保存后即交接。八栋开发样例、evaluate.py、A/B/C 对照及 81 帧视频验证，等待训练后另行授权。本页记录启动范围，不预写训练完成或效果结论。
 
 ## 实际数据与运行位置
 
 - 项目：`/mnt/windowsE/chuanjun/building_wan`；Python：`/home/shi/miniconda3/envs/scj/bin/python`。
-- 本次 run：`outputs/pointcloud_vace/adapter_d/run_20261110_050724`。
+- 本次 run：`runs/pointcloud_vace/adapter_d/run_20261110_050724`。
 - 源包：`data/pointcloud_upload/apc2mesh_adapter_full_v1.zip`，SHA256 `3c4ee0cda58d1733f289c74d58af395f544b0ee5ba6a084e4626cde9fc983d93`。CRC、大小、数量及任务单读取校验完成后，已于 2026-11-10T04:58:35+09:00 删除。记录在 `data/pointcloud_vace/apc2mesh_full_v1_import.json` 与本 run 的 `import.json`。
 - 只解压包中 `sample-data-organized/pointcloud/`（15,881 文件）、`sample-data-organized/mesh/`（15,891 文件）及完整 `微调任务/`，三者均位于 `data/pointcloud_vace/` 下，无额外包名目录。旧 V2/V3 不变。
 - 划分严格使用上传的 `微调任务/候选空间划分.csv`：train 10,747、validation 905、test 661、diagnostic_only 147、exclude_boundary 3,421。训练只取 use=train；不训练开发八栋、0 号、验证或测试建筑。
@@ -58,13 +68,13 @@ V3 原版权重 `models/Wan2.1-VACE-1.3B/574e6a744642ce3bee319afc31496b88bde8aac
 ## 启动与只读查看
 
 ```bash
-/home/shi/miniconda3/envs/scj/bin/python -B experiments/pointcloud_vace/adapter_d/scripts/launch.py launch /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/adapter_d/run_20261110_050724
+/home/shi/miniconda3/envs/scj/bin/python -B experiments/pointcloud_vace/adapter_d/scripts/launch.py launch /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/adapter_d/run_20261110_050724
 ```
 
 该命令是正式启动入口，日常状态不要重复执行。独立 tmux 为 `apc2mesh_D_20261110_050724`，supervisor 复用 `logs/.wan_a6000_gpu.lock`，只有一个 worker；实际 PID 记入 launch.json/run.pid/worker.pid。训练完成仅写 `training_complete.json` 和真实 exit.json，不自动评测或启动其他组。
 
 ```bash
-tail -n 30 /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/adapter_d/run_20261110_050724/run.log
+tail -n 30 /mnt/windowsE/chuanjun/building_wan/runs/pointcloud_vace/adapter_d/run_20261110_050724/run.log
 ```
 
 确需中断后恢复时，先确认无旧 worker，再由人工显式加 `--resume`；完整恢复点身份需与本 run 一致。已有成功更新不能通过普通启动入口重新播放。
@@ -73,26 +83,28 @@ tail -n 30 /mnt/windowsE/chuanjun/building_wan/outputs/pointcloud_vace/adapter_d
 
 8 项专项 CPU 检查通过，包括真实 VACE 小模型的零增量等价、冻结层回传与两步上游梯度、实际 VACE 的 240 个 LoRA 张量及精确参数数、相机投影、空视图回退和区域损失。CPU 联调发现 PEFT 在本版本原地插入而非包装模型，已据实际 API 修正；没有因此启动 GPU 试验。298 项项目 CPU 回归通过（51.151秒）。计划 3,000 对原始文件全部通过指纹/解析检查，点数范围 148–87,851；无数据修复。
 
-本次会话以 `first_update.json` 中真实两组参数变化、AdamW step=1、CUDA 同步及恢复点落盘为成功启动证据。模型加载不算训练已开始。完成/明确失败后的完整效果检查及 upload 实验报告留给用户下一次收尾通知，历史报告和旧输出不改。
+本次会话以 `first_update.json` 中真实两组参数变化、AdamW step=1、CUDA 同步及恢复点落盘为成功启动证据。模型加载不算训练已开始。完成/明确失败后的完整效果检查及正式实验报告留给用户下一次收尾通知，历史报告和旧输出不改。
 
 
 ## 2026-11-10：D组八视角Adapter训练阶段完成
 
-唯一run `outputs/pointcloud_vace/adapter_d/run_20261110_050724` 已完成3000次更新，2026-11-10 13:04:49（UTC+09）退出0；Adapter/LoRA最终权重及完整恢复点通过CPU读回核查。[训练阶段报告](../../../upload/20261110_点云D组_八视角结构Adapter微调_训练阶段实验报告.md)已归档。有效弱区仅162/3000批（5.4%），视频效果尚待验收；八栋推理、其他对照及evaluate.py未启动。状态查询不能重跑成功训练，旧启动记录保留。
+唯一run `runs/pointcloud_vace/adapter_d/run_20261110_050724` 已完成3000次更新，2026-11-10 13:04:49（UTC+09）退出0；Adapter/LoRA最终权重及完整恢复点通过CPU读回核查。[训练阶段报告](../../../docs/reports/20261110_点云D组_八视角结构Adapter微调_训练阶段实验报告.md)已归档。有效弱区仅162/3000批（5.4%），视频效果尚待验收；八栋推理、其他对照及evaluate.py未启动。状态查询不能重跑成功训练，旧启动记录保留。
 
 启动更正：此前--hold/start.ready等待说明未实际生效（shell条件右括号前缺空格，start.ready不存在）；真实首步为05:12:03+09:00。正式训练单次执行并正常完成，本次不修改冻结源码；后续如依赖等待功能，需先修正和测试。
 
 
 ## 2026-11-10：D组八栋开发建筑视频验收启动
 
-[八栋评测入口](../adapter_d_eval/README.md)。用户授权D-3000最终增量的8次81帧推理，run为outputs/pointcloud_vace/adapter_d_eval/run_20261110_150749；实际首步看sampling_started.json。沿用832×480/30步/CFG5/seed20261018，原相机与输入，结构分支剔除隐藏实测点。后台自动保存原始PNG/视频、对比与evaluate.py指标；首步即交接，完整效果与报告留后续复核。无新训练或A/B/C组预算。
+[八栋评测入口](../adapter_d_eval/README.md)。用户授权D-3000最终增量的8次81帧推理，run为runs/pointcloud_vace/adapter_d_eval/run_20261110_150749；实际首步看sampling_started.json。沿用832×480/30步/CFG5/seed20261018，原相机与输入，结构分支剔除隐藏实测点。后台自动保存原始PNG/视频、对比与evaluate.py指标；首步即交接，完整效果与报告留后续复核。无新训练或A/B/C组预算。
 
 
 ## 2026-11-10：D组八栋视频与自动指标生成完成
 
-固定run `outputs/pointcloud_vace/adapter_d_eval/run_20261110_150749` 已完成8条81帧/648原PNG、8原视频＋8对比视频及全部指标，2026-11-10 16:02:08（UTC+09）退出0，耗时47分20秒。[生成完成报告](../../../upload/20261110_点云D组_八栋81帧推理与自动指标_实验报告.md)已归档。16条视频及696张PNG重新完整解码通过；人工视觉复核待进行，自动指标存在高参考背景误填与首尾差异疑点。以status/exit判断完成，不把progress旧running字段当重跑依据；本次没有新GPU任务。
+固定run `runs/pointcloud_vace/adapter_d_eval/run_20261110_150749` 已完成8条81帧/648原PNG、8原视频＋8对比视频及全部指标，2026-11-10 16:02:08（UTC+09）退出0，耗时47分20秒。[生成完成报告](../../../docs/reports/20261110_点云D组_八栋81帧推理与自动指标_实验报告.md)已归档。16条视频及696张PNG重新完整解码通过；人工视觉复核待进行，自动指标存在高参考背景误填与首尾差异疑点。以status/exit判断完成，不把progress旧running字段当重跑依据；本次没有新GPU任务。
 
 
 ## 2026-11-15 综合报告与当前可复用范围
 
-[项目全景报告](../../../upload/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)详述本D组结构、损失和162/3000有效弱区限制。当前两份final增量SHA与原记录一致；完整状态已清理，不能按旧命令恢复原optimizer。prepare依赖的微调任务划分、V3 config和prompt路径当前缺失；read_cloud要求ASCII/RGB，未接入新stable binary GT或offset。仅文档核对，没有修改源码或重跑训练。
+[项目全景报告](../../../docs/reports/20261115_建筑与点云补全_项目全景代码结构与当前困难报告.md)详述本D组结构、损失和162/3000有效弱区限制。当前两份final增量SHA与原记录一致；完整状态已清理，不能按旧命令恢复原optimizer。prepare依赖的微调任务划分、V3 config和prompt路径当前缺失；read_cloud要求ASCII/RGB，未接入新stable binary GT或offset。仅文档核对，没有修改源码或重跑训练。
+
+</details>

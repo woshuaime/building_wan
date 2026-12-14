@@ -13,7 +13,7 @@ from vace_p01_81f_results import FINAL_FILENAMES, REPRESENTATIVE_FRAMES, validat
 from vace_p01_results import HEADER_HEIGHT, SIZE
 
 
-DEFAULT_OUTPUT_ROOT = baseline.ROOT / "outputs/vace"
+DEFAULT_OUTPUT_ROOT = baseline.ROOT / "runs/vace"
 P01_RESULT_PATTERN = "P01_465_81f_*"
 
 

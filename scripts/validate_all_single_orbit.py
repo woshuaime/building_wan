@@ -26,7 +26,7 @@ from pathlib import Path
 
 STEP_PATTERN = re.compile(r"step-(\d+)\.safetensors")
 
-# 固定推理参数，与 outputs/validation/9.28 的对比保持一致。
+# 固定推理参数，与 runs/validation/9.28 的对比保持一致。
 SEED = 20260924
 NUM_FRAMES = 81
 HEIGHT = 384
@@ -78,7 +78,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("outputs/validation/validation_all_single_orbit"),
+        default=Path("runs/validation/validation_all_single_orbit"),
         help="视频输出目录",
     )
     args = parser.parse_args()

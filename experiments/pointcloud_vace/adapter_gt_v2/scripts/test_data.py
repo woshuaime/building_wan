@@ -99,8 +99,8 @@ class DataTests(unittest.TestCase):
             target = base / "partial/1.mp4"
             target.parent.mkdir(parents=True)
             target.write_bytes(b"different")
-            upload = root / "data/pointcloud_vace/gt_video_v2_upload"
-            upload.mkdir()
+            upload = root / "upload" / "nested"
+            upload.mkdir(parents=True)
             archive = upload / "GT视频V2_A6000_3epoch_完整训练上传包_20261115.zip"
             with zipfile.ZipFile(archive, "w") as handle:
                 handle.writestr("pointcloud_video_pairs_v2/partial/1.mp4", b"unchanged")
@@ -111,6 +111,27 @@ class DataTests(unittest.TestCase):
                     data._uploaded_archives(run, base)
             self.assertTrue(archive.exists())
             self.assertEqual(target.read_bytes(), b"different")
+
+    def test_import_nested_upload_twice_and_preserve_the_original(self):
+        with tempfile.TemporaryDirectory(dir=self.temporary_root) as temporary:
+            root = Path(temporary)
+            base = root / "data/pointcloud_vace/pointcloud_video_pairs_v2"
+            archive = root / "upload/nested/GT视频V2_A6000_3epoch_完整训练上传包_20261115.zip"
+            archive.parent.mkdir(parents=True)
+            with zipfile.ZipFile(archive, "w") as handle:
+                handle.writestr("pointcloud_video_pairs_v2/partial/1.mp4", b"video")
+            original = archive.read_bytes()
+            run = root / "run"
+            run.mkdir()
+            with patch.object(data, "ROOT", root):
+                for _ in range(2):
+                    report, = data._uploaded_archives(run, base)
+                    self.assertTrue(report["extracted_member_crcs_verified"])
+                    self.assertEqual((base / "partial/1.mp4").read_bytes(), b"video")
+                    self.assertEqual(archive.read_bytes(), original)
+                (root / "upload" / archive.name).write_bytes(original)
+                with self.assertRaisesRegex(ValueError, "Multiple GT V2"):
+                    data._uploaded_archives(run, base)
 
     def test_stop_during_import_is_explicit_interruption(self):
         with tempfile.TemporaryDirectory(dir=self.temporary_root) as temporary:

@@ -37,8 +37,8 @@ from validation_speed import ValidationSpeed
 from worker import region_loss
 
 SEED = 20261120
-BASE = ROOT / "outputs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
-OUTPUTS = ROOT / "outputs/pointcloud_vace/adapter_gt_v2_roof"
+BASE = ROOT / "runs/pointcloud_vace/adapter_gt_v2" / delivery.RUN_NAME
+OUTPUTS = ROOT / "runs/pointcloud_vace/adapter_gt_v2_roof"
 IDS = ("358", "2825", "5954", "4850", "3538", "2016", "6485", "5466")
 PROBES = ("2825", "5954")
 WARM, PAIR, WINDOWS = 512, 128, 1024
@@ -573,8 +573,9 @@ class Run:
 """
         local = self.output / "实验报告.md"
         local.write_text(report, encoding="utf-8")
-        upload = ROOT / "upload" / f"{self.output.name[4:12]}_GT视频V2_屋顶增量_{self.output.name[13:]}_实验报告.md"
-        upload.write_text(report, encoding="utf-8")
+        archive = ROOT / "docs/reports" / f"{self.output.name[4:12]}_GT视频V2_屋顶增量_{self.output.name[13:]}_实验报告.md"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_text(report, encoding="utf-8")
 
 
 def check_prediction(path, comment):

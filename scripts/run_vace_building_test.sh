@@ -17,7 +17,7 @@ for ARGUMENT in "$@"; do
     case "$ARGUMENT" in
         --help)
             [[ $# -eq 1 ]] || exit 2
-            printf '%s\n' 'Reuse P01 and sequentially run only P02-P08; four files each under outputs/vace/test/01-08.' \
+            printf '%s\n' 'Reuse P01 and sequentially run only P02-P08; four files each under runs/vace/test/01-08.' \
                 '--dry-run: read-only checks; --prepare: checks and P01 copy only; --tmux: visible recoverable batch.' \
                 '--resume: explicitly verify/reuse completed results and run only the missing suffix; combine with --dry-run or --tmux.'
             exit 0 ;;

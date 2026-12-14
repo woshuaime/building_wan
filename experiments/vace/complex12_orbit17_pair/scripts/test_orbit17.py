@@ -135,7 +135,7 @@ class Orbit17Tests(unittest.TestCase):
 
     def test_video_encode_decode_and_order(self):
         from media import encode_and_check
-        with tempfile.TemporaryDirectory(dir=RUN / 'tmp') as folder:
+        with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'cpu_video.mp4'
             def frame(i):
                 return np.full((64, 64, 3), 30 + 2*i, dtype=np.uint8)
