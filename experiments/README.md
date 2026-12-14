@@ -4,12 +4,19 @@
 
 [当前研究](../PROJECT_CONTEXT.md) · [新实验模板](_template/README.md) · [上传目录](../upload/) · [全部报告](../docs/reports/README.md) · [历史清理范围](../docs/PROJECT_STRUCTURE.md)
 
-## 三维补全
+## [MeasDiff3D_Research](../MeasDiff3D_Research/README.md)
+
+[A 分支](../MeasDiff3D_Research/A/)研究直接几何生成。以下是同一栋 881 的两轮独立实验。
 
 | 研究问题 | 已核实状态 | 服务器入口 |
 | --- | --- | --- |
-| [MeasDiff3D-A1 · 881](pointcloud_vace/measdiff3d_a1_881/README.md) | 400 步，已提面，缺测墙面 20 cm 覆盖率 20.21%。 | [成品](../outputs/三维补全/MeasDiff3D-A1-881/) · [报告](../docs/reports/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md) · [材料](../MeasDiff3D/A1/MeasDiff3D_A1_Server_Package_v1/runs/A1_881/) |
-| [MeasDiff3D-A · 881](pointcloud_vace/measdiff3d_a_881/README.md) | 200 步。第 06 阶段提面失败，仅有视频和点云。 | [成品](../outputs/三维补全/MeasDiff3D-A-881/) · [报告](../docs/reports/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md) · [材料](../MeasDiff3D/A_881_eebaf483fdd0/runs/A_881/) |
+| [MeasDiff3D-A1 · 881](pointcloud_vace/measdiff3d_a1_881/README.md) | 400 步，已提面，缺测墙面 20 cm 覆盖率 20.21%。 | [成品](../outputs/三维补全/MeasDiff3D-A1-881/) · [报告](../docs/reports/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md) · [材料](../MeasDiff3D_Research/A/A1/MeasDiff3D_A1_Server_Package_v1/runs/A1_881/) |
+| [MeasDiff3D-A · 881](pointcloud_vace/measdiff3d_a_881/README.md) | 200 步。第 06 阶段提面失败，仅有视频和点云。 | [成品](../outputs/三维补全/MeasDiff3D-A-881/) · [报告](../docs/reports/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md) · [材料](../MeasDiff3D_Research/A/A_881_eebaf483fdd0/runs/A_881/) |
+
+## 其他三维补全实验
+
+| 研究问题 | 已核实状态 | 服务器入口 |
+| --- | --- | --- |
 | [20 栋 Mesh 视频](pointcloud_vace/dense_mesh_lora_pair/README.md) | 40 次推理，20 条同步对比，待人工复核。 | [成品](../outputs/三维补全/20栋Mesh对照/) · [报告](../docs/reports/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md) · [材料](../runs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) |
 | [天然建筑网格补全](pointcloud_vace/mesh_depth_repair/README.md) | 5,374 步，96 栋四方法。第 2,687 步入选，视觉待复核。 | [成品](../outputs/三维补全/天然建筑网格补全/) · [报告](../docs/reports/20261201_天然建筑网格补全_两轮训练与96栋验证.md) · [材料](../runs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/) |
 | [天然建筑三栋验收](pointcloud_vace/mesh_depth_full/README.md) | 358、3538、1796 在几何验收中止，正式更新 0 次。 | [报告](../docs/reports/20261130_天然建筑网格_VACE三栋成网验收_实验报告.md) · [材料](../runs/pointcloud_vace/mesh_depth_full/run_20261130_020852/) |

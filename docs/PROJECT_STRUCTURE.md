@@ -14,6 +14,10 @@
 
 发布按[新实验模板](../experiments/_template/README.md)操作。先写入 `runs/`，核对退出码、更新数、生成质量和关键产物后选定成品。生成失败时只列出已验证的部分和失败原因。不要把调试图、逐帧 PNG、JSON、CSV、权重、日志、临时文件夹、链接或 ZIP 混进 `outputs/`。没有成品时，只记录阶段报告和状态。默认不另做回传包，不发往外部机器。
 
+## MeasDiff3D_Research
+
+打开服务器的 [研究总览](../MeasDiff3D_Research/README.md) 查看各分支。[A](../MeasDiff3D_Research/A/) 是直接几何生成分支，包含旧 A 和 A1。该入口是指向原部署 `../MeasDiff3D` 的相对符号链接。两处看到的是同一批文件，切勿当成副本清理。研究仓库独立维护，符号链接仅存在于服务器。成品仍按[实验索引](../experiments/README.md)下载。
+
 ## 历史路径对照
 
 | 以前 | 现在 |

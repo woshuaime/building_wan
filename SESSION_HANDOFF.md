@@ -1,11 +1,11 @@
 # 接手清单
 
-最近核对于 2026-12-14。服务器 `lab-codex` 的系统主机名为 `vccip`，账号 `scj`。工作区为 `/mnt/windowsE/chuanjun/building_wan`。
+最近核对于 2026-12-15。服务器 `lab-codex` 的系统主机名为 `vccip`，账号 `scj`。工作区为 `/mnt/windowsE/chuanjun/building_wan`。
 
 1. 用户说“上传好了”，先递归查看根目录 [upload/](upload/)。用户要看或下载结果，直接进入 [outputs/](outputs/)。两个方向分开，默认不外传。
-2. 当前研究见[项目状态](PROJECT_CONTEXT.md)。A1 已在第 400 步导出，A 在第 06 阶段成网失败。保留两个上传包、运行记录、权重和已有归档。没有待自动启动的新实验。
+2. 当前研究见[项目状态](PROJECT_CONTEXT.md)。A1 已在第 400 步导出，墙体恢复未达标。初版 A 在第 06 阶段成网失败。保留两个上传包、运行记录、权重和已有归档。没有待自动启动的新实验。
 3. 查[当前命令](TRAINING.md)，从[实验索引](experiments/README.md)定位配置和原始证据。旧记录中的 PID 和 `outputs/` 路径按历史理解。旧网格监视会话 `mesh_resume_1130_1637` 中留有读取旧日志路径的 `tail`，本次未操作该会话。以 `runs/pointcloud_vace/mesh_depth_repair/run_20261130_024021/status.json` 为准。
-4. [迁移与清理表](docs/PROJECT_STRUCTURE.md)说明删除边界和路径变化。保留 A 内共享环境。`MeasDiff3D_Research/` 是单独的 Git 工作区，本次未修改。
+4. [迁移与清理表](docs/PROJECT_STRUCTURE.md)说明删除边界和路径变化。保留 A 内共享环境。研究总入口为 [MeasDiff3D_Research](MeasDiff3D_Research/README.md)，使用独立 Git 工作区。
 5. 每次先检查 `git status --short`。服务器上原有一组未提交的 A6000 工具和测试修改，本轮按原样保留。勿顺带提交或丢弃。
 
 > 2026-12-14 更新，时间采用东京时间。下方折叠区保留历次原文。旧的 `outputs/<任务>/<run>` 现从 `runs/` 进入，原 `upload/` 报告转到 `docs/reports/`。历史命令、状态与进程号仅对应记录当时。
@@ -829,3 +829,7 @@ A1 从固定的第 100 步继续，到东京时间 19:14:15 已更新 332 步，
 ## 2026-12-14　目录整理与交接
 
 迁移已分离结果、运行材料、上传原件和报告。操作记录位于 `logs/maintenance/reorg_20261214/`，原始下载包及实验记录继续保留。新接手无需重建已清理的旧缓存。
+
+## 2026-12-15　研究入口与分支
+
+从研究总览进入 A 分支。旧部署、共享解释器和检查点原位保留。实验室主机上传仍只查 [upload/](upload/)。

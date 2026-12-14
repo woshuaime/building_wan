@@ -1,6 +1,8 @@
 # building_wan · 建筑补全实验
 
-从残缺建筑的实测点云出发，研究 Wan2.1-VACE 能否生成缺失的墙面与屋顶，再把多视角预测还原到原始米制坐标。当前重点是 **MeasDiff3D 单栋 881 的墙体连续性**。
+从残缺建筑的实测点云出发，研究 Wan2.1-VACE 能否生成缺失的墙面与屋顶，再把多视角预测还原到原始米制坐标。
+
+当前研究从 [MeasDiff3D_Research](MeasDiff3D_Research/README.md) 进入。A 研究直接几何生成，F 研究测量信息传播，B 研究扩散过程中的三维反馈。下表的 881 实验属于 [A 分支](MeasDiff3D_Research/A/)。
 
 ## 先看结果
 
@@ -439,3 +441,7 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-12-14　目录整理与交接
 
 项目改为实验室主机直连。上传、结果和正式报告分别从 [upload](upload/)、[outputs](outputs/) 和[报告库](docs/reports/README.md)进入。
+
+## 2026-12-15　研究入口与分支
+
+服务器研究入口统一为 `MeasDiff3D_Research/`。[实验索引](experiments/README.md)按研究分支列出 881 两轮结果。

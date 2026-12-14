@@ -14,6 +14,8 @@ find upload -type f ! -name .gitignore -print
 
 ## 看进度和结果
 
+从 [MeasDiff3D_Research](MeasDiff3D_Research/README.md) 进入 [A 分支](MeasDiff3D_Research/A/) 浏览 881。命令使用原部署路径。
+
 ```bash
 # A1 终端进度条。持续刷新可去掉 --once，退出显示不影响任务
 python3 -B experiments/pointcloud_vace/measdiff3d_a1_881/progress.py --once
@@ -1090,3 +1092,7 @@ A1 881 已正常完成。进入 `MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server
 ## 2026-12-14　目录整理与交接
 
 更新 A1 部署环境和只读状态命令。历史输出路径与新发布流程见[目录约定](docs/PROJECT_STRUCTURE.md)。本次仅执行 CPU 检查与存储整理。
+
+## 2026-12-15　研究入口与分支
+
+服务器的 `MeasDiff3D_Research/A/` 指向 `../MeasDiff3D`。原脚本会校验真实工作目录，继续使用上方命令。
