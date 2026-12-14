@@ -1036,3 +1036,7 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
 
 在 `MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server_Package_v1` 使用 `bash scripts/status.sh`。实时步数读 `runs/A1_881/status/progress.json`，阶段切换时写入的 `STATUS.json` 可能滞后。安全暂停用 `bash scripts/pause.sh`，确认 PAUSED 且原会话退出后才执行 `(source ../env_881.sh && bash scripts/start_background.sh resume)`。只读查询无需启动脚本。详见[运行说明](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)。
+
+## 2026-12-14　A1 终端进度与显存核对
+
+查看 881 当前进度可在集成终端运行 `python3 /mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/measdiff3d_a1_881/progress.py`，支持 `--once`。只读显示训练、对应快照的采样和导出阶段。Ctrl+C 退出查看，原控制器继续运行。[说明](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)

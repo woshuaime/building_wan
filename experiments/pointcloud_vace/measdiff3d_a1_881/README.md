@@ -23,3 +23,15 @@ tail -n 12 runs/A1_881/logs/console.log
 安全暂停用 `bash scripts/pause.sh`，核实 PAUSED、退出码 75 且对应会话退出后，再在同一目录执行 `(source ../env_881.sh && bash scripts/start_background.sh resume)`。只在需要恢复时使用。阶段切换会更换工作进程，核实最新步数读 `status/progress.json` 与正式更新日志。
 
 运行目录下保留 `checkpoints/`、`snapshots/step_000100/` 与 `snapshots/step_000400/`。最终先核实 `SUMMARY.json`、`REPORT.md` 和 `timing.json`，再在运行目录执行 `sha256sum -c RETURN_A1_881.zip.sha256`。最终快照重点看 `scores/comparison.mp4`、`raw/881/generated.mp4` 和 `recovery/primary/` 的原始点、融合点及提面记录。若为 INCOMPLETE，按两路 `reconstruction.json` 查明缺失网格或场约束情况。回传包保留检查点指针，权重和优化器留在服务器。
+
+## 2026-12-14　A1 终端进度与显存核对
+
+在 VS Code 集成终端直接运行下面的只读查看器。按 Ctrl+C 结束查看，训练由另一独立 tmux 会话继续执行。
+
+```bash
+python3 /mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/measdiff3d_a1_881/progress.py
+```
+
+默认每两秒刷新，从 `status/progress.json` 取正式更新数，按当前训练段近期的日志时间差估算剩余训练用时，未计后续采样、评价和归档。两次采样均按对应的训练步读取 `sampler.jsonl`。面板单列训练与采样进度条，400 步训练完成后还要关注几何恢复、评价与打包状态。加 `--once` 只打印一次。`--editor` 只向项目下的 `outputs/pointcloud_vace/measdiff3d_a1_881/A1_881_实时进度.txt` 发布状态，有正在发布的进程时不必重复运行。
+
+东京时间 19:14:15，已完成第 100 步预览及其评分，确认同一任务从 100 步恢复到 332/400 步。GPU 0 在第二训练段的 30 次一秒间隔采样中，整卡用量为 15,602 MiB，计算利用率均值 85.4%。本段 PyTorch 峰值分配 13.93 GiB，峰值预留 14.84 GiB。完整模型每步处理 16 个独立视角（6,400 个视觉 Token），逐块开启激活重算，几何监督轮换一对相对视角。此前 [GT 视频 V2](../../../upload/20261119_GT视频V2_三轮全量微调_训练完成报告.md) 每窗 17 帧共 7,800 个视觉 Token，关闭梯度重算，历史整卡峰值为 32.79 GiB。两者实测配置不同，未做单因素显存对照。

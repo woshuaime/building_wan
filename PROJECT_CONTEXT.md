@@ -847,3 +847,7 @@ A6000 的默认长序列注意力已使用 Flash。新的 Triton 归一化保留
 ## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
 
 A1 独立目录为 `MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server_Package_v1`，运行在其 `runs/A1_881`。东京时间 18:52:58 已完成 7 次正式更新，状态为 RUNNING。旧 A 保留原样，A1 从冻结基座新建 Adapter 和 LoRA。100 步预览后按同一预算继续至总计 400 步。见[启动记录](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)。
+
+## 2026-12-14　A1 终端进度与显存核对
+
+东京时间 19:14:15，A1 已完成 100 步预览和两路评价，正式训练 332/400 步。已为正在使用的 VS Code 终端增加独立[只读进度条](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)。没有更改训练配置，最终结果待核。

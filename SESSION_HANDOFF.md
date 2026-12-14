@@ -800,3 +800,7 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
 
 东京时间 18:52:58，独立 tmux `md3d_A1_881_365b53a5ad` 已脱离，控制器 PID 1019950，首段训练 PID 1020376，正式进度 7/400。后续阶段会更换工作进程。100 步预览完成后自动从 101 步继续，无生成质量门槛。最终检查 `REPORT.md`、`SUMMARY.json`、`timing.json`、回传包及主分支提面记录。结束状态和完整报告留待回访。见[实验入口](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)。
+
+## 2026-12-14　A1 终端进度与显存核对
+
+A1 从固定的第 100 步继续，到东京时间 19:14:15 已更新 332 步，控制器 PID 1019950，第二段训练 PID 1026150。查看进度运行 `python3 /mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/measdiff3d_a1_881/progress.py`。阶段切换时训练进度可保持 400/400，需读最终状态与返回包才能确认导出。
