@@ -787,3 +787,8 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-12-07　20 栋 Mesh 配对推理与成片完成
 
 `run_20261207_044010` 已结束，20 栋各有一条残缺输入、线性版、循环版三栏视频。交付报告和 upload 版本字节一致，20 条视频完整解码通过。视觉复核仍待进行。 [交付目录](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) · [正式报告](upload/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md)
+
+
+## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
+
+截至东京时间 15:31 的回访，tmux 会话已退出，GPU 已释放。固定目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881`。请先看 `raw/881/generated.mp4`、`raw/881/native_decode.mp4`、`recovery/881/raw_world.ply` 和 `fused_world.ply`。06 在第一项视频场表面提取时失败，实测约束版提面和独立 GT 评价未执行。不要因 ZIP 存在判定成功，或因缺 OBJ 重跑模型。 [详细报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)

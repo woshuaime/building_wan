@@ -392,3 +392,8 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-12-07　20 栋 Mesh 配对推理与成片完成
 
 20 栋的两版 VACE 补全共 40 次推理和 20 条三栏成片已完成。 [交付目录](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/) · [正式报告](upload/20261207_044010_20栋Mesh_线性与循环LoRA_实验报告.md)
+
+
+## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
+
+881 的 200 步训练和 16 步采样已完成，两条深度视频和点云已保存。06 未能从多视角深度提取网格，返回包只含部分结果。 [实验入口](experiments/pointcloud_vace/measdiff3d_a_881/README.md) · [阶段报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)

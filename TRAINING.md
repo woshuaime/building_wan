@@ -1023,3 +1023,8 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-12-07　20 栋 Mesh 配对推理与成片完成
 
 东京 08:24:28，同一 run 的后台队列完成。读取 `outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md` 可查看 40 次推理记录与 20 条成片状态。本次复查逐条完整解码并核对帧时间戳，全部通过。 [交付报告](outputs/pointcloud_vace/dense_mesh_lora_pair/run_20261207_044010/实验报告.md)
+
+
+## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
+
+只读查询用 `bash /mnt/windowsE/chuanjun/building_wan/MeasDiff3D/A_881_eebaf483fdd0/881.sh status`。运行目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881` 的 `queue/exit.json` 记为 partial，`status/export.json` 的 pass_all 为 false。正式第 200 步和推理均已验证，原返回包为部分成果。该终态下不要调用恢复或提交命令。 [排查记录](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
