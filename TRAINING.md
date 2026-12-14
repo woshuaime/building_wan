@@ -1040,3 +1040,7 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-12-14　A1 终端进度与显存核对
 
 查看 881 当前进度可在集成终端运行 `python3 /mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/measdiff3d_a1_881/progress.py`，支持 `--once`。只读显示训练、对应快照的采样和导出阶段。Ctrl+C 退出查看，原控制器继续运行。[说明](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)
+
+## 2026-12-14　MeasDiff3D-A1 881 归档与网格复核
+
+A1 881 已正常完成。进入 `MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server_Package_v1/runs/A1_881` 执行 `sha256sum -c RETURN_A1_881.zip.sha256` 可复核整包。只需带回 ZIP 与同名校验文件。16 个正式检查点权重、优化器和随机状态留在原运行目录。无需恢复或重跑。[详细报告](upload/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md)

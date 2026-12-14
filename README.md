@@ -405,3 +405,7 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
 
 [A1 单栋实验](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)已在 RTX A6000 上完成真实预检并开始训练。东京时间 18:52:58 核实 7/400 步。100 步仅作预览，最终生成与几何结果待核实。
+
+## 2026-12-14　MeasDiff3D-A1 881 归档与网格复核
+
+[A1 单栋实验](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)已完成 400 步并生成网格，回传校验通过。实测引导网格仍有明显墙体空缺。[完整报告](upload/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md)

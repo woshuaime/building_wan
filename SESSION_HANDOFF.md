@@ -804,3 +804,7 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-12-14　A1 终端进度与显存核对
 
 A1 从固定的第 100 步继续，到东京时间 19:14:15 已更新 332 步，控制器 PID 1019950，第二段训练 PID 1026150。查看进度运行 `python3 /mnt/windowsE/chuanjun/building_wan/experiments/pointcloud_vace/measdiff3d_a1_881/progress.py`。阶段切换时训练进度可保持 400/400，需读最终状态与返回包才能确认导出。
+
+## 2026-12-14　MeasDiff3D-A1 881 归档与网格复核
+
+东京时间 19:19:22 归档结束。两个训练段和两个快照都已完成，本任务会话与计算进程均已退出。回传包共 189,348,962 字节，SHA-256 为 `68c8af9caf45f4a14d324159c4fa32616086ad0888e96a801811f4cfda26fb0f`，清单中 193 个文件已逐项验证。检查 `snapshots/step_000400/scores/comparison.mp4` 与主引导网格时注意墙面缺口，EXTRACTED 不保证几何闭合。[报告与取回位置](upload/20261214_MeasDiff3D_A1_881_单栋端到端补全_实验报告.md)
