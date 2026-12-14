@@ -1032,3 +1032,7 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-12-14　881 墙面缺失复核
 
 排查 881 应分别查看 `prepared/881/effective_gt_roundtrip.npz`、`raw/881/native_decode.npz` 和 `raw/881/generated.npz`。对照相同相机和 GT 可见区域，统计 `valid` 后再比较 `depth_m`。GT 回环能保留完整墙身，正式采样的原生解码已大面积缺墙。视频颜色和编解码通过记录均不能代替深度核对。详细口径见[报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)。
+
+## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
+
+在 `MeasDiff3D_A1/28d2b21fd874/MeasDiff3D_A1_Server_Package_v1` 使用 `bash scripts/status.sh`。实时步数读 `runs/A1_881/status/progress.json`，阶段切换时写入的 `STATUS.json` 可能滞后。安全暂停用 `bash scripts/pause.sh`，确认 PAUSED 且原会话退出后才执行 `(source ../env_881.sh && bash scripts/start_background.sh resume)`。只读查询无需启动脚本。详见[运行说明](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)。

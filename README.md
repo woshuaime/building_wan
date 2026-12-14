@@ -401,3 +401,7 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-12-14　881 墙面缺失复核
 
 881 的正式深度视频几乎只显示坡屋顶，未补出连续墙面。详见[同视角复核](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)和服务器上的[五栏对照视频](outputs/pointcloud_vace/measdiff3d_a_881/review_20261214_1541/881_depth_comparison.mp4)。
+
+## 2026-12-14　MeasDiff3D-A1 881 正式训练启动
+
+[A1 单栋实验](experiments/pointcloud_vace/measdiff3d_a1_881/README.md)已在 RTX A6000 上完成真实预检并开始训练。东京时间 18:52:58 核实 7/400 步。100 步仅作预览，最终生成与几何结果待核实。
