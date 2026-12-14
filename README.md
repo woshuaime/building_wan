@@ -397,3 +397,7 @@ GT 视频 V2 的 A6000 验证新增归一化优化。同一建筑完整 81 帧�
 ## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
 
 881 的 200 步训练和 16 步采样已完成，两条深度视频和点云已保存。06 未能从多视角深度提取网格，返回包只含部分结果。 [实验入口](experiments/pointcloud_vace/measdiff3d_a_881/README.md) · [阶段报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
+
+## 2026-12-14　881 墙面缺失复核
+
+881 的正式深度视频几乎只显示坡屋顶，未补出连续墙面。详见[同视角复核](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)和服务器上的[五栏对照视频](outputs/pointcloud_vace/measdiff3d_a_881/review_20261214_1541/881_depth_comparison.mp4)。

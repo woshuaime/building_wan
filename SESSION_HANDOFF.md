@@ -792,3 +792,7 @@ GPU 队列于东京时间 01:12:11 开始训练，训练进程 PID 2239889。01:
 ## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
 
 截至东京时间 15:31 的回访，tmux 会话已退出，GPU 已释放。固定目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881`。请先看 `raw/881/generated.mp4`、`raw/881/native_decode.mp4`、`recovery/881/raw_world.ply` 和 `fused_world.ply`。06 在第一项视频场表面提取时失败，实测约束版提面和独立 GT 评价未执行。不要因 ZIP 存在判定成功，或因缺 OBJ 重跑模型。 [详细报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
+
+## 2026-12-14　881 墙面缺失复核
+
+东京时间 15:46 已复核 16 个视角。查看[五栏视频](outputs/pointcloud_vace/measdiff3d_a_881/review_20261214_1541/881_depth_comparison.mp4)的第 5 秒和第 13 秒，正式结果在最低屋檐以下的 GT 墙面位置均无有效深度。[原报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)末节已补充定量诊断。此次未重跑 00–06，原始预测、点云及部分返回包均未改动。

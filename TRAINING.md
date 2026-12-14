@@ -1028,3 +1028,7 @@ GT V2 验证的 `validation_speed.py` 已将专用长序列 RMSNorm 加入既有
 ## 2026-12-14　MeasDiff3D-A 881 单栋训练与推理完成，成网失败
 
 只读查询用 `bash /mnt/windowsE/chuanjun/building_wan/MeasDiff3D/A_881_eebaf483fdd0/881.sh status`。运行目录 `MeasDiff3D/A_881_eebaf483fdd0/runs/A_881` 的 `queue/exit.json` 记为 partial，`status/export.json` 的 pass_all 为 false。正式第 200 步和推理均已验证，原返回包为部分成果。该终态下不要调用恢复或提交命令。 [排查记录](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)
+
+## 2026-12-14　881 墙面缺失复核
+
+排查 881 应分别查看 `prepared/881/effective_gt_roundtrip.npz`、`raw/881/native_decode.npz` 和 `raw/881/generated.npz`。对照相同相机和 GT 可见区域，统计 `valid` 后再比较 `depth_m`。GT 回环能保留完整墙身，正式采样的原生解码已大面积缺墙。视频颜色和编解码通过记录均不能代替深度核对。详细口径见[报告](upload/20261214_MeasDiff3D_A_881_单栋训练推理与成网失败_实验报告.md)。
